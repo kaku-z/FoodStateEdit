@@ -1,5 +1,16 @@
 # Sprint-start provenance
 
+## 2026-10-11 publication supplement
+
+The current v7 release is indexed in
+[results/material_transfer_20261011](results/material_transfer_20261011/README.md).
+Its publication manifest records byte hashes for the published source and
+evidence; earlier runtime freezes remain unchanged. FoodSeg103 and Nutrition5k
+source manifests accompany their respective image sets. The deployed Qwen
+reference/control pipeline is preserved under vendor_overrides/VideoX-Fun with
+its license. The demo requires external model environments for new inference.
+No model weights, SSH credentials or arbitrary user uploads are included.
+
 Snapshot date: 2026-08-26 (Asia/Tokyo)
 
 ## Historical workspace

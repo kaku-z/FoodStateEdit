@@ -1,6 +1,24 @@
 # FoodStateEdit paper release workspace
 
-## Latest update — 2026-10-07
+## Latest update — 2026-10-11 · Material transfer v7 + Web Demo
+
+输入一张真实食物照片，输出两张“第一口被斜勺托起”的候选图。当前默认流程为 **material-transfer-v7**：GLM 材质/取法规划 → SAM3 定位 → MoGe2 与取口几何 → 源区补全 → Qwen 分阶段生成与融合。v7 共享场景外观并按阶段分配采样预算，保留完整采样选项。
+
+- [网页 Demo：安装、启动与服务器配置](demo/README.md)
+- [最新结果、全部批次与局限](results/material_transfer_20261011/README.md)
+- [v7 四张开发图 / 八张输出的直接对照](results/material_transfer_20261011/algorithm_v7/README.md)
+- [完整跨品类状态与诊断](results/material_transfer_20261011/summary.json) · [实测速度](results/material_transfer_20261011/algorithm_v7_report.json)
+
+同一张真实照片从上传到下载，两次 v7 实测为 **305.65 / 309.11 秒**（4 张 RTX A6000），v6 对照为 427.45 秒（6 张）。颗粒例扩散总预算从 360 降至 184 步。这是单图实测，不能外推为所有图片的性能保证。
+
+当前仍有源缺口、隐藏切面和复杂食物外观问题，液体未支持，**不是已验证的通用算法，也未达到全批视觉合格**。结果页保留全部冻结案例与后续开发修正。Git 中包含代码、图片、策略和运行证据；预计算网页可本地浏览，新图生成仍依赖已有服务器环境与模型权重。
+
+```powershell
+py -3.13 -m pip install -r demo/requirements.txt
+py -3.13 demo/start.py
+```
+
+## Previous release — 2026-10-07
 
 当前研究目标：从一张真实食物照片生成**入口前的第一口**，食物被勺子托起、明显离开原位置，原位置相应减少，不凭空添加手或人物。
 

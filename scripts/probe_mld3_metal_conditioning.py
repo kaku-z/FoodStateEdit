@@ -34,7 +34,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def load_pipeline():
+def load_pipeline(resident=False):
     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false',
                       VIDEOX_ATTENTION_TYPE='SDPA', OMP_NUM_THREADS='4')
     sys.path.insert(0, str(VENDOR))
@@ -61,7 +61,11 @@ def load_pipeline():
     scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(str(model), subfolder='scheduler', local_files_only=True)
     pipe = QwenImage21ControlPipeline(vae=vae, text_encoder=encoder, processor=processor,
                                      transformer=transformer, scheduler=scheduler)
-    pipe.enable_model_cpu_offload(gpu_id=0)
+    if resident:
+        pipe.to('cuda')
+    else:
+        pipe.enable_model_cpu_offload(gpu_id=0)
+    adapter_audit['model_residency'] = 'cuda' if resident else 'cpu_offload'
     return pipe, adapter_audit
 
 

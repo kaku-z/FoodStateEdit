@@ -78,13 +78,14 @@ def color_mesh(vertices, faces, rgb):
     return mesh
 
 
-def closed_patch(points, patch, floor, R, interior_rgb, source, bottom_rgb=None):
+def closed_patch(points, patch, floor, R, interior_rgb, source, bottom_rgb=None, bottom_offsets=None):
     # One persistent pixel identity per visible vertex; underside shares coordinates.
     h,w=patch.shape
     yy,xx=np.where(patch)
     lookup=np.full((h,w),-1,dtype=np.int32); lookup[yy,xx]=np.arange(len(xx))
     top=points[yy,xx].copy(); low=top.copy()
     coords=top@R; low += (floor-coords[:,2])[:,None]*R[:,2]
+    if bottom_offsets is not None:low+=np.asarray(bottom_offsets)[:,None]*R[:,2]
     faces=[];edges=[]
     for y,x in zip(yy,xx):
         a=lookup[y,x]

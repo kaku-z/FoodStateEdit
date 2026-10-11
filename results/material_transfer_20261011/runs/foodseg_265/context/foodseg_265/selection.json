@@ -1,0 +1,19 @@
+{
+  "status": "selected",
+  "action": "scoop",
+  "material": "strands",
+  "chosen": {
+    "confidence": 0.8673459887504578,
+    "pixels": 1426,
+    "center": [
+      291,
+      233
+    ],
+    "radius": 21.466928045113082,
+    "score": 1.8809773546770727
+  },
+  "selection": "Automatic disk search on observed ingredient; no manual region",
+  "case": "foodseg_265",
+  "food_name": "pasta",
+  "input_only": true
+}

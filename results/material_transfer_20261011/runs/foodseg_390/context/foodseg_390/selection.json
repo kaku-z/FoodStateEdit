@@ -1,0 +1,8 @@
+{
+  "status": "outside_scope",
+  "reason": "No sufficiently visible plate boundary",
+  "case": "foodseg_390",
+  "material": "compact_solid",
+  "food_name": "hot dog",
+  "input_only": true
+}

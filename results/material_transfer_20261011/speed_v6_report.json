@@ -1,0 +1,710 @@
+{
+  "baseline_status": {
+    "status": "complete",
+    "stage": "complete",
+    "completed_stages": [
+      "plan",
+      "observe",
+      "geometry",
+      "finish",
+      "generate",
+      "detail",
+      "layers",
+      "exposure",
+      "harmonize",
+      "measure"
+    ],
+    "started_at": 1791715033.8616376,
+    "pid": 1299804,
+    "gpu": 3,
+    "updated_at": 1791715808.1515546,
+    "elapsed_seconds": 774,
+    "case": "f4f9974d03abf29f",
+    "stage_started_at": 1791715790.2591379,
+    "food_name": "couscous",
+    "material": "granular",
+    "quality": [
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 11,
+        "food_iou": 0.9128676470588235,
+        "food_area_ratio": 1.001153846153846,
+        "centroid_shift_in_bite_widths": 0.022754598347265256,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.006951340615690168,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 23,
+        "food_iou": 0.9167921686746988,
+        "food_area_ratio": 0.958076923076923,
+        "centroid_shift_in_bite_widths": 0.016022694385141825,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.036742800397219465,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "quality_status": "geometry_measured",
+    "finished_at": 1791715808.151552
+  },
+  "candidate_status": {
+    "status": "complete",
+    "stage": "complete",
+    "completed_stages": [
+      "plan",
+      "observe",
+      "geometry",
+      "finish",
+      "generate",
+      "detail",
+      "layers",
+      "exposure",
+      "harmonize",
+      "measure"
+    ],
+    "started_at": 1791719710.515032,
+    "pid": 1312086,
+    "gpu": 0,
+    "updated_at": 1791720119.958782,
+    "elapsed_seconds": 409,
+    "case": "f4f9974d03abf29f",
+    "stage_started_at": 1791720102.281105,
+    "food_name": "couscous",
+    "material": "granular",
+    "gpus": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "execution": "parallel-v6",
+    "active_stages": [],
+    "quality": [
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 11,
+        "food_iou": 0.9092904169714704,
+        "food_area_ratio": 1.0076923076923077,
+        "centroid_shift_in_bite_widths": 0.02620977627352941,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0019860973187686196,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 23,
+        "food_iou": 0.9229902329075883,
+        "food_area_ratio": 0.9688461538461538,
+        "centroid_shift_in_bite_widths": 0.02430556666417176,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.044687189672293945,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "quality_status": "geometry_measured",
+    "finished_at": 1791720119.8719916
+  },
+  "baseline_appearance": {
+    "stages": [
+      {
+        "stage": "generate",
+        "seconds": 53.08796712430194
+      },
+      {
+        "stage": "detail",
+        "seconds": 221.70453447801992
+      },
+      {
+        "stage": "layers",
+        "seconds": 113.35631075222045
+      },
+      {
+        "stage": "exposure",
+        "seconds": 156.3730601980351
+      },
+      {
+        "stage": "harmonize",
+        "seconds": 135.3038779059425
+      }
+    ],
+    "seconds": 680.5916483970359,
+    "model_loads": [
+      {
+        "seconds": 26.72792164608836,
+        "key": [
+          "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+          "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+          true
+        ]
+      }
+    ],
+    "cache_entries": 1
+  },
+  "candidate_appearance": {
+    "seconds": 259.6003322782926,
+    "gpus": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "model_loads": [
+      {
+        "gpu": "0",
+        "seconds": 32.726802359800786
+      },
+      {
+        "gpu": "1",
+        "seconds": 33.86454605543986
+      },
+      {
+        "gpu": "2",
+        "seconds": 34.288939397316426
+      },
+      {
+        "gpu": "3",
+        "seconds": 34.24759396491572
+      },
+      {
+        "gpu": "4",
+        "seconds": 35.112586746923625
+      },
+      {
+        "gpu": "5",
+        "seconds": 34.33706237375736
+      }
+    ],
+    "batches": [
+      {
+        "stages": [
+          "generate"
+        ],
+        "seconds": 54.43375056004152
+      },
+      {
+        "stages": [
+          "detail",
+          "layers",
+          "exposure"
+        ],
+        "seconds": 128.9628369966522
+      },
+      {
+        "stages": [
+          "harmonize"
+        ],
+        "seconds": 68.86002521729097
+      }
+    ],
+    "tasks": [
+      {
+        "stage": "generate",
+        "gpu": "0",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/cases",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "11",
+          "--region",
+          "foreground",
+          "--food-anchor",
+          "0.65",
+          "--food-anchor-band",
+          "10",
+          "--food-anchor-surface",
+          "observed",
+          "--observed-context",
+          "--sigmas",
+          "0.9",
+          "--output-name",
+          "qwen_category"
+        ],
+        "inference_seconds": 20.895841888617724,
+        "wall_seconds": 53.2397976978682
+      },
+      {
+        "stage": "layers",
+        "gpu": "4",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/empty_detail",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "23",
+          "--region",
+          "foreground",
+          "--sigmas",
+          "0.95",
+          "--projection",
+          "0",
+          "--control-scale",
+          "0.85",
+          "--food-anchor",
+          "0",
+          "--output-name",
+          "qwen_empty"
+        ],
+        "inference_seconds": 55.40376618737355,
+        "wall_seconds": 55.40441903937608
+      },
+      {
+        "stage": "layers",
+        "gpu": "3",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/empty_detail",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "11",
+          "--region",
+          "foreground",
+          "--sigmas",
+          "0.95",
+          "--projection",
+          "0",
+          "--control-scale",
+          "0.85",
+          "--food-anchor",
+          "0",
+          "--output-name",
+          "qwen_empty"
+        ],
+        "inference_seconds": 55.95598047366366,
+        "wall_seconds": 55.95645599765703
+      },
+      {
+        "stage": "exposure",
+        "gpu": "0",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/source_exposure",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "23",
+          "--region",
+          "all",
+          "--sigmas",
+          "0.85",
+          "--projection",
+          "0.5",
+          "--control-scale",
+          "0",
+          "--food-anchor",
+          "0",
+          "--output-name",
+          "qwen_source_exposure"
+        ],
+        "inference_seconds": 80.39294098783284,
+        "wall_seconds": 80.39323741430417
+      },
+      {
+        "stage": "exposure",
+        "gpu": "5",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/source_exposure",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "11",
+          "--region",
+          "all",
+          "--sigmas",
+          "0.85",
+          "--projection",
+          "0.5",
+          "--control-scale",
+          "0",
+          "--food-anchor",
+          "0",
+          "--output-name",
+          "qwen_source_exposure"
+        ],
+        "inference_seconds": 80.94692504219711,
+        "wall_seconds": 80.94736568722874
+      },
+      {
+        "stage": "detail",
+        "gpu": "1",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/detail",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "11",
+          "--region",
+          "foreground",
+          "--sigmas",
+          "0.95",
+          "--projection",
+          "0",
+          "--control-scale",
+          "0.85",
+          "--food-anchor",
+          "0",
+          "--food-anchor-band",
+          "0",
+          "--output-name",
+          "qwen_surface",
+          "--reference-resolution",
+          "512",
+          "--contour-context",
+          "0",
+          "--rgb-layout",
+          "0.8",
+          "--cut-material-weight",
+          "0.18",
+          "--source-reference",
+          "--fidelity-prompt"
+        ],
+        "inference_seconds": 113.22109474800527,
+        "wall_seconds": 113.22147251199931
+      },
+      {
+        "stage": "detail",
+        "gpu": "2",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/detail",
+          "--cases",
+          "f4f9974d03abf29f",
+          "--seeds",
+          "23",
+          "--region",
+          "foreground",
+          "--sigmas",
+          "0.95",
+          "--projection",
+          "0",
+          "--control-scale",
+          "0.85",
+          "--food-anchor",
+          "0",
+          "--food-anchor-band",
+          "0",
+          "--output-name",
+          "qwen_surface",
+          "--reference-resolution",
+          "512",
+          "--contour-context",
+          "0",
+          "--rgb-layout",
+          "0.8",
+          "--cut-material-weight",
+          "0.18",
+          "--source-reference",
+          "--fidelity-prompt"
+        ],
+        "inference_seconds": 113.72006640722975,
+        "wall_seconds": 113.72078511910513
+      },
+      {
+        "stage": "harmonize",
+        "gpu": "3",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/joint_detail",
+          "--cases",
+          "f4f9974d03abf29f_seed23",
+          "--seed-from-metadata",
+          "--sigmas",
+          "0.65",
+          "--region",
+          "all",
+          "--projection",
+          "0.1",
+          "--control-scale",
+          "0.55",
+          "--food-anchor",
+          "0.18",
+          "--food-anchor-surface",
+          "all",
+          "--food-anchor-band",
+          "4",
+          "--rgb-layout",
+          "0.8",
+          "--scene-style-reference",
+          "--output-name",
+          "qwen_joint_guarded"
+        ],
+        "inference_seconds": 65.3869310868904,
+        "wall_seconds": 65.38732287101448
+      },
+      {
+        "stage": "harmonize",
+        "gpu": "4",
+        "args": [
+          "--root",
+          "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd/joint_detail",
+          "--cases",
+          "f4f9974d03abf29f_seed11",
+          "--seed-from-metadata",
+          "--sigmas",
+          "0.65",
+          "--region",
+          "all",
+          "--projection",
+          "0.1",
+          "--control-scale",
+          "0.55",
+          "--food-anchor",
+          "0.18",
+          "--food-anchor-surface",
+          "all",
+          "--food-anchor-band",
+          "4",
+          "--rgb-layout",
+          "0.8",
+          "--scene-style-reference",
+          "--output-name",
+          "qwen_joint_guarded"
+        ],
+        "inference_seconds": 66.32946241088212,
+        "wall_seconds": 66.3299047537148
+      }
+    ],
+    "recipe": "Unchanged 40-step v5 inference, dimensions, seeds and composition"
+  },
+  "images": [
+    {
+      "seed": 11,
+      "size": [
+        512,
+        352
+      ],
+      "mae_0_255": 0.3562252160274621,
+      "foreground_mae_0_255": 3.74563856705287,
+      "identical_pixels_fraction": 0.8717318448153409
+    },
+    {
+      "seed": 23,
+      "size": [
+        512,
+        352
+      ],
+      "mae_0_255": 0.2818880948153409,
+      "foreground_mae_0_255": 3.2340391530163806,
+      "identical_pixels_fraction": 0.8849154385653409
+    }
+  ],
+  "policy_equal": true,
+  "selection_equal": true,
+  "baseline_job": {
+    "id": "29bda98fe9be406183c652c5d0cc5ad7",
+    "name": "v5-couscous-real-upload.png",
+    "status": "complete",
+    "stage": "complete",
+    "created_at": 1791715021.737054,
+    "completed_stages": [
+      "plan",
+      "observe",
+      "geometry",
+      "finish",
+      "generate",
+      "detail",
+      "layers",
+      "exposure",
+      "harmonize",
+      "measure"
+    ],
+    "size": [
+      512,
+      352
+    ],
+    "remote_started": true,
+    "mode": "material",
+    "updated_at": 1791715841.984988,
+    "connection_issue": null,
+    "remote_root": "/host/space0/guo-z/tf-ufi/web_demo/29bda98fe9be406183c652c5d0cc5ad7",
+    "started_at": 1791715033.8616376,
+    "pid": 1299804,
+    "gpu": 3,
+    "elapsed_seconds": 774,
+    "case": "f4f9974d03abf29f",
+    "stage_started_at": 1791715790.2591379,
+    "food_name": "couscous",
+    "material": "granular",
+    "quality": [
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 11,
+        "food_iou": 0.9128676470588235,
+        "food_area_ratio": 1.001153846153846,
+        "centroid_shift_in_bite_widths": 0.022754598347265256,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.006951340615690168,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 23,
+        "food_iou": 0.9167921686746988,
+        "food_area_ratio": 0.958076923076923,
+        "centroid_shift_in_bite_widths": 0.016022694385141825,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.036742800397219465,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "quality_status": "geometry_measured",
+    "finished_at": 1791715841.9838126,
+    "algorithm_version": "material-transfer-v5",
+    "before": "/api/jobs/29bda98fe9be406183c652c5d0cc5ad7/files/before.png",
+    "outputs": [
+      {
+        "seed": 11,
+        "url": "/api/jobs/29bda98fe9be406183c652c5d0cc5ad7/files/result_11.png"
+      },
+      {
+        "seed": 23,
+        "url": "/api/jobs/29bda98fe9be406183c652c5d0cc5ad7/files/result_23.png"
+      }
+    ]
+  },
+  "baseline_seconds": {
+    "submit_to_download": 820.2467584609985,
+    "server_start_to_download": 808.1221749782562,
+    "remote": 774.2899143695831,
+    "appearance": 680.5916483970359
+  },
+  "candidate_job": {
+    "id": "d3d6e0e9897542f6823c22e2caeed9cd",
+    "name": "v6-speed-couscous.png",
+    "status": "complete",
+    "stage": "complete",
+    "created_at": 1791719705.0293694,
+    "completed_stages": [
+      "plan",
+      "observe",
+      "geometry",
+      "finish",
+      "generate",
+      "detail",
+      "layers",
+      "exposure",
+      "harmonize",
+      "measure"
+    ],
+    "size": [
+      512,
+      352
+    ],
+    "remote_started": true,
+    "mode": "material",
+    "updated_at": 1791720132.4842541,
+    "connection_issue": null,
+    "remote_root": "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd",
+    "started_at": 1791719710.515032,
+    "pid": 1312086,
+    "gpu": 0,
+    "elapsed_seconds": 409,
+    "case": "f4f9974d03abf29f",
+    "stage_started_at": 1791720102.281105,
+    "food_name": "couscous",
+    "material": "granular",
+    "gpus": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "execution": "parallel-v6",
+    "active_stages": [],
+    "quality": [
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 11,
+        "food_iou": 0.9092904169714704,
+        "food_area_ratio": 1.0076923076923077,
+        "centroid_shift_in_bite_widths": 0.02620977627352941,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0019860973187686196,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "f4f9974d03abf29f",
+        "seed": 23,
+        "food_iou": 0.9229902329075883,
+        "food_area_ratio": 0.9688461538461538,
+        "centroid_shift_in_bite_widths": 0.02430556666417176,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.044687189672293945,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "quality_status": "geometry_measured",
+    "finished_at": 1791720132.4837697,
+    "algorithm_version": "material-transfer-v5",
+    "before": "/api/jobs/d3d6e0e9897542f6823c22e2caeed9cd/files/before.png",
+    "outputs": [
+      {
+        "seed": 11,
+        "url": "/api/jobs/d3d6e0e9897542f6823c22e2caeed9cd/files/result_11.png"
+      },
+      {
+        "seed": 23,
+        "url": "/api/jobs/d3d6e0e9897542f6823c22e2caeed9cd/files/result_23.png"
+      }
+    ]
+  },
+  "candidate_seconds": {
+    "submit_to_download": 427.4544003009796,
+    "server_start_to_download": 421.9687376022339,
+    "remote": 409.3569595813751,
+    "appearance": 259.6003322782926
+  },
+  "speedup": {
+    "submit_to_download": 1.9189105501860446,
+    "server_start_to_download": 1.9151233325252341,
+    "remote": 1.891478564726011,
+    "appearance": 2.62169020518602
+  },
+  "scope": "One real 512x352 RGB input, two seeds, fresh per-job processes; v5 recipe unchanged. Extra idle GPUs trade higher resource use for lower latency. Not a general latency or visual-quality benchmark.",
+  "hardware": {
+    "server": "gp40",
+    "gpu": "RTX A6000",
+    "baseline_gpus": 1,
+    "candidate_gpus": 6
+  },
+  "download_zip": {
+    "files": 11,
+    "crc_error": null
+  }
+}

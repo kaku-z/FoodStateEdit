@@ -1,0 +1,3154 @@
+{
+  "publication_date": "2026-10-11",
+  "version": "material-transfer-v7",
+  "hash_basis": "Exact staged Git blob bytes. Text checkout line endings can differ by platform; runtime freeze files independently record deployed bytes. This manifest excludes itself.",
+  "historical_runtime_freeze": "freeze_algorithm_v7.json",
+  "scope": "Code, public benchmark originals and generated images, per-case policies/statuses, runtime summaries. No model weights or arbitrary user-upload history.",
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "bffd2fee7f82b7b272eea9f363811ae22a38ac02126b74cddb6358e5f61d3f6f",
+      "bytes": 25925,
+      "git_blob": "e172f4ce2dc5c8b069b166e6a8d1e6dd36a32a89"
+    },
+    "PROVENANCE.md": {
+      "sha256": "5e433d2ae1605bb47d64880fe2a3a636c01a43c48a692ca2fcef9deea75c57c1",
+      "bytes": 8910,
+      "git_blob": "c0b000a0a1e36ec925365219d8d66359fe9ea2f0"
+    },
+    "README.md": {
+      "sha256": "635d97c261c2b5107847ce4b73acffd9bb7c328c2d6b5861f671fed43372ad75",
+      "bytes": 22823,
+      "git_blob": "43f372c403d38d9107cd9cf2f08be5121a284ac3"
+    },
+    "configs/category_bite/sausage.json": {
+      "sha256": "d8df680bcc5e5d5f22b368b0be503374342553b19851bd616da31e48e8f05909",
+      "bytes": 772,
+      "git_blob": "94749df0d8ef11a7cc6d7b15b5c614f1ccddf8e4"
+    },
+    "configs/category_bite/sausage_material_v3.json": {
+      "sha256": "47a971cb1311b0a1e6d9371742f47220f94eafd6d0cefd0958fd289fa6bd7116",
+      "bytes": 1556,
+      "git_blob": "b46d69f3a54eb7c71394bf508d692d44bbde2bc0"
+    },
+    "configs/category_bite/sausage_visual_v2.json": {
+      "sha256": "52320120d0ece162a4b6a9489bb082a123105acf8ee0a4d41bf0c8270dcd6d97",
+      "bytes": 1087,
+      "git_blob": "74eb53231d0a7746c244f0b6d9f862351d08d02c"
+    },
+    "demo/.gitignore": {
+      "sha256": "6c68a0856fec76102fcc07f3f50df89b55becf17cb092e0f28c4829a52e33ccd",
+      "bytes": 19,
+      "git_blob": "5b478e6e6b7f6c8b2e571bca77066c7a18817a92"
+    },
+    "demo/README.md": {
+      "sha256": "113e14e0ac1fadecd330155a4f8846de7a66aa0c7229c281f02d4254f39c5241",
+      "bytes": 12909,
+      "git_blob": "c0a33c0c03126775c0e8d1aa217a3ff6f0ee31a1"
+    },
+    "demo/Start Demo.cmd": {
+      "sha256": "0509ab351b7cc1fbefd560e9b38206702e4fef61489941509a651fb0c0d6a8f1",
+      "bytes": 57,
+      "git_blob": "17f02963d2bd011b888df6838208943d937d52aa"
+    },
+    "demo/package.py": {
+      "sha256": "71b323b7d1dc7d9654680899d747ee13895318dcc8d2dc581f1239520238dca5",
+      "bytes": 2117,
+      "git_blob": "01cb8f4c044b81ba98af20943bca1d705e472b83"
+    },
+    "demo/remote_runner.py": {
+      "sha256": "cba79d59ec399f0ccd284ae380cef0e9011873fab61d81f06ebcd380a749e87e",
+      "bytes": 10225,
+      "git_blob": "aa52213b22e29dfcaaecdb4ec37f3cac1e0b361a"
+    },
+    "demo/requirements.txt": {
+      "sha256": "02d9b72d7e9c3fe4ed6d8dddbcd3e15d0605528a6f217ab6d76e47df2f775fc8",
+      "bytes": 50,
+      "git_blob": "5d9ffe54d504c6f494693b8ff0a41dbd64922fef"
+    },
+    "demo/server.py": {
+      "sha256": "d9339137407889fb9aeb22d750c2e3b9ffacb93f9cc58b6f2a7a2b5b6a77798b",
+      "bytes": 13509,
+      "git_blob": "65ff918278ed3cecd113bf81e9c06a9613508b0d"
+    },
+    "demo/start.py": {
+      "sha256": "e5acc7e19ec36192f28ffaa126b5ed040e551c5eb0be9dedea2055b342be2dd2",
+      "bytes": 1685,
+      "git_blob": "d7353a5de58d4a4b34c90a72c35b544bf57923f2"
+    },
+    "demo/static/app.js": {
+      "sha256": "9d1d3a096c48d492551af2372557be2caaebb0864e67c4913c921a750315ec28",
+      "bytes": 16216,
+      "git_blob": "c47bd570cf5f9d49057130580803821fb5edfd3f"
+    },
+    "demo/static/index.html": {
+      "sha256": "ca5f4d7ffd55dbef28635bdc7bf3e2eae6ba213511b943de9aac5000356daf0a",
+      "bytes": 7646,
+      "git_blob": "6d7d9542f174088f4f5fe031aab9c18131b48ae4"
+    },
+    "demo/static/style.css": {
+      "sha256": "a753c57bde4f5462a9d165d6087726a77ef18321e0eabdc7a81074e6cc9711ea",
+      "bytes": 14170,
+      "git_blob": "1a961a9cad71fac96a51bc6244266815c7f450a1"
+    },
+    "foodstateedit/__init__.py": {
+      "sha256": "558e56f5e0e7a88130db97ed0ced79406f62d37cfaef78f69b06bfaf4b2072bf",
+      "bytes": 331,
+      "git_blob": "5222162a3906af25677996e9bb275cf203a51163"
+    },
+    "foodstateedit/acceptance.py": {
+      "sha256": "728b895c2a5037f8d9eac56be0c3464bbc0604f34c33bfbbdc54b0e28a6cd968",
+      "bytes": 4369,
+      "git_blob": "52aa0227cf9330de1b1a5d0eb4f807bde26cafaa"
+    },
+    "foodstateedit/appearance_refinement.py": {
+      "sha256": "ecdc2e8f4795568bf65a285e9c5e4ed5220b7d216e5bc1790d7b492907209eb1",
+      "bytes": 6190,
+      "git_blob": "49ae5e033784e94779abc6bdf4ffca0ea2a9c4f8"
+    },
+    "foodstateedit/contact_guidance.py": {
+      "sha256": "63aa58a906c868bd1fb94436e18980258ee455ff120937b27259e6cc42fe1ca0",
+      "bytes": 6600,
+      "git_blob": "6cbb3654ac568a05b4eeb0e9c88e54477a7da7da"
+    },
+    "foodstateedit/e2e_pipeline.py": {
+      "sha256": "8518c1b34b5159ac363c910cacab3a1bf0b86f0972b36fc078f23a0326efde45",
+      "bytes": 8689,
+      "git_blob": "44fa30402c5efe60415ca829d218fa2faaacb581"
+    },
+    "foodstateedit/engine.py": {
+      "sha256": "3ca682fb001d169dfbecbfe3a12218e2008ae8ff712dffbdb3cbd0e9fce2c839",
+      "bytes": 7205,
+      "git_blob": "35ad5bedfa6aed439facb812025c21cdc7933d9a"
+    },
+    "foodstateedit/first_bite/__init__.py": {
+      "sha256": "553c5f6d2a7cb47d28a39ab19b39096940d029defb25121ec512baeed26b643d",
+      "bytes": 80,
+      "git_blob": "c9bcd70f936c7ec2345739313d91b12c5f8e41b5"
+    },
+    "foodstateedit/first_bite/geometry.py": {
+      "sha256": "6d93a36d09660f0be5863f3d67a17bc574e12a5f24e4296fb5ac2223d267edae",
+      "bytes": 9344,
+      "git_blob": "a7a72acf3ca3862a164d807a170172583a61be28"
+    },
+    "foodstateedit/material_lineage/__init__.py": {
+      "sha256": "3fe6f35b8bf03c8b27c1b1647f0ba879eea8b811e2728fb331db45a4b971f67f",
+      "bytes": 509,
+      "git_blob": "46432c46e1b633aff20d41734a6cbf08f9e0a47a"
+    },
+    "foodstateedit/material_lineage/core.py": {
+      "sha256": "ed203fc7882f5cf63820ec769758c88fb6b117f4dffc138491fd7ecfe9839289",
+      "bytes": 19317,
+      "git_blob": "bd182396b71149c436575a1d5b716ca2a09369a0"
+    },
+    "foodstateedit/material_lineage/deformable.py": {
+      "sha256": "1daca04d955df88244399dec658a845f16eef7a2108d22fede2e7e51b9e85ee6",
+      "bytes": 17614,
+      "git_blob": "4e12ae214f82c1c37d46af51b8548b6bcae1a3d5"
+    },
+    "foodstateedit/material_lineage/exact_partition.py": {
+      "sha256": "781638059db2d3b3136e2883cf95655bbb9cfa6496a8c1d2b1642cdf380e033f",
+      "bytes": 12053,
+      "git_blob": "304b8008699c77ec4116bc2bec8643e81e98827e"
+    },
+    "foodstateedit/material_lineage/learned_mld.py": {
+      "sha256": "feb81fad4d5467304149e84db843c17f8fc89592e5bbe3dad74a6d4ca7bf569a",
+      "bytes": 13500,
+      "git_blob": "52e71ae703a63ec2ea7be05f67484196f71d27df"
+    },
+    "foodstateedit/material_lineage/mld2.py": {
+      "sha256": "637c8cddaa49e28492d5b7e209fd6fb38b3a18dc39ad7f05c424c13c62944454",
+      "bytes": 9978,
+      "git_blob": "591d09e357d4a9a7a3ede72bf83127b51cb382c2"
+    },
+    "foodstateedit/material_lineage/mld2_depth.py": {
+      "sha256": "690806f5ef0960eed1a0bcecfb2958451a14946cf61861b9766cfdf3732aebee",
+      "bytes": 3048,
+      "git_blob": "696c8fbccf7dc7c4e65f3e9c74ee01fa7416856f"
+    },
+    "foodstateedit/material_lineage/observations.py": {
+      "sha256": "84e6aa072dccbc9671a7feb7ef0dd93b62509c4f67f3f718a222dfd138a85df0",
+      "bytes": 750,
+      "git_blob": "6f3d61647491ac9e8e53472237566839016b8022"
+    },
+    "foodstateedit/material_lineage/photographic_state.py": {
+      "sha256": "4045006c5f7493c46fb5e8303bd09b880776dfa23e07709ec24406f9b869d7f0",
+      "bytes": 2308,
+      "git_blob": "f94163cce1fdd8e4103e509cbfc59137522ec9b6"
+    },
+    "foodstateedit/material_lineage/spoon_surface.py": {
+      "sha256": "4ee3091071042cf6ec9367d6095259e0a6ff591be2cc1931e18bfd8693f2ccfe",
+      "bytes": 3874,
+      "git_blob": "80e4a4eee7e0e6f8e10b0c353c1c71630f4319c7"
+    },
+    "foodstateedit/material_lineage/strand_selection.py": {
+      "sha256": "e1331b01d1949fc4e85f3a189fc3cb0edb4ac8fb6ab6748822b0db75a240362e",
+      "bytes": 3476,
+      "git_blob": "70dcb7b2b2e7b5d9486e0e20a2c27e3546fdd919"
+    },
+    "foodstateedit/material_lineage/strands.py": {
+      "sha256": "f4371246b1cc9a2eb4491dee92ff24d15f9bad9be8b915fa461894b1815a0045",
+      "bytes": 30868,
+      "git_blob": "115ed4a129e8a8d6da326bc941c8c125c4d2a1be"
+    },
+    "foodstateedit/material_lineage/topology.py": {
+      "sha256": "e1e896c69025ad5ed833c5cccce60d6c700e4e8af2b90f4c4e1c480e818bb920",
+      "bytes": 10098,
+      "git_blob": "4183ceccec5fbdd5c688682109c3b99c63ca3e21"
+    },
+    "foodstateedit/material_lineage/utensil_placement.py": {
+      "sha256": "eb260ba31608736b572daf155725bdc22767e2976274f2e4dd6c895f77cfa1f9",
+      "bytes": 1600,
+      "git_blob": "13b30d1169131065554cf28d1e961cb315799c7f"
+    },
+    "foodstateedit/material_transfer/__init__.py": {
+      "sha256": "5ce5fbea6ca1947bc79d9f890f0d056b5b18a63a5b18b8b95fac73b25a060aed",
+      "bytes": 216,
+      "git_blob": "884ec9224a96ee0c4ea615115b6a28be59abba8d"
+    },
+    "foodstateedit/material_transfer/core.py": {
+      "sha256": "9da3498954ffda83669189dbdc4e79adfe940bb5336afdea73051e79536869b3",
+      "bytes": 7549,
+      "git_blob": "c4de27bc2e3336fb2c0f79f7cf9883ef921f1e75"
+    },
+    "foodstateedit/material_transfer/identifiability.py": {
+      "sha256": "aefd6a0b7e2276482b72f79a324ea0315ec12de26d5f54b5d751de87b06f69d4",
+      "bytes": 6373,
+      "git_blob": "bce93705877e4eff2949132b4a6703a2bb972c1d"
+    },
+    "foodstateedit/material_transfer/sensitivity.py": {
+      "sha256": "4ef7382689d6b121ecd96dca93277744295f670380deb9c6f12009df8921ce1b",
+      "bytes": 5840,
+      "git_blob": "e49d5f61209f8c2afba6d07e2d35ee0f5872fc67"
+    },
+    "foodstateedit/model.py": {
+      "sha256": "2a8a71a5a253a52ebab259b04ed65137d50d203dc68fb06abc2d99a2d736737f",
+      "bytes": 3803,
+      "git_blob": "5f8059276d2edab7d1a0c25afb4b9337f25e877d"
+    },
+    "foodstateedit/observed_edit/__init__.py": {
+      "sha256": "4c8018970e97734d293677b625eae86eeea67b142c7b52dbf8c31645b6e3cb18",
+      "bytes": 81,
+      "git_blob": "0d47c55373d6c82211598eacf2292adf11deacdf"
+    },
+    "foodstateedit/observed_edit/appearance.py": {
+      "sha256": "fdb321a10b08b9ced38e8a7e3f33392b8561e22e571dd4a6880300cb079b3a82",
+      "bytes": 1515,
+      "git_blob": "12892a1280c570f7835659a5de73e23d5fa5eaf8"
+    },
+    "foodstateedit/observed_edit/constrained.py": {
+      "sha256": "ac260c17dffd1ba637b2134f6f7be168741b2bcb20a781d916e045e34cbed4a7",
+      "bytes": 5924,
+      "git_blob": "8b4e51da5a94d61f55818edf3dba028821797753"
+    },
+    "foodstateedit/observed_edit/core.py": {
+      "sha256": "f5c5453396face9cef5b670a31c9cc6d7a6d9198a61bdaff84e6308359e06dd1",
+      "bytes": 3823,
+      "git_blob": "f93165c3e2badf14b195cd9c91abf7ee0f1cfac5"
+    },
+    "foodstateedit/observed_edit/interior.py": {
+      "sha256": "3d6f7fe5368c5d043e6d9d9cc59b081ec8611c2377e2589981a39d8d50e917bf",
+      "bytes": 2787,
+      "git_blob": "172f997f6ee6ee0be7f6da25edf5e0476e2e78c9"
+    },
+    "foodstateedit/observed_edit/projection.py": {
+      "sha256": "e088fd0eacecf5c2260312a8777ff25c5fd3af09d73ec3ad96d81399999d16b2",
+      "bytes": 1195,
+      "git_blob": "802cd7fcaa5986e5f2ae48db0b60debbbcf09602"
+    },
+    "foodstateedit/paired_exposure/__init__.py": {
+      "sha256": "3d200946aecae8fc609da9f50924058d2a7f843945e63d1a70b30a3fdf6f7a8a",
+      "bytes": 88,
+      "git_blob": "8c6d7cb807238788df37264c3e10f50400defcf6"
+    },
+    "foodstateedit/paired_exposure/aligned_eval.py": {
+      "sha256": "8b16b75147551465536029e2fcc7fd2879c30a21ee5dede31db335068df71f04",
+      "bytes": 5467,
+      "git_blob": "6571d01a2b55be1839e19e0271b094d1fb13c231"
+    },
+    "foodstateedit/paired_exposure/band_fusion.py": {
+      "sha256": "0994309b0f3cbc97a8755adda7a0fac90a8e391ef968fe5287ad2fd083acb0e5",
+      "bytes": 1647,
+      "git_blob": "f4cb245c88add2627bd5024a50e29ee8c8fad902"
+    },
+    "foodstateedit/paired_exposure/core.py": {
+      "sha256": "2b724325e3ed8b47a8d8d04006beedc4d60de05cb0120d73c4302b559974bfaf",
+      "bytes": 4583,
+      "git_blob": "339237983149c17124d339551f55194d3a51d6e8"
+    },
+    "foodstateedit/paired_exposure/gradient_fusion.py": {
+      "sha256": "9c39de388d4a422c4a3064069d34b22b6863de0ee13f187465b9f085992d88b5",
+      "bytes": 7574,
+      "git_blob": "a89b3c5375a887204995e6848af865072235b6cd"
+    },
+    "foodstateedit/paired_exposure/material_prior.py": {
+      "sha256": "39f72d439de794439ccc5a1cf15222a651b858929e2bfce1372a2ec1cc73805f",
+      "bytes": 1262,
+      "git_blob": "bb204f8c8e1e9f82366ba40f9b083957f4df8d69"
+    },
+    "foodstateedit/paired_exposure/material_reconstruction.py": {
+      "sha256": "2f585862727914d84aaf4683a54751d3634b527344a7519374c0440f1e68f9a8",
+      "bytes": 12966,
+      "git_blob": "738a3576ef138e641ab1e821ac8377699b585bd0"
+    },
+    "foodstateedit/paired_exposure/material_state.py": {
+      "sha256": "a9187767e7f1a687cef7614ed1ddd04a8aecf0d48807d098f0a5e380b5c37881",
+      "bytes": 1064,
+      "git_blob": "36e997ab39c8e3575dffceeb0f011bb78f2fb448"
+    },
+    "foodstateedit/projection3d.py": {
+      "sha256": "181727cb57c11a4253007268686ff8975695c7eafb683e160720cbb2b52176e0",
+      "bytes": 7140,
+      "git_blob": "8b7b8575f37dfc1654cc1a236ea82516f5f0656d"
+    },
+    "foodstateedit/state_transfer/__init__.py": {
+      "sha256": "3e10696332da394ed3c5eb664f1d449eaff235b95a199d1e873a41c106011b21",
+      "bytes": 418,
+      "git_blob": "54ae96070de4f5f5982ee775643596247ab37af1"
+    },
+    "foodstateedit/state_transfer/bridge.py": {
+      "sha256": "36e7e4eef003960395569f0f49a0a3c8d95d2b4526aa11dd3af97cb4fff7cd9f",
+      "bytes": 1934,
+      "git_blob": "6c050bcfd62ff4ccb927a76ccdbd147ba77a688d"
+    },
+    "foodstateedit/state_transfer/geometry.py": {
+      "sha256": "756fd4be41a91cb58e90cd37dd78e5a48bbda7c7dca379fdd5e80c80e993c985",
+      "bytes": 8992,
+      "git_blob": "af603d11b911f4d366974fdda045ff883ce7bb7d"
+    },
+    "foodstateedit/state_transfer/routing.py": {
+      "sha256": "b2138d2ad202968b0426ffdf72c862c82772f067de7aaf1e65d88809a163e25e",
+      "bytes": 6288,
+      "git_blob": "e3c1f2114d27337e7bf1e49ba8ccc61612cd3efd"
+    },
+    "results/CURRENT_RESULTS_INVENTORY.md": {
+      "sha256": "edd8b2030065bc57b064242614a9e71d4262393878be080b029a519bfa8e88b1",
+      "bytes": 34435,
+      "git_blob": "0b5ebf98a827529ae574a5762490b8170db02128"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/README.md": {
+      "sha256": "b303eed9a16da6437719a2d19db25c05c51915f39b2523bfffd5b6fc8fc0242d",
+      "bytes": 695,
+      "git_blob": "a0c3f61a38444b83ea0c308b554170bf0d2712d2"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1558116001/before.png": {
+      "sha256": "5e8862b82ebb06b29a6c989882a3b71cf83975b7e53d8cf2dc0d437cf82ffa6f",
+      "bytes": 469969,
+      "git_blob": "3da8fc0dac3e964a5889f8063fd6c13b221b312a"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1558376984/before.png": {
+      "sha256": "6bdf428793a52e9958bc05c7c85f53f91e2506f75193cb0dff692690aed95dfc",
+      "bytes": 409217,
+      "git_blob": "a5ebaf16d3496324a4bf780ecc81ef44239b4673"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1559581378/before.png": {
+      "sha256": "f91d9f549319d50cf15097451a709619979b0eaf4e18b553bb5ea13ff8bc2962",
+      "bytes": 437775,
+      "git_blob": "11628141b922f16c978412ce55ec8432b7517ad2"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1560360112/before.png": {
+      "sha256": "804291bab521317708eda0a85430c2c417838a976f459ee786fab4951289d1f0",
+      "bytes": 395813,
+      "git_blob": "02bec9a75c3278431a34c04170dffb3cb6f67001"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1560527225/before.png": {
+      "sha256": "d739892bd361f7f2fae0b72a4e36e56b47802187dbf61c7721b5fb004c933ab6",
+      "bytes": 374133,
+      "git_blob": "db0e8b2e40459992b96634d1bf5b9bdea5142db8"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1561392459/before.png": {
+      "sha256": "ad735e423fe19219061057c24abbd67d01fee1348978cc0e288a2b8d67377516",
+      "bytes": 358509,
+      "git_blob": "18bdaa9d808089855046130742d493c1ffa8afa1"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1561737248/before.png": {
+      "sha256": "07d066a9be728b5126138d068610c0c8f0a3709d0f222432d76b5801f4b3b593",
+      "bytes": 287474,
+      "git_blob": "5d1d0d81a07234cd9deade02eb17cf036d476406"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1562173381/before.png": {
+      "sha256": "d84c96f856ab73ab1ca7d709a0de868b89641ad1291b954fd64ab4a910597646",
+      "bytes": 193943,
+      "git_blob": "408ad27a4595bb97e10b6e440705829aed3a4d86"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1562602589/before.png": {
+      "sha256": "9f0a4982c34a158f5096780ee9bc765e1e1a7a79fd2953643e32b1ab3c5ae523",
+      "bytes": 201821,
+      "git_blob": "2ac286ab764054fb3806b3f951338d5c357e4bc6"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1562774504/before.png": {
+      "sha256": "e645e4bb06a23380f3cd1dbeb0c95e5cbb403ad127965e586983bea7a3d33344",
+      "bytes": 220012,
+      "git_blob": "12297906ad611fadd057b0eb167f35bad10c87c9"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1563813395/before.png": {
+      "sha256": "72727572512596632bb7f26c3637fbb2d3bdb0b50641aa60ad90da5726663512",
+      "bytes": 262259,
+      "git_blob": "d73ce8e8604500c847e696a7bd8232b48c91b468"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1564159588/before.png": {
+      "sha256": "9ebfe4c73c5fcc2acdbda594c9b38a056d509c67e580e5d5217c8af8bbc11175",
+      "bytes": 216285,
+      "git_blob": "99a6f8b59181243fbe4bdfae5c6c38b59d92f7b9"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1564588688/before.png": {
+      "sha256": "97bb286308007ec50d6f138018a1d097184df265433d240188e9147e2996fc83",
+      "bytes": 203161,
+      "git_blob": "6653ea6fc919485a6300661cb053658a08d493e7"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1565021220/before.png": {
+      "sha256": "7ff7c8b79488e8b893724c963be299f32e9dd6c158990251ef9d333e09a3371d",
+      "bytes": 261833,
+      "git_blob": "1aa0287823ba690beaf98e3ab05fdfbcb44f66a8"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1567789190/before.png": {
+      "sha256": "32307d0f12d427ac370587bb7936f1bf5c6587871e1e9331914530eaca3ba926",
+      "bytes": 273639,
+      "git_blob": "3869eacb20cc2b6cc165f80e8558064cac0af2f6"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1571931678/before.png": {
+      "sha256": "47f6910e11b684d9aea8a934adb32a6a56adf5bf3313ed655f738fdbb9f92ba1",
+      "bytes": 472633,
+      "git_blob": "937ff61e605dc1a2048c36536a6a57fceaaf67e4"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1572453753/before.png": {
+      "sha256": "939b4cc21a483639ad11d6de4ff892a0c94e108bcbb5673fd7167ea9873dcea5",
+      "bytes": 464059,
+      "git_blob": "a672b568cbcac89f898a5ec6810b2d272ecd0b60"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1572540238/before.png": {
+      "sha256": "3dca89335c2288e232a5398b22c294411f8a9b4fd3f0125237a8a496583d80a8",
+      "bytes": 462647,
+      "git_blob": "4ff5f7e2afae1dd544ce73b3a11fa61f98f8e6e5"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1573665080/before.png": {
+      "sha256": "0a98d0fd8fd398eb42fe4b52f528392b7a12d7d24bfb22a70f9d97655a772140",
+      "bytes": 427602,
+      "git_blob": "ac363a3f8be5e2cce8d3634361bf2b336ab2a18b"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1574357682/before.png": {
+      "sha256": "a5dd1a06224f1103ecac72d2023140d7dc4319a081d7f8cf10c0309ec20477f1",
+      "bytes": 434859,
+      "git_blob": "c91d9dd8d11c903048e8c2b90abc0795f2e57834"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/inputs/dish_1575481443/before.png": {
+      "sha256": "a61eebba31718775a9e18220fa7e399de850e1b40f986d5f8fb7fa283a1fb496",
+      "bytes": 458272,
+      "git_blob": "c1a73d7ca76f12871c2cae740e96c093dfae41c3"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1558116001/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "a55a38d4744f522f155387d2b3d96fae8f4d06b1ba0a8903fd2bb649255f35cb",
+      "bytes": 472327,
+      "git_blob": "9f2ef1fcf220415585bb4dfd0746c48bfe316810"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1558116001/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "25cbd682fb29e7bdf7d1b763ae62add2b3b776e973161c8aeb7874864786a69e",
+      "bytes": 471108,
+      "git_blob": "ca1f75ba3625512ee5da7864ba99f16535150428"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1558376984/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "403a78fb2d60ae2fbedd4d838002bc5b4d1d2a58f14a82b518915337581a129d",
+      "bytes": 413310,
+      "git_blob": "e9d926acce9944579d01c7b180cd65fcad8d761d"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1558376984/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "f4599d7b5a8fd324041e20092c8c5489715216a13b4e5f02e26fb43b9dae1815",
+      "bytes": 412128,
+      "git_blob": "261c481bde00bbccf786be56d85e711f67974546"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1559581378/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "1a886459363be2c6a34ec8dfacbcc6140a9068862f31b5fd48cf49e574b89e19",
+      "bytes": 439496,
+      "git_blob": "643353e1c8cb23a3ede90a0e4aeafda35c64af06"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1559581378/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "639370ce35afd5d6eb1a86069abaa67adaf3ea24c7efe9b488abf92bfcb06a69",
+      "bytes": 441194,
+      "git_blob": "d72bd5f9b986a0476cde580886c85fdff7b33aeb"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1560360112/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "be2f4e48a01a7e9ae9c748843931c5bb01de7dd26b82cc5ee6c52555d6e79e4c",
+      "bytes": 400051,
+      "git_blob": "f61f6a97082752fda1a42edc77088ac5a51ae9b4"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1560360112/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "7f39ab6047fb0380c67e5b40e3106913ca3e58773daeb2ac7a9fcc1850a6e85f",
+      "bytes": 398442,
+      "git_blob": "cd8619fbe17186672755aea1e9ca526ed2b987c3"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1560527225/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "065acd2d50e3c69d0e640935041a78889534cfd93f9fc99c7504588280a9798a",
+      "bytes": 389944,
+      "git_blob": "014dbb34b3b42c19638bb35f5767b8ff1351c784"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1560527225/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "660ad36b92a3fb1c2b3ab20d4a2fb29115017b1757521771b0e31fc24a864054",
+      "bytes": 386913,
+      "git_blob": "a6e3f5d8d75b82df19894b37a48a107b97423e3a"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1561392459/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "00cf75115857d86ca6b91783ef3203c269192e41c5c5fb5c500558e30d65c959",
+      "bytes": 366569,
+      "git_blob": "1601c0fcb5eb519e5e0e45d8825a81020f1551ec"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1561392459/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "7f009a063a7629f9d8ff2fbc10919cb2a21d30e9f519bedf9bd361a3ddc257fb",
+      "bytes": 366679,
+      "git_blob": "68398ad8c4bdf6537990e7ab5d1b6fe22acfbb91"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1561737248/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "8744eaa31336b5c911f34dbe474cb529f7750aaebab7dc449fddfa2273b79063",
+      "bytes": 315740,
+      "git_blob": "c740a1484b2d224a17a77be16ffd6334f3a8b75e"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1561737248/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "f0f54b1e5f7bee3bc08cb4d47a12160edac12fc92b53b0271b7f03f12e070842",
+      "bytes": 315141,
+      "git_blob": "cba7e33ce2e4090e1291a50e8643d5f13181cf2d"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562173381/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "32ac6c1cd099a73d519d51f6566412bfd507423b7b93e52cb036e28ab7148738",
+      "bytes": 220775,
+      "git_blob": "7870df121480aab6168020156c1c2a0c4896f6b8"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562173381/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "96347f11d0fd1e2bf696f73e7618da783f8276c619d96d34d59bb2e452885a1c",
+      "bytes": 219636,
+      "git_blob": "4a4f40b90da4d91e78a6189ede88cae5c3f90462"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562602589/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "12118ef989e6c4b8c2fa7168a010b8b6aeea590ebf6b196782977be00dd09da6",
+      "bytes": 225778,
+      "git_blob": "c8baa57b521027410d419033a1742b9ec3c1fe7d"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562602589/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "44af7ccd51e9fa5703fedb88e3e50c95b085c8311e0bcf9ab69aa19da3fdbb47",
+      "bytes": 224655,
+      "git_blob": "80a0020dae91b17246c6abf58afaeee98841e7fa"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562774504/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "d9853802981d2abe6ad4e003d788da88c752cbf9ddd9c885c99f456e7d3e88d2",
+      "bytes": 252620,
+      "git_blob": "b33fcf42406f4d105d24115b447414b55433af19"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1562774504/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "c035816d7691ce97d63bd15eaf9d5e124413cd7414b79b3a9c5030be0b48de7b",
+      "bytes": 251716,
+      "git_blob": "278b531edf54505241bc13ec814b076fbea01649"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1563813395/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "4b6980ccc7cf7dc15e1e23d03538b3cec2855868576fe13bb25506214552ffb9",
+      "bytes": 294095,
+      "git_blob": "12ecb722b201c6c88a3064497e72d06d0a649e17"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1563813395/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "cd1b2153428ee7649fc8dd6785929003fa432090872f11aba4d869e352ecfbe5",
+      "bytes": 292724,
+      "git_blob": "cb5eba4b4282e646ad413c50c229ebc00203f042"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1564159588/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "cf9343e7e53b3ea67ae249311884a7f5d6b247a2622e8d2a4b6f8c23db59c54c",
+      "bytes": 235165,
+      "git_blob": "79349e311060d277e29beb022b09dbe814c2d200"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1564159588/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "19610678b622aef5cc4d79b90764d62ff0f15f6f1668842293cb2bdf6b5b7ca6",
+      "bytes": 236403,
+      "git_blob": "3b7f925a2e6bce009298079ada8523d697224ec0"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1564588688/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "e030243104ae48bfcc9c835b6b7ad30f5b8dc593d769cbe7e28187c782570941",
+      "bytes": 231689,
+      "git_blob": "54bac146e9534fc9857a735db24678ec1fd725f3"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1564588688/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "a4196186cc968b7c35d337bbbfd2c19d9b555f895abe71dc0e0159fff45ded73",
+      "bytes": 229618,
+      "git_blob": "32df38919750f2d5ca40ed2b4584995bdd49c247"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1565021220/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "0ea5755d194dc3eb2c747f8fadb2f433b932c91fd4c13928947c2aac9327ea23",
+      "bytes": 286598,
+      "git_blob": "b2a01264f43b43096e6485d92a6a98cf09df638d"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1565021220/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "dcbdefa8f13094175be230c3fd3d4689089c0cd2d461f7d99dff917f082cfe34",
+      "bytes": 286061,
+      "git_blob": "9a298b9e0b8d95ab0a323941fd614e4bd7f8d28b"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1567789190/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "40a89608b164d29373bab94bd896a26f7c069c9e05f67c52d1ca5cebd4c4bf84",
+      "bytes": 293266,
+      "git_blob": "a0e60b5ccccbbb8d15110a02c7fe07fb1a81ba7c"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1567789190/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "9f3e1378136c90258a083cbdf05f4df43f651343aab2aa9c1463bed574558423",
+      "bytes": 290976,
+      "git_blob": "2ef6ee27ed076dc8cfd63222c9ad79f142e70bbe"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1571931678/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "ce9f95579311c84fcf10b6eb12575e68af780ce991117fd66f49942703bfe1f8",
+      "bytes": 458245,
+      "git_blob": "28bc7e2a9937580bd861bfd4a33804b1c72ab4f1"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1571931678/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "1804cbb508c619c7b4e1826e375890cf9e72a4be49a654b99507be244d1ccaae",
+      "bytes": 456648,
+      "git_blob": "f0cb9b691bc5b3947871920bf3d589ba469c419d"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1572453753/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "5815161075df6efd5b63f1a3f796928efeb20242aff0845ea88ce07ca6bf3550",
+      "bytes": 458818,
+      "git_blob": "5a1ff48d100b643221d2c5219bc91eb21b61501a"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1572453753/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "895b4aa017336e2945475811e3451450736f9852c554ee02148b929b13973bb6",
+      "bytes": 458037,
+      "git_blob": "0da769f8ad55a0d462bc93768e87f3e22f1b6d66"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1572540238/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "a15734b3cff1634387c7745a998af8fd387a6d4bc8cc1543f6b4253c06b9c951",
+      "bytes": 459976,
+      "git_blob": "f7e8f7747d22a8aceb7af31a4b6b8fc22c699492"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1572540238/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "991ce1ffd21b9da9df4e2c855d220c4c7254f8107e6cb295d0feed5f3c1d2532",
+      "bytes": 460436,
+      "git_blob": "daf210a127eaded9956c73545ea41acec772bc65"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1573665080/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "07db6e0bf137912a581521ac446105758ab8b735526e2c7d2aaa0655723d7001",
+      "bytes": 432304,
+      "git_blob": "17448a4b8861aec4461f7fcc168c4f2fc6e18cbf"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1573665080/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "e9dc19df6e0754824193fe4cabc6ae2823f323159e15106f61cd1d17b36fe901",
+      "bytes": 431964,
+      "git_blob": "d886fa3d310f60f7cb24d50cc5b6278303f6bfdf"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1574357682/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "910b7181589624e8ed93ce9e44b44a27a49711c7530f981b25526fee0764d7e5",
+      "bytes": 437037,
+      "git_blob": "130950bd6cf0f58a8ba06d17be2bec7e60c704e1"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1574357682/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "4e3e05fb7b418fb370b1c77d1f86a443f569f7521e4026472f87d0e8920f73fd",
+      "bytes": 436817,
+      "git_blob": "919ceda2cec2ce6a0a9ca07b0b6e5cbb2ca596fa"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1575481443/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "c74a645fe42dcc7d0e338087aa790b906034f3cc1f29fa9748fc17d963081dec",
+      "bytes": 449058,
+      "git_blob": "1bcae90c668811a40fd6392f73903139e4e9b62f"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/joint_final/dish_1575481443/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "88dec8fb796a941f46b3726339b975919950d6d68fda147cc77e81214a7f38b5",
+      "bytes": 448830,
+      "git_blob": "8688ba36b97f1d4539aedb2d7e377aae3d070099"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/manifest.json": {
+      "sha256": "727f30abed36cf4056317b0a36460b7014775194c9ec70a21515fb5ab9977aca",
+      "bytes": 16130,
+      "git_blob": "b7f363850c0852f76d5a9691ca6bcfb2054741b2"
+    },
+    "results/category_bite_sausage_compact_v7_20261010/policy.json": {
+      "sha256": "845d8d27edc342eb59e304c5b021eff5abf457ecd319d74c72b66bc31430f81b",
+      "bytes": 2629,
+      "git_blob": "ca20bfd0c9c3e0a43cd560b26ed757cb60336ab2"
+    },
+    "results/material_transfer_20261011/README.md": {
+      "sha256": "142264db47dabc695a02421069248771853e7c8e60d352b0d2f47dbd9e018f23",
+      "bytes": 4960,
+      "git_blob": "c94794beb034f5cff179af8e1dc1876c0bdfce86"
+    },
+    "results/material_transfer_20261011/action_v3/manifest.json": {
+      "sha256": "fca036ddda77cf9e563bafdf9e4a8b77d72b5ed4ed5a69281d8c829308cc6887",
+      "bytes": 2059,
+      "git_blob": "acdee2a13916d431fd83edc68e803ed6566c5c8b"
+    },
+    "results/material_transfer_20261011/action_v3/plans/foodseg_137/policy.json": {
+      "sha256": "a979fe3ef8c78bf30b87dade5e87452166d6d72a2e077fe5695e2ee5d88c488c",
+      "bytes": 3360,
+      "git_blob": "abcffa96384d357506b895bf4437c91bfd9189b8"
+    },
+    "results/material_transfer_20261011/action_v3/plans/foodseg_355/policy.json": {
+      "sha256": "fbe1e63d630e87244be67b4d54ef6ded106d1bc300ba9fac7c58adf6e00aab5b",
+      "bytes": 3333,
+      "git_blob": "84d23c545d1fa4092f8ad2286156af650c83bc8b"
+    },
+    "results/material_transfer_20261011/action_v3/plans/foodseg_36/policy.json": {
+      "sha256": "b068a3a2485cbf20062845235a5f62cf90a9fd4b05648db9510f868fcda25adc",
+      "bytes": 3407,
+      "git_blob": "ad4ae7bad171ae53039cc2ba06586fd2a334a739"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/cases/foodseg_137/proxy.png": {
+      "sha256": "256b24a9fb261cea151fa954059ca65cf0200f82239f3de4ca70e015ff58dfc2",
+      "bytes": 92685,
+      "git_blob": "04e57aec95c93a346ac751d339a132ea3ca50c43"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/context/foodseg_137/selected.png": {
+      "sha256": "7184ed28b2704eb35b2898c3c54c4ca4f8e7909aceaac9235de509ba9132a025",
+      "bytes": 329,
+      "git_blob": "5ab05d58714545b45e0c4f51648e639fcab6933d"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/context/foodseg_137/selection.json": {
+      "sha256": "a4932360710dbefb9e7f3a5010015c493ca54ed0710a9aa14d33b1126a7d2a00",
+      "bytes": 1704,
+      "git_blob": "cce599a53b841a336658621083653116dc66afa1"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "ad56aa5116f930af09431e5a4cfc0f6237f8c51d6c7922f4092dee0abc74dae2",
+      "bytes": 93766,
+      "git_blob": "af01e4d075730528a8a2d9e78523186a64e4a395"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "8ad0484fb7902f35824d4825344c67d99f61db0addb7aa8e9af38800b1206763",
+      "bytes": 93706,
+      "git_blob": "fa863e0347bab0f87c1d0d00ff4187550789f4c5"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/measurements/summary.json": {
+      "sha256": "bf209ff7bc57c6f981b701f5b69e6f3a97d0cbeec64d481b432522a23cc04cef",
+      "bytes": 1085,
+      "git_blob": "343f7de75acdf8610fdba95057c10c12aa6d7b23"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/policy.json": {
+      "sha256": "a979fe3ef8c78bf30b87dade5e87452166d6d72a2e077fe5695e2ee5d88c488c",
+      "bytes": 3360,
+      "git_blob": "abcffa96384d357506b895bf4437c91bfd9189b8"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_137/run_status.json": {
+      "sha256": "a76165f51e2dcd25d73e333dc1d9a1e969eebf9f660c96948058cb1190bd94ea",
+      "bytes": 148,
+      "git_blob": "07a6b722217db0ede58d00f0d70bf010db9ffa63"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/cases/foodseg_355/proxy.png": {
+      "sha256": "d86340d88b09c1ef233a8038a915c8b7e8db69c2c23af1c09b011c85f499cfc1",
+      "bytes": 388042,
+      "git_blob": "10137a1872335d54fae7a27812b1677bc52b5d18"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/context/foodseg_355/selected.png": {
+      "sha256": "ce5c4b8492f42721f35189265b58197c6db2bc267a3a0b8b494114bd2281b4c4",
+      "bytes": 682,
+      "git_blob": "86e8c2434d0b406b4e37ba4f413d8f8b15026ff0"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/context/foodseg_355/selection.json": {
+      "sha256": "eaf3de8a00dd0fbd58c8867f73aa84187603df655f52593a91f2abf3145007fe",
+      "bytes": 2585,
+      "git_blob": "10e2bd61d884e06558800ec79b90e69f9915a40d"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "420828b2f9b6aa378f7477d09a286a82c59f7b63ce373cd3c034a9f3a2101eb0",
+      "bytes": 389460,
+      "git_blob": "f31a2e53036dacf498bc5ed85f8a00cf31125e4c"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "55e56f0a3646d30e9cc1650b1f6aa395fae93eb17bf548af2e9e2fc76d5f9b8a",
+      "bytes": 388958,
+      "git_blob": "dedb0a5619740a952f081577836465389a4cabf2"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/measurements/summary.json": {
+      "sha256": "fb280092390672a0316872adb79ba2205c1ab496870ebd4d46c9c3269bedb046",
+      "bytes": 1086,
+      "git_blob": "e916e8f9dbbb02c419b561ed1ca144a921f8bd37"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/policy.json": {
+      "sha256": "fbe1e63d630e87244be67b4d54ef6ded106d1bc300ba9fac7c58adf6e00aab5b",
+      "bytes": 3333,
+      "git_blob": "84d23c545d1fa4092f8ad2286156af650c83bc8b"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_355/run_status.json": {
+      "sha256": "562f1d6995e31039738af71868679b07f254c22e3dc49c34242e1cbbd25a0433",
+      "bytes": 148,
+      "git_blob": "86039554c18e2e890f2ef296ca39af599d74c11d"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/cases/foodseg_36/proxy.png": {
+      "sha256": "a6b89dc4617dbe92a6d3f9ad0eccdb542098b120a64a17416b8b7eef319a70a3",
+      "bytes": 268351,
+      "git_blob": "648ff29e190b671330ea645d9feef85df9930c77"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/context/foodseg_36/selected.png": {
+      "sha256": "b98b465d438c2023a3e4e6be349e5a3c0b163b0786cb72c63e1f3a9d7f55bad2",
+      "bytes": 432,
+      "git_blob": "916b348b6a1ee05fba2bf2e6f93d94bdf62f3614"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/context/foodseg_36/selection.json": {
+      "sha256": "3a132e305f65b2d874fb042a094c5a5f0376d1222da25506fbba64733584cdda",
+      "bytes": 409,
+      "git_blob": "bd2b3570a82da1c04459387b6f2169248e147020"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "3ece0ee89d64dcc0300465ae4be16b019a0ad54d33a588f48f2934a525bcc675",
+      "bytes": 271173,
+      "git_blob": "da38604ac4c788ffc454d58311599061899c4429"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "b2dd5d453b5f4451fadec6e6233cde50f507b8a6fedee56cfdd262c3fa393cdc",
+      "bytes": 271683,
+      "git_blob": "16b5d7a089ed61a0e45f31b2c05dcb89c91dc228"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/measurements/summary.json": {
+      "sha256": "9e8dfbe3d1fe9b2130c69c6f6bb906b1d951cbebd3dfac56b5f68b744f7e8ded",
+      "bytes": 1218,
+      "git_blob": "6038d697c9893c1ee91ce7d2d56e80f7f377ba03"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/policy.json": {
+      "sha256": "b068a3a2485cbf20062845235a5f62cf90a9fd4b05648db9510f868fcda25adc",
+      "bytes": 3407,
+      "git_blob": "ad4ae7bad171ae53039cc2ba06586fd2a334a739"
+    },
+    "results/material_transfer_20261011/action_v3/runs/foodseg_36/run_status.json": {
+      "sha256": "138d125089900bb2ca8e1908581b1268b4143fd3164ded880db275c879d74092",
+      "bytes": 147,
+      "git_blob": "9fa0c8dc89e3deebb14e500e503ef7453abc26b3"
+    },
+    "results/material_transfer_20261011/algorithm_v7/README.md": {
+      "sha256": "af35878c881b5617e0c401ee94f170aef82ab94c0b84654752a6a93d9d02d91e",
+      "bytes": 2301,
+      "git_blob": "bdd0b34c3eedad31a2739d84f028ecded5b32f24"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/balanced_11.png": {
+      "sha256": "d1b03569e3d49395736f1504a630b19037c4926192851d13c343976ca68d0cfe",
+      "bytes": 315914,
+      "git_blob": "4542f683a11ce4eae8a35bc2dda88437dd6025f4"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/balanced_23.png": {
+      "sha256": "537810d72a7cf77945c2dc2bd0d0f0d99390db6888571292d70fe5fa10733ee3",
+      "bytes": 315560,
+      "git_blob": "c9ee042692592c3ec009da1058966ec19f3c8ffe"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/before.png": {
+      "sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7",
+      "bytes": 311201,
+      "git_blob": "a90831a336f6ded31aad4672a41ccae96bd114a5"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/comparison.jpg": {
+      "sha256": "51594cce1f169fafcbcc7b90dad8f1bc3c247d129276c0c4401a9689008d1b64",
+      "bytes": 330296,
+      "git_blob": "12c5bfb1ce44c33e8d93ac377cabfdaec6148b2b"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/full_11.png": {
+      "sha256": "a1ea40cb5652e745f8e798589b84410edd4537535389ec3d4aba9a1c55c670fb",
+      "bytes": 316113,
+      "git_blob": "6abd8471bfd9fae86b1491bf4c5e756290b1df61"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/full_23.png": {
+      "sha256": "e1d692fad6eead042621cd9b088b91c679c60f01fa2662835f632a32cd0afff0",
+      "bytes": 314431,
+      "git_blob": "19510e427c0037c65cd69cdaca72cb85a5e019ed"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/measurements.json": {
+      "sha256": "fc362701894c8f2732da55197ae8e55bb31812ff5961f677608b2761568df049",
+      "bytes": 1100,
+      "git_blob": "e25dc9d97be207745ab9e5b3bf843a96c65f4df5"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/policy.json": {
+      "sha256": "8c6e0c7c132423cce6f2f4b20b52d57494bfba7a7a9593fefbd827b4632a68c7",
+      "bytes": 3604,
+      "git_blob": "fc7252b09c4183c81ccd946176a6f80ffee25274"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/result_11.json": {
+      "sha256": "d0ef60a2ebaa16338f1b3f08024f9275042d27d7e7e253980efe5d62109ac424",
+      "bytes": 9581,
+      "git_blob": "bc3e97a71f4c869a48971e44b8b5ca0feb60aaa2"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/result_23.json": {
+      "sha256": "8b8b9e2cc9cd5ce1016cbe879e21d0775b81bf0ad11a13c99a2e847024d85dd0",
+      "bytes": 9582,
+      "git_blob": "5b0d7740aaf51307afff67953114df25d6578bd1"
+    },
+    "results/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f/runtime.json": {
+      "sha256": "53199c0c0e0abe494f72e784147f744593385213580dc3eb64734171efdfda77",
+      "bytes": 693,
+      "git_blob": "87c7a744654c0eccb5f85446d5273d86b28ff177"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/balanced_11.png": {
+      "sha256": "81ca29629666134605a0d8057f04f8464302993d210755684082f2dc3c667791",
+      "bytes": 170826,
+      "git_blob": "2aef6bdc5c6ab596bdeda780a4dbc18c727e418c"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/balanced_23.png": {
+      "sha256": "880bca6b76b25640625f39715dfd915511dd4e5ab9539d1bccc238a57601f80c",
+      "bytes": 171745,
+      "git_blob": "306ee8f9edef44d3a4b7905262fac6a51331fdda"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/before.png": {
+      "sha256": "5f411132d3236862ff9b8cd23b9cbbcec5bb4d2d076fa806b1fc0633caa091ad",
+      "bytes": 160294,
+      "git_blob": "8feadb0bb989e69f1e5f0785d46913e8c1179f4e"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/comparison.jpg": {
+      "sha256": "35676307ccaa51df13bd44b9b6c8fb4ea990fe1543cae70302a9d4094fb5f517",
+      "bytes": 156499,
+      "git_blob": "168d7be8509c620834d7062e794cac595ca63beb"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/full_11.png": {
+      "sha256": "2efd4b54e071b495a9c2f196a6afeb0c9971051081248abe9a3d273f1e48d78d",
+      "bytes": 171005,
+      "git_blob": "d8d891ef5100b329edaf29bb70584af08df8fc22"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/full_23.png": {
+      "sha256": "7aec1ceebd5c7afd8eb138762de450a568bcd7b4340bde2e50866366cd7fd178",
+      "bytes": 171926,
+      "git_blob": "d4256a4e7642fef765d013dc08bd87ee08dbd0d8"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/measurements.json": {
+      "sha256": "02839dc72de2b1e66b850b9497024cd828aa646d9cee2c68e75a192afb126c68",
+      "bytes": 1146,
+      "git_blob": "e7ade623090a6a44b2e57925ece6110ba43587f2"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/policy.json": {
+      "sha256": "105553bb8861263d1e4a7adc61abda9cf43c7b655e3d522ff36b9ac1c406d4dd",
+      "bytes": 3588,
+      "git_blob": "c5587f853fb7e2a199bf1aa7bdee17320b0529c0"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/result_11.json": {
+      "sha256": "f5c58c4a1711e1f5ad67c624479f4b3ee1943475f94c837c56d693954ba18542",
+      "bytes": 9528,
+      "git_blob": "cb10b356d5721172ff7cb643b520622fc3472d22"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/result_23.json": {
+      "sha256": "c3e960d74c6aa4c688b70e90025081e7b4ddba2ceac282cf9db2c2efa7811d63",
+      "bytes": 9529,
+      "git_blob": "a514e8760e3e6ce1acf0339a5d27b6265256637c"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_164/runtime.json": {
+      "sha256": "e926379959615f887493d1e71c8175ec9403081cb53723085c30af47f7451d8b",
+      "bytes": 691,
+      "git_blob": "83a40c6de02744bf3d0c7142e8b0fc778b9b62af"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/balanced_11.png": {
+      "sha256": "340539e0a70dcfbdda8ee4bcba57ae9700dddc520ff78b5b4458fa015e3db66d",
+      "bytes": 458580,
+      "git_blob": "98d8127973c1073dfacfa0bedcef9874a3ad06b7"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/balanced_23.png": {
+      "sha256": "4e300cde047789b46d42509255ee63103ba13aa7d128943b53df3dc35ad471e8",
+      "bytes": 459261,
+      "git_blob": "fcf03ea85e56a220df511f585579c01de3ed0e63"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/before.png": {
+      "sha256": "607434ddc203533ce7d9d4d04fd0fe686bc349d946c2b31dfd508f293421eb80",
+      "bytes": 450629,
+      "git_blob": "b55d9ee84b090cc9c0edca5439b7ce8b8da87b65"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/comparison.jpg": {
+      "sha256": "276d35168f9ffd380fd8fb6079e9d8ecf9809c9e3a206d38dda02feff82c9d55",
+      "bytes": 175826,
+      "git_blob": "970aed6dd860a73824819678b5a1add5a17ff325"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/full_11.png": {
+      "sha256": "77c6236e8ff9ed28e89032337a4ed8bda9b7feb71a7e0669ee99f0248bbb6d05",
+      "bytes": 458802,
+      "git_blob": "5e89f29bfee1e3fb0486219d6a442a8485de84da"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/full_23.png": {
+      "sha256": "c992925d2b4aa80b9f1694da6c4506643ef0256889072a36fd6effe3c1b2d29f",
+      "bytes": 459267,
+      "git_blob": "0901fb3c9ed4bad70f62c6566c62b85eacb31587"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/measurements.json": {
+      "sha256": "94fb88a330a374bf08ea04bef63348e281dd37fcbffefd1e14fb306ca0bdfc37",
+      "bytes": 1087,
+      "git_blob": "b4cf5d91224874b6b65687c7a55c666510e9fda0"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/policy.json": {
+      "sha256": "089da73e6d21e124dcf1980d636f4783929a866c56ad7ea6ccce8bb38e40e0c5",
+      "bytes": 3547,
+      "git_blob": "84700bb474e4f642dae529e97f7ea516d3f92257"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/result_11.json": {
+      "sha256": "a73325fcd9ca9bb9d623575a51947fb0b57c5710d2fc9366123bff2148e6c67f",
+      "bytes": 9519,
+      "git_blob": "0f3452f9156f87f5edd3091e9c4ab918cee85ab7"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/result_23.json": {
+      "sha256": "bd3ef795ca2282b4299b3e5910228023a8aaaf35676c71a3d841eb3703c41c08",
+      "bytes": 9519,
+      "git_blob": "6fe3f985423e21f7000675d290957bf14e856bb4"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_399/runtime.json": {
+      "sha256": "796882c78d0268e34fac01e42871d53395e8ae01f62606082e93d8cab61f5d69",
+      "bytes": 692,
+      "git_blob": "c8d2680c7dbd0fec0ccb824f7590492dec1d1631"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/balanced_11.png": {
+      "sha256": "763614601a0b20dedf369fc830528f62c101ea95041f90e466dd3a74b16b5e2b",
+      "bytes": 337737,
+      "git_blob": "3fa116a4ed769a66fd72577893d3bf72dd9129be"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/balanced_23.png": {
+      "sha256": "a8e42f54d41bdff85dca0db424c348973103c076abc1776f5f73a20baa7dd4f6",
+      "bytes": 336219,
+      "git_blob": "4212541ada67a9559098d44540c5d98393b4a16d"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/before.png": {
+      "sha256": "af3ecc786ae24a3186d89221da4bdc96ff7dd3120c56a0780fe6053186c73574",
+      "bytes": 328315,
+      "git_blob": "212cfb2642450b466c54275e0cfe233f29a00065"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/comparison.jpg": {
+      "sha256": "4b67f5c6888b5af92ad7e9b90ece712671de2aeffd5873b826748cc64ede966a",
+      "bytes": 270179,
+      "git_blob": "f59fd726b6673ef33bfd0483ca7f39cd364276e6"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/full_11.png": {
+      "sha256": "697f6e9509e813165f44b2ddb5d6fd1931bb22629b8c8fa53e229eade39bf543",
+      "bytes": 338306,
+      "git_blob": "f9d62fe957472a7b10cbc1fdc71331b8b6164027"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/full_23.png": {
+      "sha256": "879a3e51bd89530d4463c9d8f46f62fdd88fe33531e4e3e40cce0038ef9bb42b",
+      "bytes": 336842,
+      "git_blob": "2531450c86c8efbd93bae865c4df47528506e092"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/measurements.json": {
+      "sha256": "7e563aba666fe4468e423fb8a705e60cb6338090720760cd3e958451b76c6ba4",
+      "bytes": 1148,
+      "git_blob": "d8be79ea23f21b58c40ce33f81331650490970ac"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/policy.json": {
+      "sha256": "114f93f8126b20a01e7a4769f1cb9264208cff4fc3517abe288acf7fcbea6f16",
+      "bytes": 3586,
+      "git_blob": "58109e292c8be992bc0d2c1564b62615b60c0e18"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/result_11.json": {
+      "sha256": "af7c99ddd1b023a5c7cf410a8e45ad38b17dcb4b15ecea30176d76f59fc253f2",
+      "bytes": 9524,
+      "git_blob": "3c3715edbb0890d5f2527d9311ad1bc93f7e66c0"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/result_23.json": {
+      "sha256": "e2eb68b2270ff620f27af280f7403153065c88d3d28975d52f1ab1eab00b9a0a",
+      "bytes": 9525,
+      "git_blob": "7af157570576471716ebe56e28652e236c27f561"
+    },
+    "results/material_transfer_20261011/algorithm_v7/foodseg_487/runtime.json": {
+      "sha256": "82a9a25b63d56422d5608f280b961a92566451bcb8938b2a44763e2bac07c917",
+      "bytes": 692,
+      "git_blob": "8a5f3b682a9d3e3d64300d225691940f8a569ce3"
+    },
+    "results/material_transfer_20261011/algorithm_v7/index.html": {
+      "sha256": "5550da35258702102cffffa8eede010ffe642578e612310e00e83bccddf4730f",
+      "bytes": 8294,
+      "git_blob": "ec896e334c2fb647293a4f158b334b92705d69d6"
+    },
+    "results/material_transfer_20261011/algorithm_v7_report.json": {
+      "sha256": "3f1374f03668d57538ce064593d594481af6cde9dac90c8a3b5edb5645d5c764",
+      "bytes": 40583,
+      "git_blob": "f3b0e4246e1e665f5c7258ff96bf1318bc5aae8d"
+    },
+    "results/material_transfer_20261011/deployed_helpers/plan_material_bite.py": {
+      "sha256": "f77c93404eed78a978191a9727676f737cd954bc7c24f93059c2367acd07b477",
+      "bytes": 5021,
+      "git_blob": "2e5a25f682540c68b4e126efb9fbe04241a2e6c1"
+    },
+    "results/material_transfer_20261011/deployed_helpers/show_material_transfer.py": {
+      "sha256": "01b6133d0cab9c27a7df7e1c91b58daa1a26242a4831a47e4bb4b0a83649688d",
+      "bytes": 3371,
+      "git_blob": "093044a7d7f0b19b59fcbd6e5464661a915abfa4"
+    },
+    "results/material_transfer_20261011/execution_report.json": {
+      "sha256": "073b4b1774417d64d428ba4deee40b4fb0bbc9750e28b04eac762de3d5e26109",
+      "bytes": 1692,
+      "git_blob": "c59e1308181c765657814e693c09a9280edb75bf"
+    },
+    "results/material_transfer_20261011/freeze_algorithm_v7.json": {
+      "sha256": "6b85a55b079efbc2b53dc73a4aab5f5eebd9a2cfa7ad8825783625f883ad6a5f",
+      "bytes": 11711,
+      "git_blob": "4f54ca64a12e6faf600b3bcde978c74a957ca5c5"
+    },
+    "results/material_transfer_20261011/freeze_release.json": {
+      "sha256": "86560b6fa432b46d31c2cd82de81637b37e9b5b78517dec6cf6bbbd59313ef6a",
+      "bytes": 10671,
+      "git_blob": "33f3135a7a2079c954036de5837e8a9b45636cda"
+    },
+    "results/material_transfer_20261011/freeze_speed_v6.json": {
+      "sha256": "c6b0c573ce9985fcaefa53038bb711be614d51c6df345aae99efeab7b3456f7f",
+      "bytes": 11121,
+      "git_blob": "9e6d1e9827bfba3f52f1e106512f6419927aae38"
+    },
+    "results/material_transfer_20261011/freeze_v2.json": {
+      "sha256": "f0cd75c186c47b32861db1f5681e9c640f63707576ad6fcb14bd0480d96c2635",
+      "bytes": 10970,
+      "git_blob": "0ccc2da9c02ea70b35ef8da489c6c8dcd1a2879d"
+    },
+    "results/material_transfer_20261011/index.html": {
+      "sha256": "e2d42c56f34edf447f50afe34f3f964618ea4290651752b8a28dcb214d7ab903",
+      "bytes": 124042,
+      "git_blob": "4f541198dd608191ed770e7794715f7498194f6d"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_129/before.png": {
+      "sha256": "3ceed0987557717d031f470640d47aeb484610afbdaa49c9a60217d9e0423852",
+      "bytes": 759889,
+      "git_blob": "ede6eb732bae4db92300875bf4574003f5b13152"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_137/before.png": {
+      "sha256": "1a61d261249592cdf883d9e5f2ef8b2c3edb76dd1477a9d19abaf8c8baa8250e",
+      "bytes": 89026,
+      "git_blob": "da9f91d358dee79c3542b80e42430e843d03430a"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_152/before.png": {
+      "sha256": "f4f9974d03abf29f1700cd92d5c9d96cf392f18ec5e23766e6b32df4169dd497",
+      "bytes": 316631,
+      "git_blob": "196362ec2d8aa206fd9c8ad037455219700b820b"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_164/before.png": {
+      "sha256": "5f411132d3236862ff9b8cd23b9cbbcec5bb4d2d076fa806b1fc0633caa091ad",
+      "bytes": 160294,
+      "git_blob": "8feadb0bb989e69f1e5f0785d46913e8c1179f4e"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_186/before.png": {
+      "sha256": "422916127856c7ae02ca7caf6cec67750c0e64910e339895ad9634de957432ef",
+      "bytes": 282202,
+      "git_blob": "c8e991d12f87086a9423124280f2afb8da5b5c0f"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_187/before.png": {
+      "sha256": "4d4780b8f68fc353c60a471fb265e767ff5e229f1f7a3906ed8ff7b1608b1b7c",
+      "bytes": 309240,
+      "git_blob": "2da3b2fd6afd4a505c87da191ca35ef8872f44b1"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_234/before.png": {
+      "sha256": "8460c91a81e6eb05851ecb37846a3fa334090e8af289ca87ba262e393442c5be",
+      "bytes": 476292,
+      "git_blob": "2ea5c65ed6383d1583b6507897bb35f76a93e776"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_259/before.png": {
+      "sha256": "08b4ffd7d8b75788f246bbf33ec5c82c922c9994b5289620e6dadd6877004555",
+      "bytes": 895163,
+      "git_blob": "0d3fd5877f878700c079aed6599f46b540f56e64"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_261/before.png": {
+      "sha256": "8c1271c528c44f0c96b5c4adda3e05ca533bdcc79062a23797369aa29586afaf",
+      "bytes": 308102,
+      "git_blob": "dc38f59f4e0e9608a69052322102fe78a81c4e30"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_265/before.png": {
+      "sha256": "698fd5fe34f383860f76de265b2e76926bdb6fcf77e4a8ad6a36212060fbb2eb",
+      "bytes": 414258,
+      "git_blob": "8147c49c63da5df51fae73f273b13ab9d6ba3adc"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_342/before.png": {
+      "sha256": "18e12f03bb6e55d205bcbde3a2342193515ba2db2cba4eaf41d885c47ac6baae",
+      "bytes": 521083,
+      "git_blob": "f34965bc10da8fbfb3692ff6fbc53d4d27a3e9f6"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_354/before.png": {
+      "sha256": "c6818ef7c2b4ca20a486f24cd5fb036ba1784aec6063ae7c78ab9ac74d0111ed",
+      "bytes": 301184,
+      "git_blob": "1894c4d5ebe6ae71c0fd52fe31644c77b57b48ae"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_355/before.png": {
+      "sha256": "61c63e527cff45908043c864b0f98d883c1d962fbce52e0860acb13a8d30f459",
+      "bytes": 383021,
+      "git_blob": "dd06a253f9630d3c265902eaeefd0ac62f20ef8e"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_36/before.png": {
+      "sha256": "42b5967349cc7eb29d26f147c29bb140dce3e7629b3d5d93377dc7a06d4b5afd",
+      "bytes": 268867,
+      "git_blob": "04dddf99a40cc1252dff2def637ac25d13208ebe"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_390/before.png": {
+      "sha256": "397f7bff70427e3da188750320d321b723ab322db2af0ea0696859d28f7bb766",
+      "bytes": 539871,
+      "git_blob": "34727e2a19a4d60c03fa948af92d281a5cdffb74"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_399/before.png": {
+      "sha256": "607434ddc203533ce7d9d4d04fd0fe686bc349d946c2b31dfd508f293421eb80",
+      "bytes": 450629,
+      "git_blob": "b55d9ee84b090cc9c0edca5439b7ce8b8da87b65"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_434/before.png": {
+      "sha256": "8de934ed69a78d39e952be3502abb40e0686e7150cf8baaddbecbad622e0024f",
+      "bytes": 232922,
+      "git_blob": "fb333302aad165686dd1ac27f3990dd0b15bac56"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_487/before.png": {
+      "sha256": "af3ecc786ae24a3186d89221da4bdc96ff7dd3120c56a0780fe6053186c73574",
+      "bytes": 328315,
+      "git_blob": "212cfb2642450b466c54275e0cfe233f29a00065"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_50/before.png": {
+      "sha256": "955d26426acbfa3eae76e7172381eccc9fd9130f32c1c7f0f7c401b9d653b031",
+      "bytes": 331694,
+      "git_blob": "1b11b6b046154e42ccfc8b06a0b47a5972610b3a"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_514/before.png": {
+      "sha256": "4223d079e3c3bb6490ec9842e94fcf8aa176320a88dcc21af816314975079032",
+      "bytes": 216283,
+      "git_blob": "313808f30ea2c9f0e4fac44b88c475af4210b4af"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_518/before.png": {
+      "sha256": "976d1d88c6d7a6d9941363709ace7aee17702724e336639b5add8f1c14685ed7",
+      "bytes": 108225,
+      "git_blob": "73cf4beb1a4806516fe8b00b44919c1bfd39bddc"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_578/before.png": {
+      "sha256": "45dfdb23395919f3789bdcc71e04ce35bbb7f694e18f8fb31bdf39451e10d956",
+      "bytes": 234186,
+      "git_blob": "f53703747dd8b5867b503e1dcbf443b9dbc9d864"
+    },
+    "results/material_transfer_20261011/inputs/foodseg_83/before.png": {
+      "sha256": "cbea583ebc5a4abe3a7cdf27e354ba58cbf6732b44acda9a2b373da2b281246f",
+      "bytes": 296552,
+      "git_blob": "5c1858e758761c0e006aafe7fef537e96c5e77bd"
+    },
+    "results/material_transfer_20261011/iteration_changes.json": {
+      "sha256": "4c332bb71652f50075f3110c560cf3e8a15eb781baa3536da9f1628ec8a53ec5",
+      "bytes": 1567,
+      "git_blob": "d9893ade2332e88e423a451d027a9ffd13fe0a96"
+    },
+    "results/material_transfer_20261011/manifest.json": {
+      "sha256": "16fd4433e8da753f366647d681546328f481761124b4db4accf447bb9702f8b7",
+      "bytes": 12319,
+      "git_blob": "6082e14ade7c13918e6b3f3d3f7b141f783f96ce"
+    },
+    "results/material_transfer_20261011/plans/foodseg_129/policy.json": {
+      "sha256": "64eff97945eddf0733d3f7be49f0c973237aaf3efd4031ebc82f836311e03d78",
+      "bytes": 3364,
+      "git_blob": "dd14daf2ad023e5cfa844170056bb25abb1cb977"
+    },
+    "results/material_transfer_20261011/plans/foodseg_137/policy.json": {
+      "sha256": "589e35c7ad42ad155ce13fb7f2a0c54797accb3779439ec1717eace9410c518e",
+      "bytes": 3479,
+      "git_blob": "1a73b172028bdaeee082a2b35044b41fa0948f84"
+    },
+    "results/material_transfer_20261011/plans/foodseg_152/policy.json": {
+      "sha256": "116eb8413acc04a44443a2f8a67eb6f333663ba4030bf91053bf48d65b8be0c9",
+      "bytes": 3156,
+      "git_blob": "3f23214201cbf51af702c45d3c6f7aa22f6d350f"
+    },
+    "results/material_transfer_20261011/plans/foodseg_164/policy.json": {
+      "sha256": "1c28bbb98fb0a8de18872ac826e9a46a69630588428ccce2e0e2af7270448430",
+      "bytes": 3375,
+      "git_blob": "5b419cddbad3290ee6f6d8b3ae780babf21fb201"
+    },
+    "results/material_transfer_20261011/plans/foodseg_186/policy.json": {
+      "sha256": "001a3b4597b94665f249f9ba5b2b1155cb41a4b6f5a1830d3577ebfbdb061a4d",
+      "bytes": 3502,
+      "git_blob": "708e2d839d1eacc35dbc2473df0472bad08c77f7"
+    },
+    "results/material_transfer_20261011/plans/foodseg_187/policy.json": {
+      "sha256": "30c3cad9e0187be291ea5bd0f7468e791055fbaca28c790cef174581ec713a9c",
+      "bytes": 3654,
+      "git_blob": "4d05a0631f97ebb1833a2a13c02195865d23309f"
+    },
+    "results/material_transfer_20261011/plans/foodseg_234/policy.json": {
+      "sha256": "7e25199fe958bbe073ad7cb59e297528367881a6f92fa4e5c62ad0d8ca9e8085",
+      "bytes": 3288,
+      "git_blob": "c9f221cb5688fc994956c834fd5c146d00aa830b"
+    },
+    "results/material_transfer_20261011/plans/foodseg_259/policy.json": {
+      "sha256": "5a372b145b259893658391ba19e9686a9d5bac38811d7cf3ba5c31199b6b90fa",
+      "bytes": 3421,
+      "git_blob": "0b69e4bb97f3eea031234822a3dd1b3a093c143a"
+    },
+    "results/material_transfer_20261011/plans/foodseg_261/policy.json": {
+      "sha256": "0053492752f3ad7c885f7d04b26770b8cd2935a031faa0a33806caff8cca7e23",
+      "bytes": 3641,
+      "git_blob": "7222b078779baaa0c735c250d459c71e0638773b"
+    },
+    "results/material_transfer_20261011/plans/foodseg_265/policy.json": {
+      "sha256": "95709f056945ab66198ee9580f9a83f03f01286de425e9b65848b5e981cc90d5",
+      "bytes": 3285,
+      "git_blob": "d967b34a8d97f0a026376179c735443fbcab59a2"
+    },
+    "results/material_transfer_20261011/plans/foodseg_342/policy.json": {
+      "sha256": "ee902316cf4fd13e7a6596da42beed23172f33f235c70e09e00bbec24f328588",
+      "bytes": 3127,
+      "git_blob": "a75366f2490279fcec6bae4a750c582be9a5f25c"
+    },
+    "results/material_transfer_20261011/plans/foodseg_354/policy.json": {
+      "sha256": "d48366c05d405b7b3b4eb9c506d10953a39667ef7d87636393ec59c46d736c86",
+      "bytes": 3712,
+      "git_blob": "e31449c4830951bdab836a0a3a8292bdfcdbde16"
+    },
+    "results/material_transfer_20261011/plans/foodseg_355/policy.json": {
+      "sha256": "4513824dcead68524d6202d02d2f182a231a8a444d17e8bf244984a2f16b1d5e",
+      "bytes": 3483,
+      "git_blob": "a97b8215ebdc441046f268983e1adc1fcca608dd"
+    },
+    "results/material_transfer_20261011/plans/foodseg_36/policy.json": {
+      "sha256": "dca98134c15f00dc97556a9c5f60f73038ae6817f6f252b00077091dd6284472",
+      "bytes": 3463,
+      "git_blob": "ee991ec7d65cdcee8dab803c933dcdcdf1573b06"
+    },
+    "results/material_transfer_20261011/plans/foodseg_390/policy.json": {
+      "sha256": "47309ee7baf6ec4bd0307ac207bd4f39fae8a2f24aa555f666503ea264c4fa46",
+      "bytes": 3245,
+      "git_blob": "9ef06ff61c37a4d5cd24d2f71a3260630b00cd09"
+    },
+    "results/material_transfer_20261011/plans/foodseg_399/policy.json": {
+      "sha256": "08a76bea3b9d3e3ddcc8491e248e883f644b2115dd4e052648108aaa04dc005b",
+      "bytes": 3334,
+      "git_blob": "a5b80bdd7b71aa8bde22277756af02c4eebca40e"
+    },
+    "results/material_transfer_20261011/plans/foodseg_434/policy.json": {
+      "sha256": "5430e2668904040c8a57a9468e7226b930bebd8a8334df0606a86d78bc3fb9b3",
+      "bytes": 3298,
+      "git_blob": "1cda10134de3df7290edaf67444aa332273a12f2"
+    },
+    "results/material_transfer_20261011/plans/foodseg_487/policy.json": {
+      "sha256": "27ed7664ac8442221bd464b620840775106643ef01d25cd74d241d2be2895742",
+      "bytes": 3373,
+      "git_blob": "4a1a4708aa6d942f793f4306877e58e47d577c32"
+    },
+    "results/material_transfer_20261011/plans/foodseg_50/policy.json": {
+      "sha256": "663dddbb79f31d1b83c6003ea6379b4d7859c3bafb6374b8720a4de9ce30546d",
+      "bytes": 3537,
+      "git_blob": "ee96e9afd45e8abc0f8aa009aa3605f93669dca7"
+    },
+    "results/material_transfer_20261011/plans/foodseg_514/policy.json": {
+      "sha256": "2718a38c48a95ab511113f896f355e4efacd7a8a8b14918fbbd2495edbb4990e",
+      "bytes": 3487,
+      "git_blob": "06448d69f86ab1269480678c06c486f80063a994"
+    },
+    "results/material_transfer_20261011/plans/foodseg_518/policy.json": {
+      "sha256": "5f330a7d054e970c5710b8733343016889e7ff29b8718ec826577da5e5eee257",
+      "bytes": 3549,
+      "git_blob": "17b4d19cadbccc07a09c2d5f49c835c158df600c"
+    },
+    "results/material_transfer_20261011/plans/foodseg_578/policy.json": {
+      "sha256": "c8344a12aa2ec486eb15f9a0ceef4597c1aa73ea704a76bb367f702bb23cb503",
+      "bytes": 3184,
+      "git_blob": "c79f1421f32e759577ff060218e45db9a4ae54ea"
+    },
+    "results/material_transfer_20261011/plans/foodseg_83/policy.json": {
+      "sha256": "1df591fa76d0e55fc18accdc56fbee0a769d3935c7284a824eec42a1ba166a30",
+      "bytes": 3456,
+      "git_blob": "62252246984b4a4ecf404b2c3c2d3b2040b7444b"
+    },
+    "results/material_transfer_20261011/pose_v5/manifest.json": {
+      "sha256": "6a1c34ad5f6a96fc7ce61227565c0998ba3471acbfd608272ef137fd3badfc2e",
+      "bytes": 4119,
+      "git_blob": "5ff0a62d40a3ab69fb536645bc4d0ee613c0dae9"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/cases/foodseg_152/proxy.png": {
+      "sha256": "ab5b651ca164c746934030bba9a90fc98f633b6c71b5e171e9159933379ddd12",
+      "bytes": 311335,
+      "git_blob": "9c7a59770f8ade4872fb9d0c7dfa7d2576966179"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/context/foodseg_152/selected.png": {
+      "sha256": "06d289e08a3a98b91e3c5a1758af90a46e48e08086ad1deba5b520949c533334",
+      "bytes": 464,
+      "git_blob": "00d56e74815f5f99b919c1c63303eb80af381969"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/context/foodseg_152/selection.json": {
+      "sha256": "a2b5f5083c8bcff0cd7aa63c13f5804522807e2defa46a42374e4aa4b5625172",
+      "bytes": 415,
+      "git_blob": "9df45049d44f973e05d8b745c3c52d3d80cb97fa"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "3b43c892fde24b76af1f2146f63f95f7663bdb10124277880b48805142ee8acb",
+      "bytes": 315521,
+      "git_blob": "c0d98011194c16603fef052b1d4ee53f409b5d9c"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "b644a5b3d82a29328866a6285cfd77a904aaef7e0a672a83247f9e4fb3131464",
+      "bytes": 314610,
+      "git_blob": "f1eabbad0551ba39b7e047f9534e2ec03d85403f"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/measurements/summary.json": {
+      "sha256": "bde547e030c1433d86cde72e1abdc3e3a15371f3ca473dde9d5ce576e67259b3",
+      "bytes": 1088,
+      "git_blob": "d3bcefebf3058e07e2439f468a931058c55b091d"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/policy.json": {
+      "sha256": "e716e436243fd5464d982ced4652e8d2d16ceccabbf684722d368641357e99a1",
+      "bytes": 3156,
+      "git_blob": "a8b4478aa978cc2f0470f672b98e66b193a034df"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_152/run_status.json": {
+      "sha256": "80162bd3a5bb9de2a77ed19c31098807f84e0730e7f5d470f95dd66a33ff7a1e",
+      "bytes": 136,
+      "git_blob": "ddc2aa4d94b445fbe980382ab28bcbf74937af87"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/cases/foodseg_164/proxy.png": {
+      "sha256": "3037b5292d55e125a9557e76408802138a3476e266f31fc755c16f1755a3fb6e",
+      "bytes": 159876,
+      "git_blob": "41deeb66b2c94ce52c4934fd811f58aaa99541a2"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/context/foodseg_164/selected.png": {
+      "sha256": "083c7c5eee43c4c8289e1c059e7d5d7497ba4355a258a4b83b11751a8a266138",
+      "bytes": 594,
+      "git_blob": "72f6d1e6aebfb33c969cece11ea5aa7c4b071a76"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/context/foodseg_164/selection.json": {
+      "sha256": "d9ccb0797bc1c63300d7735f97f1a6679fe3fa21ae996b67f4507e16140cf6da",
+      "bytes": 2536,
+      "git_blob": "3d1102acce9ef618b1bb5a06f80417c48ec3518a"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "2efd4b54e071b495a9c2f196a6afeb0c9971051081248abe9a3d273f1e48d78d",
+      "bytes": 171005,
+      "git_blob": "d8d891ef5100b329edaf29bb70584af08df8fc22"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "7aec1ceebd5c7afd8eb138762de450a568bcd7b4340bde2e50866366cd7fd178",
+      "bytes": 171926,
+      "git_blob": "d4256a4e7642fef765d013dc08bd87ee08dbd0d8"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/measurements/summary.json": {
+      "sha256": "491cff8cdb9adb66e0ae6c766c705b90606daeb20e26dce75f7f95e6cfb35289",
+      "bytes": 1146,
+      "git_blob": "470d25e6127f872bbe5e1f7cd11f8bbdb0c9d322"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/policy.json": {
+      "sha256": "751833c5c259d3aa0b786349280c7b59d6ab8a8d3413cfc7c6177a32d7e79786",
+      "bytes": 3375,
+      "git_blob": "02342acff36e94579d592f6f84ab633364e9bbcf"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_164/run_status.json": {
+      "sha256": "ff0b36f4281f47755f93cc5cdfa2ee7ed6214da72b6502248df82aaaf99af044",
+      "bytes": 136,
+      "git_blob": "ea8c1bd86bd3c8d309d3c01109a0d90f81292610"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/cases/foodseg_36/proxy.png": {
+      "sha256": "222d3615d0000871b33269fe1e49c6b90f013c7db2736344bac2ad0a6d6237ec",
+      "bytes": 268377,
+      "git_blob": "9146862171c5d9fb358ef4434099791883912014"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/context/foodseg_36/selected.png": {
+      "sha256": "b98b465d438c2023a3e4e6be349e5a3c0b163b0786cb72c63e1f3a9d7f55bad2",
+      "bytes": 432,
+      "git_blob": "916b348b6a1ee05fba2bf2e6f93d94bdf62f3614"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/context/foodseg_36/selection.json": {
+      "sha256": "3a132e305f65b2d874fb042a094c5a5f0376d1222da25506fbba64733584cdda",
+      "bytes": 409,
+      "git_blob": "bd2b3570a82da1c04459387b6f2169248e147020"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "d7f17d88d064fc58a52861d7ebc8149e5c8de83d69cc9af50cc61679e6fb2f99",
+      "bytes": 270734,
+      "git_blob": "8df4c4060449b540b6a2ab5ac028f71ef64fa8e9"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "b8644c4956c0a9eaec067994f75f712e679bde021cf1a3152bb7244fc1e6bcfe",
+      "bytes": 271371,
+      "git_blob": "93fa7c51ca67b0f5cd8f1f5cc9804f2c3b1f6234"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/measurements/summary.json": {
+      "sha256": "9e8dfbe3d1fe9b2130c69c6f6bb906b1d951cbebd3dfac56b5f68b744f7e8ded",
+      "bytes": 1218,
+      "git_blob": "6038d697c9893c1ee91ce7d2d56e80f7f377ba03"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/policy.json": {
+      "sha256": "39d39cb8599ea9ff89c43905219028adbd8592e891b9aed4cb18221cb737c75f",
+      "bytes": 3407,
+      "git_blob": "d9bd9e13796e38fe1a83d0eebf9ceb8c72a7fb19"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_36/run_status.json": {
+      "sha256": "f5627adf841b33ef2177609e6610c673d3999cf4f21cc16580db32714c61f1b4",
+      "bytes": 135,
+      "git_blob": "82ae79cc832cd7b7204e4dccfd110678275457e2"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/cases/foodseg_399/proxy.png": {
+      "sha256": "7f5f7c695a9d268c6da514285c42b69eaff920f7786ecb3628da35f275385157",
+      "bytes": 456163,
+      "git_blob": "3a9eb2b88100229e850eb4a990ca5e70d0efec6b"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/context/foodseg_399/selected.png": {
+      "sha256": "1320b5491628bb65823d3c9acecdd25d861a7a8011ec768eb3a690fb61f2c15f",
+      "bytes": 978,
+      "git_blob": "c75d524bc1f77829b4f585ee653e77765afebce9"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/context/foodseg_399/selection.json": {
+      "sha256": "2a7d1adfac16ad479c785bcf5ca20a50ccbb3667dbd4b8bd305ef5d870e59022",
+      "bytes": 1305,
+      "git_blob": "9a5f7e1456c5d19a456ed9a1fe23f2e212aa93a3"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "77c6236e8ff9ed28e89032337a4ed8bda9b7feb71a7e0669ee99f0248bbb6d05",
+      "bytes": 458802,
+      "git_blob": "5e89f29bfee1e3fb0486219d6a442a8485de84da"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "c992925d2b4aa80b9f1694da6c4506643ef0256889072a36fd6effe3c1b2d29f",
+      "bytes": 459267,
+      "git_blob": "0901fb3c9ed4bad70f62c6566c62b85eacb31587"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/measurements/summary.json": {
+      "sha256": "19a195c5abe1bbafb0e2400f1f903127cffbe6fc3b3172b712a32c15d201052b",
+      "bytes": 1086,
+      "git_blob": "01767fab8ad53da3557ce51ed37cc726895af51f"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/policy.json": {
+      "sha256": "d3968470d1aeff659a43f18c463c1b707350b8710e5d35bb44d38230b3dab5f4",
+      "bytes": 3334,
+      "git_blob": "4f3afff8941781be08a2f2cb713afc76a267af83"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_399/run_status.json": {
+      "sha256": "ff79d2eb2885b51e7a77c53e5e63ab8b3da93c5f429f5b56719d2757e0892fe4",
+      "bytes": 136,
+      "git_blob": "e41e87cb2c3e34cc1edc888d240c8bc31227dc75"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/cases/foodseg_434/proxy.png": {
+      "sha256": "10c187af2fd709fecc1db1517f7fedd2935df02a70ebbb71ab44c8c1049a18e8",
+      "bytes": 231230,
+      "git_blob": "a372d2a80853a60d208a7151db76ea04f1cdd30e"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/context/foodseg_434/selected.png": {
+      "sha256": "cbd496e28220310daa39ffe98521fdc2ccad4437edcf76ff3b14368fb9bd97ca",
+      "bytes": 587,
+      "git_blob": "9c0af40b75e58f1aa2a56c96bb8afd9fa642460a"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/context/foodseg_434/selection.json": {
+      "sha256": "593e52060df039f031d7665b5f57dc54a0a469a744e0e8cc4f29daf907eca04f",
+      "bytes": 2190,
+      "git_blob": "e3e75783863e9bcf339bf5428921a87b13ca7c9c"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "33138de079aeed7e3480987b402537c30a7a2816115c20865359c4a4a851eb1f",
+      "bytes": 237918,
+      "git_blob": "293b7dbd5eb3540651a58d47242939738281c7b0"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "9b0af1c54c8cd6e9485baf2cf4e24cd9a27cc368b79b56a0523dbfd1c0b5727f",
+      "bytes": 237793,
+      "git_blob": "8266a04ed06915714b3d80b2282669a9f66368c8"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/measurements/summary.json": {
+      "sha256": "a8e4f355af2fb1b590c44163c9cc113d79d866d0986c8ec9b854bbc4961f2744",
+      "bytes": 1087,
+      "git_blob": "f4515ab3b5704efbe3636a0f01f39fdb74d2412f"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/policy.json": {
+      "sha256": "b675c214eba179a136556fb7c5dbc63dd87ab67dcb73cc76580bcaa97556eff9",
+      "bytes": 3298,
+      "git_blob": "3e2ab468803321983ac4aeac4761599ee59fab63"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_434/run_status.json": {
+      "sha256": "d4d7f9dede25be177eb1ed779c33aa7a63abd8c00d3737aa46a13435b92cb502",
+      "bytes": 136,
+      "git_blob": "fc9b6a5caa6bea1c1079a8cff2b990312de7136c"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/cases/foodseg_487/proxy.png": {
+      "sha256": "32ad04ee82cd1f1991c10b8d5a5dee6f3e248a0d94fcd04a5476945d0f480972",
+      "bytes": 322332,
+      "git_blob": "dd5399a39b765074517f3c9cd64106eada79ca74"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/context/foodseg_487/selected.png": {
+      "sha256": "d85df93124dfbdfe59a5f42118389c50f48023864dbe3afe939ad2c75e354abc",
+      "bytes": 644,
+      "git_blob": "74aa6dddf2410a178a6fc409e21e6c18a63c6c1d"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/context/foodseg_487/selection.json": {
+      "sha256": "b23d36ee8ef40b7af23b38c5d3937f18f47697afbd41bf0e4909bc0e0a99b865",
+      "bytes": 7256,
+      "git_blob": "6d19f7d313c1c07949e5ca213a2133252adef6bf"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "697f6e9509e813165f44b2ddb5d6fd1931bb22629b8c8fa53e229eade39bf543",
+      "bytes": 338306,
+      "git_blob": "f9d62fe957472a7b10cbc1fdc71331b8b6164027"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "879a3e51bd89530d4463c9d8f46f62fdd88fe33531e4e3e40cce0038ef9bb42b",
+      "bytes": 336842,
+      "git_blob": "2531450c86c8efbd93bae865c4df47528506e092"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/measurements/summary.json": {
+      "sha256": "e4c9c2b01abc7233219e86794e6b10087fe3c1444e376567f8c3208004de3f01",
+      "bytes": 1146,
+      "git_blob": "df587a9ff0a42d65156d9442cdcbd18284e7802b"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/policy.json": {
+      "sha256": "3148e32b713d4ec99eb85054d70f83373e840101709245b9e375d011c2cd41ad",
+      "bytes": 3373,
+      "git_blob": "3bc7580fca736c49d3fb0bcbe22017a611398f21"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_487/run_status.json": {
+      "sha256": "04f844f1d06ed4d6780d8c18b2452159747407fb91173a952890cc143837da90",
+      "bytes": 136,
+      "git_blob": "d2498afdeb4f4fbbae3fda5dc137d8eaa994cf09"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/cases/foodseg_514/proxy.png": {
+      "sha256": "e5fe1c333df3b1b34286d189248eaf45807d58461bb5b50a62977d2709f60c54",
+      "bytes": 211862,
+      "git_blob": "f31f8f6ec9aac2474dbecf417cd63de0314b04d5"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/context/foodseg_514/selected.png": {
+      "sha256": "dbbd14cd16a8a1a59e5b3f2f65696c6a15b118f5e0dcfcb038ace12fb72ee37f",
+      "bytes": 485,
+      "git_blob": "553bdf50632d70f6f6d703a288ade7da699bb02b"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/context/foodseg_514/selection.json": {
+      "sha256": "b9d8a386903a1a7853f37150ae79cb4c3a3fa2d0cfe35e2cda968a3a005c8ae5",
+      "bytes": 3408,
+      "git_blob": "5cfeb2d6b3475f004bb16cbc0997061d42d45119"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "948e0e4329d5d5cbecda78490cd99fa454036fe798240879d93ff934014171b7",
+      "bytes": 225050,
+      "git_blob": "6a05917833b08d91678516ecf1b9d37c00994c26"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "8fa354c58d47c0e0ab390c9e613eb4e3227f903c2fc43a5417796183b0feaff6",
+      "bytes": 225830,
+      "git_blob": "3c28ab250b91b2c6b56d6b93713264628fb03733"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/measurements/summary.json": {
+      "sha256": "a1da7bd09558b3d477cf53b369727e091619f2d8987c06a82b096bdf6628c722",
+      "bytes": 1141,
+      "git_blob": "1c8bf9e76e55bfbddf0a180b80eea8051ee9c8a8"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/policy.json": {
+      "sha256": "4f3e3fb79ac4d8ca30da75fe01f4dd1c1ae82a847853f60bafef15adccd5c123",
+      "bytes": 3487,
+      "git_blob": "64570922e0665f411f3a315f12fb7b8b8f915492"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_514/run_status.json": {
+      "sha256": "a6190cb9ff1cb3412bd6c0a3649cdd10f72d46e7ad145a67b0eb7d57f5f3cfdb",
+      "bytes": 136,
+      "git_blob": "6c615da38bed651ac46f6d08858f8d60e5b63bc3"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/cases/foodseg_578/proxy.png": {
+      "sha256": "b97e5293c36990929dd5036b51aa0b369ae2e1f71d665cb2a4dc2200ae6d8097",
+      "bytes": 234225,
+      "git_blob": "e1953be9785bfcc7db55ad42e9321bb582422662"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/context/foodseg_578/selected.png": {
+      "sha256": "df61ddeb236d8a3f37ec4ebedea37588a66dc959b5c77a3cf859d9bc73132075",
+      "bytes": 613,
+      "git_blob": "e7c8631dbb522555161020959939eb9dd51d15d5"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/context/foodseg_578/selection.json": {
+      "sha256": "112c96a9fd1539557e6237f99524c5a1e483bcdcf412744be9ddebacc46ecf77",
+      "bytes": 12649,
+      "git_blob": "07290cc3ea015fc33c94ac55fdd9c4d130f56644"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "abdb769f7c951baa3cf2338ed31c1892979bf424f30c177263eeef4ba2fcab74",
+      "bytes": 244843,
+      "git_blob": "902e00251918587ef55a7abb55ebef4bff738cc8"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "501d78e7f925bb623365d72ac8cd118b4b661c11daa042db35071e70d9b029e7",
+      "bytes": 243496,
+      "git_blob": "7a337ed258bf95f7ec8e20ed47ba3f9bb9c39c2c"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/measurements/summary.json": {
+      "sha256": "3955e0ba912708a45dc1726480b18afb4c6d00a4ec6cd6730d59b1719c7501ff",
+      "bytes": 1087,
+      "git_blob": "014526e6159c8783548be9069f20b92baed424c7"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/policy.json": {
+      "sha256": "320ec6b56240a443140d89ea3eb6d0fcf917760bb38c7036bcf655fb4aefc451",
+      "bytes": 3184,
+      "git_blob": "8385a5e9a87b22172f18449f03690e365ea9d55b"
+    },
+    "results/material_transfer_20261011/pose_v5/runs/foodseg_578/run_status.json": {
+      "sha256": "49466a499c2c44d16829a9f0866d49c78f9487657d96b8671b293cfcce627090",
+      "bytes": 136,
+      "git_blob": "6ad07a0d849b5f71145070e3fb48637396ceab87"
+    },
+    "results/material_transfer_20261011/protocol.json": {
+      "sha256": "5ca78583bea6dba2bfd8a1ba1690d41d289eae9f54739a57ba6e619a1506fc1a",
+      "bytes": 1152,
+      "git_blob": "0b770568a828f0dd228e3ebd87979c921215baa9"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/manifest.json": {
+      "sha256": "16fd4433e8da753f366647d681546328f481761124b4db4accf447bb9702f8b7",
+      "bytes": 12319,
+      "git_blob": "6082e14ade7c13918e6b3f3d3f7b141f783f96ce"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/plans/foodseg_36/policy.json": {
+      "sha256": "8923a2dfec1abd8fcc12187b3e09feb6ece2a90d89b0f5aaa1847b6060c9e026",
+      "bytes": 3478,
+      "git_blob": "dd191976c3ed0faddc260ec47f10691a27df835d"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/cases/foodseg_36/proxy.png": {
+      "sha256": "6c8fc9a553ddb50d0d08cd2db2f5d81f98a4a80a61ac30f7207d9e286333e211",
+      "bytes": 269522,
+      "git_blob": "6fa2f43f68da919247f965dd793a638605e44186"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/context/foodseg_36/selected.png": {
+      "sha256": "baed2d5db642591e96e43eef7de6655effb6a52220e0627874001e0e394d6399",
+      "bytes": 564,
+      "git_blob": "e570e1597e2582b6c538d9a055a9098c99f9ac48"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/context/foodseg_36/selection.json": {
+      "sha256": "34cc727296ae3a7e8986caf5b06d716becc9c84ea46b978d0b2ac86bbaed3519",
+      "bytes": 1296,
+      "git_blob": "9e05c822622eb0539a90c215220560a361fb43eb"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "382e3deadbdc0a2fd7517f0cd704f369e341665906ad8657cf9c1d7a5a0828d2",
+      "bytes": 274778,
+      "git_blob": "60371004ed5bd0b416ca66e0daa1949e5f831c9e"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "90f31dafbc79cd77c87d87a5558a6affb8a4e9da1a5cac67d0c5534259926897",
+      "bytes": 274212,
+      "git_blob": "d5ace76f06d091be8f9ce599a6d46055a54a939b"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/measurements/summary.json": {
+      "sha256": "d24106f943cdb4990767c066431f76268012a77b4e991d816a9096848305177d",
+      "bytes": 1212,
+      "git_blob": "aacaf12a03be4c85c6a5c7074634a8f57050a7bc"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/policy.json": {
+      "sha256": "8923a2dfec1abd8fcc12187b3e09feb6ece2a90d89b0f5aaa1847b6060c9e026",
+      "bytes": 3478,
+      "git_blob": "dd191976c3ed0faddc260ec47f10691a27df835d"
+    },
+    "results/material_transfer_20261011/repairs_v2_1/runs/foodseg_36/run_status.json": {
+      "sha256": "2535feb37a5458449cf3d946ed18e1cd9f5cfef6693b75b78f877d09c1856f99",
+      "bytes": 146,
+      "git_blob": "ed5a66e6d4a910edab4f5d40d314f995411cd9c0"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/cases/foodseg_129/proxy.png": {
+      "sha256": "44cb4b60bf3e876d7d3d55e8d67c6b026419fa36ae38a8c657e124330ecb9797",
+      "bytes": 740212,
+      "git_blob": "18d1617b9fae445b86c2a828d9e4b35af44ef6b5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/context/foodseg_129/selected.png": {
+      "sha256": "ba4d3b85cf1b08909a5f0e436b86fe9b30341d28dd7dd384e41d2d9440b55d09",
+      "bytes": 1233,
+      "git_blob": "f409602c36699fdac35e8c9d919fc2bb40c2cb05"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/context/foodseg_129/selection.json": {
+      "sha256": "dbfd7f1cf6778350197a38e72b487b41b67891f888ce05890e5915c3d9c9dd01",
+      "bytes": 2628,
+      "git_blob": "e99e7b7bd90e28c2a89899e7445c08a531149e6e"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "2570b095848074cdda56c70294717e926f2150c68443b5ac20d2dfc0e2c2f75d",
+      "bytes": 751033,
+      "git_blob": "b5049f7cdc82ebf850acab6c9b450cbbb910c784"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "84e48fc9770e8913501648322a071bf9bc553d3a05596d2c063a5312444e1c33",
+      "bytes": 752386,
+      "git_blob": "94c2dace4b00d91d7b23ad8dd44762aab29c0454"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/measurements/summary.json": {
+      "sha256": "5797f74a92e453df0f9a34704fe0573424ba278c95081b6d7269551cc509d4b4",
+      "bytes": 1087,
+      "git_blob": "f280aa15db009389a17d4d072ff7bda059eec522"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/policy.json": {
+      "sha256": "64eff97945eddf0733d3f7be49f0c973237aaf3efd4031ebc82f836311e03d78",
+      "bytes": 3364,
+      "git_blob": "dd14daf2ad023e5cfa844170056bb25abb1cb977"
+    },
+    "results/material_transfer_20261011/runs/foodseg_129/run_status.json": {
+      "sha256": "667b7c5cd65a26fd24d7826e316431546710a30a625e37c2bf7ae347bff48fe0",
+      "bytes": 148,
+      "git_blob": "2aaab8a83624d677167aa9e576cd2b9383bfc4d3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/cases/foodseg_137/proxy.png": {
+      "sha256": "8a7f24a1cb2de83b5e62183c8917ab71f56e43827e3c8f1766d480623b2bed89",
+      "bytes": 92635,
+      "git_blob": "25b928b9efbcb3130f13bfb652ec2b2252d9df2f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/context/foodseg_137/selected.png": {
+      "sha256": "7184ed28b2704eb35b2898c3c54c4ca4f8e7909aceaac9235de509ba9132a025",
+      "bytes": 329,
+      "git_blob": "5ab05d58714545b45e0c4f51648e639fcab6933d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/context/foodseg_137/selection.json": {
+      "sha256": "a4932360710dbefb9e7f3a5010015c493ca54ed0710a9aa14d33b1126a7d2a00",
+      "bytes": 1704,
+      "git_blob": "cce599a53b841a336658621083653116dc66afa1"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "b4bbe2582da6ebda9333f92abcc006f74fe0eb465864d11992696e11f0db758f",
+      "bytes": 93682,
+      "git_blob": "3ba37ffd9e291ab5467dbd6f5761bc6d842f1899"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "1053a2b9eddca733cefd51b3ee35dc2d63e1360d033aa1689471ed06f58743e6",
+      "bytes": 93742,
+      "git_blob": "c6898ac4296c4c6796e368a2b91d701daf6e1abe"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/measurements/summary.json": {
+      "sha256": "bc2b9f11b28cce8e537ee4e469f01b814032d8248680302a1c47ed493399cb97",
+      "bytes": 1099,
+      "git_blob": "e3c6d0f49e6ed2d6674f5c4ade3039dff6ed6063"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/policy.json": {
+      "sha256": "589e35c7ad42ad155ce13fb7f2a0c54797accb3779439ec1717eace9410c518e",
+      "bytes": 3479,
+      "git_blob": "1a73b172028bdaeee082a2b35044b41fa0948f84"
+    },
+    "results/material_transfer_20261011/runs/foodseg_137/run_status.json": {
+      "sha256": "2ff298d61c01a5803dc6e96ad82f99dc3e4937531b449b563358e89639368f10",
+      "bytes": 148,
+      "git_blob": "410b36651c593ec6f56f7e6423a050c466d5d7a1"
+    },
+    "results/material_transfer_20261011/runs/foodseg_152/cases/foodseg_152/proxy.png": {
+      "sha256": "efe9198f5d695d4f4b2d3115f0b6fbb822a679518c380a2060c591347177ea40",
+      "bytes": 253707,
+      "git_blob": "a6c75ed2377326a0230d8355726a69f397d6c578"
+    },
+    "results/material_transfer_20261011/runs/foodseg_152/context/foodseg_152/selected.png": {
+      "sha256": "06d289e08a3a98b91e3c5a1758af90a46e48e08086ad1deba5b520949c533334",
+      "bytes": 464,
+      "git_blob": "00d56e74815f5f99b919c1c63303eb80af381969"
+    },
+    "results/material_transfer_20261011/runs/foodseg_152/context/foodseg_152/selection.json": {
+      "sha256": "a2b5f5083c8bcff0cd7aa63c13f5804522807e2defa46a42374e4aa4b5625172",
+      "bytes": 415,
+      "git_blob": "9df45049d44f973e05d8b745c3c52d3d80cb97fa"
+    },
+    "results/material_transfer_20261011/runs/foodseg_152/policy.json": {
+      "sha256": "116eb8413acc04a44443a2f8a67eb6f333663ba4030bf91053bf48d65b8be0c9",
+      "bytes": 3156,
+      "git_blob": "3f23214201cbf51af702c45d3c6f7aa22f6d350f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_152/run_status.json": {
+      "sha256": "5063d011cb991953f861ab3a0624751834d9bb92b08d3ef0c6eaf4e6545b2a68",
+      "bytes": 146,
+      "git_blob": "145a19707deaf45bb26d6bc130fd3db10368ba50"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/cases/foodseg_164/proxy.png": {
+      "sha256": "23123154305010d5d00f3638b0b021ada61c919e339f48779c4f3d74d0881ca6",
+      "bytes": 157566,
+      "git_blob": "f1aa7c35369a5837d50c573224654f826700ffed"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/context/foodseg_164/selected.png": {
+      "sha256": "083c7c5eee43c4c8289e1c059e7d5d7497ba4355a258a4b83b11751a8a266138",
+      "bytes": 594,
+      "git_blob": "72f6d1e6aebfb33c969cece11ea5aa7c4b071a76"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/context/foodseg_164/selection.json": {
+      "sha256": "d9ccb0797bc1c63300d7735f97f1a6679fe3fa21ae996b67f4507e16140cf6da",
+      "bytes": 2536,
+      "git_blob": "3d1102acce9ef618b1bb5a06f80417c48ec3518a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "be46ca9ff29c8bfeb86c4bfc23b01df4a8035e554ce53176a3d9946e14a57028",
+      "bytes": 168009,
+      "git_blob": "f5400973a80d759384c75b41e12d27c50ee66636"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "d49509ca2d68d40f3412ed7c8c6069520956bcaf6142aab12657f230691e4271",
+      "bytes": 164941,
+      "git_blob": "d7b41957792af3901c65fdfe5cd51dee99978e20"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/measurements/summary.json": {
+      "sha256": "b0dda304239a4b54782ba348481d9f07628a5c134aa4d97e8e4a9bde0ed4963b",
+      "bytes": 1147,
+      "git_blob": "fa6e733492c5f3d550a17d7ad60465b97243c2f5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/policy.json": {
+      "sha256": "1c28bbb98fb0a8de18872ac826e9a46a69630588428ccce2e0e2af7270448430",
+      "bytes": 3375,
+      "git_blob": "5b419cddbad3290ee6f6d8b3ae780babf21fb201"
+    },
+    "results/material_transfer_20261011/runs/foodseg_164/run_status.json": {
+      "sha256": "9289cb7c2e2f068eb6bc5f380c4ab5a7b2ed8b23399124c2d72f236d32135026",
+      "bytes": 147,
+      "git_blob": "56f7c891cb43f536382d4baf98ed06b3952d1221"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/cases/foodseg_186/proxy.png": {
+      "sha256": "91954b00ac9aa501e6fcd5f0c5b4286ac14acfb17dba71784c5c766d86e7967c",
+      "bytes": 282163,
+      "git_blob": "024be5c244aaf5005340da76401b59245585e0c6"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/context/foodseg_186/selected.png": {
+      "sha256": "215940ea7df19cfaed00122079a131cd2a999c2dea310339f06302aa555c14d1",
+      "bytes": 498,
+      "git_blob": "7ec75362fd2520c656da653e8fabdce54c240a2f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/context/foodseg_186/selection.json": {
+      "sha256": "64f46e2948aef0210c5c0b2deb85a13789fcaa7f382b8b20ade559137dc21427",
+      "bytes": 9977,
+      "git_blob": "7c76e40fe6e942752656cc80ede85c96b0fd740b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "4b24e3361d8324bf1d6ecf9b73138c1f3385bb0ef564af5f1ac8c42f2c8742f9",
+      "bytes": 291561,
+      "git_blob": "97575069c27f9dea25ddb1d8e8b81b2315bf165d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "2498ee01e38f24f0480d22404d1a9d0a4adfe8606c41058e775c58f4b2f17960",
+      "bytes": 291532,
+      "git_blob": "8b5a44774b6409aedb08de74f7248a0bef79e888"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/measurements/summary.json": {
+      "sha256": "71434cd563b936f7635463a852f3acc6b033cef2d357ad51f4bd7ca2e0afbb86",
+      "bytes": 1052,
+      "git_blob": "5c941cecb1fe869155900488022f95ba982c1f00"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/policy.json": {
+      "sha256": "001a3b4597b94665f249f9ba5b2b1155cb41a4b6f5a1830d3577ebfbdb061a4d",
+      "bytes": 3502,
+      "git_blob": "708e2d839d1eacc35dbc2473df0472bad08c77f7"
+    },
+    "results/material_transfer_20261011/runs/foodseg_186/run_status.json": {
+      "sha256": "de18377fc8a1e09bf922dadab2301330b47ba22d386ff7ea2f1dcd015bdc2783",
+      "bytes": 148,
+      "git_blob": "da0260c7d418ba40d131233ac591f6243988e288"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/cases/foodseg_187/proxy.png": {
+      "sha256": "0512ccd7a02f2985a68e8e228efb2ab6beebb00bdc20de3f085c0b15bbcc34c3",
+      "bytes": 304766,
+      "git_blob": "f0e6ac1a1ffeab8472f4595b9e5180cf74c4b600"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/context/foodseg_187/selected.png": {
+      "sha256": "0bba024a59ac0e37412c3d905133e6b15c36c3bc739f4941e6d160ed3adf30c6",
+      "bytes": 432,
+      "git_blob": "edea666aa701c19e267cef2e4a59b30e06f0b955"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/context/foodseg_187/selection.json": {
+      "sha256": "65464bc3eb5b386de08974653b981cb08167da32f8e09f6a48cf0e23e48185f9",
+      "bytes": 2661,
+      "git_blob": "ab7be05c376addf3341b9fa6bf8294dcaf358f81"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "2367616c5233ad9ccd8411c306a7470cabaf3f87805c7d30315c2ab9333378a1",
+      "bytes": 307002,
+      "git_blob": "299c2e25ea34d2629872b14019319caa62b88cec"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "9d21273dd2ebe4431be8ffbe9bf746204a57478e939ce67620675be73cd7eb8d",
+      "bytes": 306830,
+      "git_blob": "aace9089391d55cf8a0aaa9c6bc8fa7ba1a524c0"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/measurements/summary.json": {
+      "sha256": "f64ee6bec0257b1c7e03312975feed67e8adfcdd7156fbd2381a471ed409b744",
+      "bytes": 1084,
+      "git_blob": "ba4e5c896915ecee16bf65a639601afc8d079842"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/policy.json": {
+      "sha256": "30c3cad9e0187be291ea5bd0f7468e791055fbaca28c790cef174581ec713a9c",
+      "bytes": 3654,
+      "git_blob": "4d05a0631f97ebb1833a2a13c02195865d23309f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_187/run_status.json": {
+      "sha256": "aa9e134b3799c6fe6d63866fd22d3f064c3953fee8e22f0c61473962928f3296",
+      "bytes": 148,
+      "git_blob": "e6501317f14e6488bb393af65ba85ef73532250d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/cases/foodseg_234/proxy.png": {
+      "sha256": "a1eae68667990db1a3ec217c9257bebc57c44fe8b13e96f82dfbb18d0da83446",
+      "bytes": 451407,
+      "git_blob": "f578c3191e0b492fc1a31272497da20efe694ae4"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/context/foodseg_234/selected.png": {
+      "sha256": "4c3682af2eae8ac2658e1edd6e7e63a4ec694eb2bfe30a9591d42cd070cb8c3a",
+      "bytes": 1070,
+      "git_blob": "a85314c1c4c263ddfea6c9eba51a7b72a889fea3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/context/foodseg_234/selection.json": {
+      "sha256": "446f7a8f31210abaa996f7b1bdbe41d506f9d59c155fa691981a61a4c6507cc6",
+      "bytes": 1798,
+      "git_blob": "32cc6e92e07e0b6a37189a6de1a6140fed05cda5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "eee13d18aa7e4366cf271f3d6f5b805464382dc689b54ea5f1b452a400683b9c",
+      "bytes": 480584,
+      "git_blob": "8c737c45567d5349436be51bc4366286d9cfb2e9"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "fb9114dc192f3d7dcdeb02d5a0a9b3248784cd128c1d22b9236b14c260a26a8c",
+      "bytes": 475804,
+      "git_blob": "ec34e17f11db8c2c0ad9b1287b6043b2fd5b7df4"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/measurements/summary.json": {
+      "sha256": "3b457d27d186b558a82b360f1d81205f150422154624ece9956dde5ac172a763",
+      "bytes": 1102,
+      "git_blob": "a3366c4ee52944b490f0e8d5441123a3bd0160a5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/policy.json": {
+      "sha256": "7e25199fe958bbe073ad7cb59e297528367881a6f92fa4e5c62ad0d8ca9e8085",
+      "bytes": 3288,
+      "git_blob": "c9f221cb5688fc994956c834fd5c146d00aa830b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_234/run_status.json": {
+      "sha256": "969d09626cfea2d7754ea5ceb5ca74d4ae3554ecc6039692db5e38a66b87518e",
+      "bytes": 145,
+      "git_blob": "04cfb32a11acf61c221bb259c9451f2597f7d473"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/cases/foodseg_259/proxy.png": {
+      "sha256": "216e6f6a6f358d28b64fbb323b53d11f337426e1fed7bb2193704683e920e5fe",
+      "bytes": 894115,
+      "git_blob": "ef4d5e22bfac56c0092655ded16260b7c2c70f39"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/context/foodseg_259/selected.png": {
+      "sha256": "7d9df311ecde4f277c69516ffd474965c86dc0b1abff8b026ed44b3d77d7ca54",
+      "bytes": 873,
+      "git_blob": "8f89ad0378c44d98ac9e4b109bdea5bf957f3419"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/context/foodseg_259/selection.json": {
+      "sha256": "ab23d439fdb52fe1c26340270bfdada67359e4ac78f5668b6e12dfa8178eafc3",
+      "bytes": 13747,
+      "git_blob": "4685469366f971024162d31bb0f8cc18688e7117"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "559c3e2361eca39332f4fbd47798bd8347fe60da1b7fd653f4ed73a2038d7713",
+      "bytes": 897305,
+      "git_blob": "4f201da15795fd12b4ba9698ae6ac0a4d24b9d0a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "75c3aea7a14492cee978ec833971928d0e6e87a08c2aa7b7f384698b6ca26287",
+      "bytes": 896130,
+      "git_blob": "7eae0460204462e19b828d934c0dc01c206109a6"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/measurements/summary.json": {
+      "sha256": "31987a780234d565f8b3cb7adc6f05b0119273019114340d17b991380552a50c",
+      "bytes": 971,
+      "git_blob": "0ee0112b608d07f20cc671fc228a3ccbf6e8c7c3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/policy.json": {
+      "sha256": "5a372b145b259893658391ba19e9686a9d5bac38811d7cf3ba5c31199b6b90fa",
+      "bytes": 3421,
+      "git_blob": "0b69e4bb97f3eea031234822a3dd1b3a093c143a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_259/run_status.json": {
+      "sha256": "06124679fb56f610ca7aeee49f145a0b56f9d49d0b0519e620b3427dcaf7ae36",
+      "bytes": 148,
+      "git_blob": "9cdc7a3902a94de3fb2cfe23b29762aae1552180"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/cases/foodseg_261/proxy.png": {
+      "sha256": "d445ea866ec9f05909e08e8b488ec6ecb7d7abc72ffda11e82423c65b3170bd0",
+      "bytes": 308027,
+      "git_blob": "b57dce2b5eb81ea5ef6c277fb187ac50b615fe68"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/context/foodseg_261/selected.png": {
+      "sha256": "40ab91163187c601a6b35c69a9562b5232fa4830e5385b98934b62c44e665b2e",
+      "bytes": 556,
+      "git_blob": "e6e69144d532e2acb0fe9e0eee1993b9fd1b92ff"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/context/foodseg_261/selection.json": {
+      "sha256": "720e5234983da93194f7aa582e222b5a921bff6a348b7e4f6006d766b42a6e6c",
+      "bytes": 13129,
+      "git_blob": "a0ede6430d379cbc790efe35e1831f9bd7ffa74d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "760cabb67f41db3b7afb4609c12e2853f09a2f83c4dfaca87f6fb14016bd483e",
+      "bytes": 312677,
+      "git_blob": "52bd62ed29840e7b9751f7904fb42e919030c5ec"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "9045f9ea5884efc3b5e35e45335984032edb10263dd02af18ce2b9a7c4221b17",
+      "bytes": 312332,
+      "git_blob": "1d40111312312e3c2000a367b83d69894ee03f6f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/measurements/summary.json": {
+      "sha256": "1d2f9922a4bf55970cfa007b0c133aafb5d2dbd1991a42b065d2111ae75bfeb7",
+      "bytes": 1052,
+      "git_blob": "431841071137ffdeca05ed23703f7168b54a2727"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/policy.json": {
+      "sha256": "0053492752f3ad7c885f7d04b26770b8cd2935a031faa0a33806caff8cca7e23",
+      "bytes": 3641,
+      "git_blob": "7222b078779baaa0c735c250d459c71e0638773b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_261/run_status.json": {
+      "sha256": "6fa9db9400a8a1ba8ad24e37afa9175845c4ab9a23c493a621ac3f8d373c27a4",
+      "bytes": 148,
+      "git_blob": "8ad8e19e35297cbe229d687eab93c03c1a6400a8"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/cases/foodseg_265/proxy.png": {
+      "sha256": "b31fb146f992d82cf64ba7936fb60d5389d876d75ca3bdede3460de008047b15",
+      "bytes": 369989,
+      "git_blob": "0cc9843da61337b96c80fb0278100b232d773d6d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/context/foodseg_265/selected.png": {
+      "sha256": "c54854a5c614bd488aa14682430c389bedd744f2e48ec5e74763f65f6e4fc393",
+      "bytes": 525,
+      "git_blob": "cce2f78b3d6df789c11f7f8c7d42598f57eccbed"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/context/foodseg_265/selection.json": {
+      "sha256": "46aea277e0e2bbdac3be22b7afd13f721a4b6328d63528f662b9672f598ec0f7",
+      "bytes": 411,
+      "git_blob": "0094118da2054eae36f8b2d20fe34420c0a6142f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "6808a1f7dca265a8ae995d0b7d0268fefe21f823c07c7998002f70ffa17c2d55",
+      "bytes": 401834,
+      "git_blob": "9ec5fed6e793830ed793f7f8abe10543b7917ebb"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "eed065f3eb6dcc2c049f0823acdfea4868a9642c03ad8b53ad2f5c91f7bee62b",
+      "bytes": 394298,
+      "git_blob": "d1448c8cea216d240083579153d6c42292bc2fbb"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/measurements/summary.json": {
+      "sha256": "da797087d5f2aceb7b331d1a5f044303b689b51d8ad17c07034718bba7fce840",
+      "bytes": 1069,
+      "git_blob": "e316b2db61e2fbbdf5a435b139a6ef2ebd5ca63b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/policy.json": {
+      "sha256": "95709f056945ab66198ee9580f9a83f03f01286de425e9b65848b5e981cc90d5",
+      "bytes": 3285,
+      "git_blob": "d967b34a8d97f0a026376179c735443fbcab59a2"
+    },
+    "results/material_transfer_20261011/runs/foodseg_265/run_status.json": {
+      "sha256": "f050c57193a769b03fa6da77c96973ecd3d5b02945879c4a58aa616634c1f5e7",
+      "bytes": 148,
+      "git_blob": "ba7c61ea55e280f6dbb636ced3adace83b45071f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_342/context/foodseg_342/selection.json": {
+      "sha256": "d261f0cef4bcc8362f58f90cabbadb8bc8254b921a9ac91767e9133bc0bbe403",
+      "bytes": 166,
+      "git_blob": "226898d054374b8e8a54da6c40d06ddcf2c8111c"
+    },
+    "results/material_transfer_20261011/runs/foodseg_342/policy.json": {
+      "sha256": "ee902316cf4fd13e7a6596da42beed23172f33f235c70e09e00bbec24f328588",
+      "bytes": 3127,
+      "git_blob": "a75366f2490279fcec6bae4a750c582be9a5f25c"
+    },
+    "results/material_transfer_20261011/runs/foodseg_342/run_status.json": {
+      "sha256": "6eb291080680f27397b7d86bccb770a66592902c70b5a3aa3ec450682ba401c1",
+      "bytes": 126,
+      "git_blob": "562db11cb9a21e53ed53e23ab2eaa93f846155b9"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/cases/foodseg_354/proxy.png": {
+      "sha256": "3e77e5f7d11dc35a6b22e337bbf9fd0fa1567817c4f52e679d7c148b4e9e1899",
+      "bytes": 298737,
+      "git_blob": "a86c19f48e799af9e78db5632537fd22366e98ed"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/context/foodseg_354/selected.png": {
+      "sha256": "acefed205e47375b6b0605e76c6f21add0fb13eec5d44eada9ad80851e302b94",
+      "bytes": 530,
+      "git_blob": "ffdc69e92bbafbeb9f91f37de8fa7fecbad345b6"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/context/foodseg_354/selection.json": {
+      "sha256": "dbf95684d676990c708ea734e65e4195d4b8c86fd3d58bb7bd61d5a58c0d5222",
+      "bytes": 1973,
+      "git_blob": "c54aab950cd27df79fea0209264eae4e048ebd34"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "415519a97a7d92bd3af1ad37668b55d75e80b49cbbfb27ba0d69b3ca76436b35",
+      "bytes": 300077,
+      "git_blob": "bb154236e02e7b4774dc6aed495276d3e9ed8ac5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "58c3f4eb9720e404ac4f36fe9f469dcf27c09ce55dd63d8ae969a66f8fd7d05c",
+      "bytes": 300481,
+      "git_blob": "d31c7d14ec25fe5acd4c685e91ae317a78f7801a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/measurements/summary.json": {
+      "sha256": "bc79b0d24db917be92ea4691879dac586265508002213ade0679bf31cf26f230",
+      "bytes": 1085,
+      "git_blob": "f6dfc443cc79525dd718a0e01a2c58d6ee4c0230"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/policy.json": {
+      "sha256": "d48366c05d405b7b3b4eb9c506d10953a39667ef7d87636393ec59c46d736c86",
+      "bytes": 3712,
+      "git_blob": "e31449c4830951bdab836a0a3a8292bdfcdbde16"
+    },
+    "results/material_transfer_20261011/runs/foodseg_354/run_status.json": {
+      "sha256": "b79204418e80a36be5239ac221464918731964cbeac9fdc3b868bb8569cc2c7e",
+      "bytes": 148,
+      "git_blob": "e222fe22a23c409ebb46424ab586a10924be83b3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/cases/foodseg_355/proxy.png": {
+      "sha256": "e5b2ef0a195e4e90fe95e4f01eec3b4497581c97161ea0bd33dfc2ffd0e5d9db",
+      "bytes": 389347,
+      "git_blob": "5de82c8bcd7974b50c02f12bcc382a319a50fced"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/context/foodseg_355/selected.png": {
+      "sha256": "dd1c408fc692b2c9c0504eb5461ed1614537963dd37a55332fe10e23f3a2c8d1",
+      "bytes": 662,
+      "git_blob": "630f8991752a8f413486cd755a4a32bcd1eecb52"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/context/foodseg_355/selection.json": {
+      "sha256": "1c29bbfccc541e18abe19cfc964f96fe917a6c2b8a08a15ff1307266c8f82d32",
+      "bytes": 1847,
+      "git_blob": "76b4e81cec046ed75ab114ad4dc55ee069614e18"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "aeec75ba70d2e502bf5596e799a835161aa87400d1a759ec9d2050359dc390ee",
+      "bytes": 390971,
+      "git_blob": "789f47c19a8baf389797138922995c86e499cfde"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "52e7d5ac4adf03e0fb6163d06e30b1ebee5f996bfcda73cdf0e09c68b596c832",
+      "bytes": 391115,
+      "git_blob": "83e07a174de5d3b04db05273df79d0e26efc9462"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/measurements/summary.json": {
+      "sha256": "be45e79fb36bfce7da2ac115dde3e0749c3a6adfc344aeb01068e164144e0414",
+      "bytes": 1003,
+      "git_blob": "ef891b46638dfe2ec7c383c25799f35c457a2577"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/policy.json": {
+      "sha256": "4513824dcead68524d6202d02d2f182a231a8a444d17e8bf244984a2f16b1d5e",
+      "bytes": 3483,
+      "git_blob": "a97b8215ebdc441046f268983e1adc1fcca608dd"
+    },
+    "results/material_transfer_20261011/runs/foodseg_355/run_status.json": {
+      "sha256": "ceda50669df226f7c9af1d92e652c87d5d6053e89c8cb7acd120c530c03ce251",
+      "bytes": 148,
+      "git_blob": "3a420e81a01e300a147fff0758d056fb16060cc4"
+    },
+    "results/material_transfer_20261011/runs/foodseg_36/cases/foodseg_36/proxy.png": {
+      "sha256": "888d315a846c9c19067553f994dcd18d89e5409a73b9fbe2ee4c5249c4bd1c5f",
+      "bytes": 266180,
+      "git_blob": "a54fac01bd8fd2429d24093698d8446653c0d0a4"
+    },
+    "results/material_transfer_20261011/runs/foodseg_36/context/foodseg_36/selected.png": {
+      "sha256": "baed2d5db642591e96e43eef7de6655effb6a52220e0627874001e0e394d6399",
+      "bytes": 564,
+      "git_blob": "e570e1597e2582b6c538d9a055a9098c99f9ac48"
+    },
+    "results/material_transfer_20261011/runs/foodseg_36/context/foodseg_36/selection.json": {
+      "sha256": "34cc727296ae3a7e8986caf5b06d716becc9c84ea46b978d0b2ac86bbaed3519",
+      "bytes": 1296,
+      "git_blob": "9e05c822622eb0539a90c215220560a361fb43eb"
+    },
+    "results/material_transfer_20261011/runs/foodseg_36/policy.json": {
+      "sha256": "dca98134c15f00dc97556a9c5f60f73038ae6817f6f252b00077091dd6284472",
+      "bytes": 3463,
+      "git_blob": "ee991ec7d65cdcee8dab803c933dcdcdf1573b06"
+    },
+    "results/material_transfer_20261011/runs/foodseg_36/run_status.json": {
+      "sha256": "42e20dbec2fa58ceff98cf8b2873a02203e3f98bdc283b2e3f81046c304ce7c1",
+      "bytes": 144,
+      "git_blob": "2bf891f68bcf6558b8c578f76efe9e88112c237a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_390/context/foodseg_390/selection.json": {
+      "sha256": "250f85e4570f6f30135e45c34b7af3863b4d75398524c7ee06655ad413ebde69",
+      "bytes": 189,
+      "git_blob": "f15e2c44d30d209c831f0aaebf43d8d7518a0876"
+    },
+    "results/material_transfer_20261011/runs/foodseg_390/policy.json": {
+      "sha256": "47309ee7baf6ec4bd0307ac207bd4f39fae8a2f24aa555f666503ea264c4fa46",
+      "bytes": 3245,
+      "git_blob": "9ef06ff61c37a4d5cd24d2f71a3260630b00cd09"
+    },
+    "results/material_transfer_20261011/runs/foodseg_390/run_status.json": {
+      "sha256": "5eb6aa3103973fc146a69e7b90274e567e873e508ef2788a9a8790a06b4df6e5",
+      "bytes": 143,
+      "git_blob": "165c4755e5574cebbd62b2b361dea515708460c9"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/cases/foodseg_399/proxy.png": {
+      "sha256": "ebd9672f7b7cc6b7931773b299c6c5afdad9d24e49cb0bc2ff523616b50212e8",
+      "bytes": 449865,
+      "git_blob": "99555e6b9695c94b236ccf1f4c3a53addb1b50a8"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/context/foodseg_399/selected.png": {
+      "sha256": "1320b5491628bb65823d3c9acecdd25d861a7a8011ec768eb3a690fb61f2c15f",
+      "bytes": 978,
+      "git_blob": "c75d524bc1f77829b4f585ee653e77765afebce9"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/context/foodseg_399/selection.json": {
+      "sha256": "2a7d1adfac16ad479c785bcf5ca20a50ccbb3667dbd4b8bd305ef5d870e59022",
+      "bytes": 1305,
+      "git_blob": "9a5f7e1456c5d19a456ed9a1fe23f2e212aa93a3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "063b64fedcc077d04bb911edc0f9b6e64b902e43ebe95ba250af944f733ee479",
+      "bytes": 451558,
+      "git_blob": "56ec65a78a992ca822b4133cedb68d2a925355ca"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "0c316c88f103272780cd09a1929270157cd90f985030eb0c22d932ecf9f11e27",
+      "bytes": 452104,
+      "git_blob": "826db508dcd0e5af0b4eb40e440114e237d4714e"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/measurements/summary.json": {
+      "sha256": "bd2e2bdae73260a157192d10e118fc116ad9bf50a426bfd36703bcfeaecd3fa8",
+      "bytes": 1165,
+      "git_blob": "02a055e9bf03b072781670cc00fb799ffef67214"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/policy.json": {
+      "sha256": "08a76bea3b9d3e3ddcc8491e248e883f644b2115dd4e052648108aaa04dc005b",
+      "bytes": 3334,
+      "git_blob": "a5b80bdd7b71aa8bde22277756af02c4eebca40e"
+    },
+    "results/material_transfer_20261011/runs/foodseg_399/run_status.json": {
+      "sha256": "fe9f1a4a2487326daedf4e772c61768686fb529667d9fa19ab567a1c4b8ec9b6",
+      "bytes": 148,
+      "git_blob": "5ab0f344751d89939ac882b3765d3103269c30c8"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/cases/foodseg_434/proxy.png": {
+      "sha256": "6d39efadbfc9bf225e7ebeec00408ba8b1f805801732c4bc86d3c43547c40ed9",
+      "bytes": 195260,
+      "git_blob": "357d1c9f839cddace805aeff06c76580089ad9db"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/context/foodseg_434/selected.png": {
+      "sha256": "cbd496e28220310daa39ffe98521fdc2ccad4437edcf76ff3b14368fb9bd97ca",
+      "bytes": 587,
+      "git_blob": "9c0af40b75e58f1aa2a56c96bb8afd9fa642460a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/context/foodseg_434/selection.json": {
+      "sha256": "593e52060df039f031d7665b5f57dc54a0a469a744e0e8cc4f29daf907eca04f",
+      "bytes": 2190,
+      "git_blob": "e3e75783863e9bcf339bf5428921a87b13ca7c9c"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "33686347faa3920019070ecc1650efac87103fc2c51abaf27b1a7a07883ac54f",
+      "bytes": 225664,
+      "git_blob": "436908aba01228444bbbbfd4f2c236528ca4822f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "3b5ce0b8a4f289771e542797387497344e3ea04ef2c20f51042de450b0330ae9",
+      "bytes": 220271,
+      "git_blob": "bcdaff28f8704e14afcf51f04f016d56670210b3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/measurements/summary.json": {
+      "sha256": "ee683f9836c73acc489fd63d753610a1c36ad9bff2b68d12a15aa100aa34ff6c",
+      "bytes": 1086,
+      "git_blob": "855fe1bd8b40e426d5fe089273e31fd087c9c821"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/policy.json": {
+      "sha256": "5430e2668904040c8a57a9468e7226b930bebd8a8334df0606a86d78bc3fb9b3",
+      "bytes": 3298,
+      "git_blob": "1cda10134de3df7290edaf67444aa332273a12f2"
+    },
+    "results/material_transfer_20261011/runs/foodseg_434/run_status.json": {
+      "sha256": "89252b58b0079908d7bfa9edf39c58e58a375390554325eb974a0fda3bbc9fe4",
+      "bytes": 148,
+      "git_blob": "c28d5e5498bc7bd226df9e63401d1cb9c0e695d6"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/cases/foodseg_487/proxy.png": {
+      "sha256": "91dff67b1843125d83fe5d0d875185a1e11956399ff544900640babd90ff939d",
+      "bytes": 323580,
+      "git_blob": "e2f4e2c738cd1c1655e233a43ef6bc127f361fd9"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/context/foodseg_487/selected.png": {
+      "sha256": "d85df93124dfbdfe59a5f42118389c50f48023864dbe3afe939ad2c75e354abc",
+      "bytes": 644,
+      "git_blob": "74aa6dddf2410a178a6fc409e21e6c18a63c6c1d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/context/foodseg_487/selection.json": {
+      "sha256": "b23d36ee8ef40b7af23b38c5d3937f18f47697afbd41bf0e4909bc0e0a99b865",
+      "bytes": 7256,
+      "git_blob": "6d19f7d313c1c07949e5ca213a2133252adef6bf"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "898eefb290f64cf28c4634c01b9628ad1d9576e13bc4209b3469e7d86251f546",
+      "bytes": 331102,
+      "git_blob": "3f896a28469a377c2e9c0d412d31df538feacea6"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "d14e8b4fb35b4122e65ff1938c62e3fe45cba2fe546eed3eb799ca52224513be",
+      "bytes": 329895,
+      "git_blob": "83b00e035f79f1532b2a25549ea24d84e19162d2"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/measurements/summary.json": {
+      "sha256": "f8ffc95c1f899ec60ab3030a31b81825e4c5c52368e1a917602804028d4f591b",
+      "bytes": 1055,
+      "git_blob": "261f26304dcce8264266529b85a265deb555445b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/policy.json": {
+      "sha256": "27ed7664ac8442221bd464b620840775106643ef01d25cd74d241d2be2895742",
+      "bytes": 3373,
+      "git_blob": "4a1a4708aa6d942f793f4306877e58e47d577c32"
+    },
+    "results/material_transfer_20261011/runs/foodseg_487/run_status.json": {
+      "sha256": "0b856620e1cb6714bf5eed9f22ac927c403fb39c7374aba855ed42ee47d2abd6",
+      "bytes": 146,
+      "git_blob": "457575a9acb51b8ca287eeaf6f954a327b117e29"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/cases/foodseg_50/proxy.png": {
+      "sha256": "e8383fe5d192340869dfd0bb9171ccb177401bc6df4d49553a63dc9393745b73",
+      "bytes": 320391,
+      "git_blob": "cb6b6cc7fe39714045740d0d65ed2f20f54e469a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/context/foodseg_50/selected.png": {
+      "sha256": "944bed2d56798ac88419bd2024b08cb13e27907404b27a2815572a55c64ff69b",
+      "bytes": 412,
+      "git_blob": "892b196025537a2cccd36bdfcff026f356516709"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/context/foodseg_50/selection.json": {
+      "sha256": "25ba93deded8e6b13b9d89b03754fecbb80c6f2d31812370f335be2f4d1b2064",
+      "bytes": 409,
+      "git_blob": "d9781cfe4b232872c6f82c0302a4308217e58366"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "a442f08e7012afd4013c0097bd2057517920775b766a2dc6ef09296edf72c070",
+      "bytes": 327688,
+      "git_blob": "e4c67a2f11d23d29c625a1fe67e82e172eeafe8d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "34412f7ac54f580f4eeaba748aa49241e9f3b49f559f6798a352a27ac498f1a3",
+      "bytes": 327483,
+      "git_blob": "4fd99fde5b590f3bcec7df68e7fcf0c15c426540"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/measurements/summary.json": {
+      "sha256": "5c816a0223833a8c61890e92145f7e53b0bc17013b211cf8b6115ea99d8c158e",
+      "bytes": 1052,
+      "git_blob": "a17cdc1cbca4fd659e4a8a7de44b72b709319738"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/policy.json": {
+      "sha256": "663dddbb79f31d1b83c6003ea6379b4d7859c3bafb6374b8720a4de9ce30546d",
+      "bytes": 3537,
+      "git_blob": "ee96e9afd45e8abc0f8aa009aa3605f93669dca7"
+    },
+    "results/material_transfer_20261011/runs/foodseg_50/run_status.json": {
+      "sha256": "58eefaca75044945e7b92e1bbce976a58cbbe49bb594ecd74e122f13559e942c",
+      "bytes": 147,
+      "git_blob": "1a9b3f092bd1c12b146d488e20f7aa7204c00bc2"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/cases/foodseg_514/proxy.png": {
+      "sha256": "2c5cbbded534a25ba3f60822b866c690209c977e769ec0b2f7bd8917591c9e44",
+      "bytes": 212588,
+      "git_blob": "46894aa585ff83e18d760d01677f9afd52642552"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/context/foodseg_514/selected.png": {
+      "sha256": "dbbd14cd16a8a1a59e5b3f2f65696c6a15b118f5e0dcfcb038ace12fb72ee37f",
+      "bytes": 485,
+      "git_blob": "553bdf50632d70f6f6d703a288ade7da699bb02b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/context/foodseg_514/selection.json": {
+      "sha256": "b9d8a386903a1a7853f37150ae79cb4c3a3fa2d0cfe35e2cda968a3a005c8ae5",
+      "bytes": 3408,
+      "git_blob": "5cfeb2d6b3475f004bb16cbc0997061d42d45119"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "7589d3649f2b63d7e8b642c38dbf09e2c54ba1ff84fc4622f8c5ef8204b0df66",
+      "bytes": 218454,
+      "git_blob": "9799b71bf6890dca2b9a3a68e55969c12b0db035"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "fc7db821f92142c063ab7e5aca36b432e86526d795866bb4cd9dfd41a6c4bea1",
+      "bytes": 216176,
+      "git_blob": "3aed3c8dc30992c20cdc40f754fbed492a697585"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/measurements/summary.json": {
+      "sha256": "198122c0d53917ab7dc6a15032401097ca836f3c6e878715c86a84ecab0cc2ce",
+      "bytes": 1158,
+      "git_blob": "f63e54f4905e20e067d1721cf273b00f932c728d"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/policy.json": {
+      "sha256": "2718a38c48a95ab511113f896f355e4efacd7a8a8b14918fbbd2495edbb4990e",
+      "bytes": 3487,
+      "git_blob": "06448d69f86ab1269480678c06c486f80063a994"
+    },
+    "results/material_transfer_20261011/runs/foodseg_514/run_status.json": {
+      "sha256": "08df80accc79612e534223e3c6021cacc6700b65b14b5db4718529e86f764ec7",
+      "bytes": 148,
+      "git_blob": "d453af87a424fd0d327718cee7e734ee841a1461"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/cases/foodseg_518/proxy.png": {
+      "sha256": "fe27dc64fef680e231815c5004d7807ed152581afef61485e54962de71823709",
+      "bytes": 109301,
+      "git_blob": "634f4300adbe828e496fcf877c98101a4b146cd0"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/context/foodseg_518/selected.png": {
+      "sha256": "91df057a2b856c79f3cdee58fba5aae05e83125fb19b5dddded67db4b8205453",
+      "bytes": 315,
+      "git_blob": "7a105d6b7dc34559b39a22d1d4b3d9424529dcd3"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/context/foodseg_518/selection.json": {
+      "sha256": "ea86cf0cc5f82d212f89e10a6b994b4985687cad310800056b71b0365ffc5757",
+      "bytes": 2878,
+      "git_blob": "8ac506182370f88491d2bf753c07fabbb126c36a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "a09f72ffdf3cbe764338e921636a1369d803784c1327e437eacb76397344b238",
+      "bytes": 109456,
+      "git_blob": "41efd22689baf185d7aa7aa3d6557cabf557c71a"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "6e3996d43cdd414de310f48091b705cca4e6820879119c5cd0a1df023066f213",
+      "bytes": 108381,
+      "git_blob": "1152583628b6298b14c91135cc097fe5b33d4897"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/measurements/summary.json": {
+      "sha256": "683c7bd2a1f13bac5c3ab5d937d4b08be645e3f056be4ca3ea607d605f2db908",
+      "bytes": 1058,
+      "git_blob": "f039f1d38087aa75e1383356372a115fb891daec"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/policy.json": {
+      "sha256": "5f330a7d054e970c5710b8733343016889e7ff29b8718ec826577da5e5eee257",
+      "bytes": 3549,
+      "git_blob": "17b4d19cadbccc07a09c2d5f49c835c158df600c"
+    },
+    "results/material_transfer_20261011/runs/foodseg_518/run_status.json": {
+      "sha256": "1bd543eeb07de7d24c90066f7b4ee9bb84e048bc340da0c71426982feb6c5762",
+      "bytes": 148,
+      "git_blob": "3f3fb7a6286c1f7b6b2666c8fc4ece6d172678e8"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/cases/foodseg_578/proxy.png": {
+      "sha256": "7bcd456a48fe05ee4259f7c41f10b5405eaed2351fbc004cf78a06b5c905867e",
+      "bytes": 230725,
+      "git_blob": "6114c2b6e19982b3858fabd4e6952d849f9370bf"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/context/foodseg_578/selected.png": {
+      "sha256": "df61ddeb236d8a3f37ec4ebedea37588a66dc959b5c77a3cf859d9bc73132075",
+      "bytes": 613,
+      "git_blob": "e7c8631dbb522555161020959939eb9dd51d15d5"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/context/foodseg_578/selection.json": {
+      "sha256": "112c96a9fd1539557e6237f99524c5a1e483bcdcf412744be9ddebacc46ecf77",
+      "bytes": 12649,
+      "git_blob": "07290cc3ea015fc33c94ac55fdd9c4d130f56644"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "0cb63d6f45bbcc271748764f236bce6e5e47c36cdca1df44ba6c7863c054e2cd",
+      "bytes": 236438,
+      "git_blob": "ff1a1b7b10781a2f96b65d3c920ddb023e99302b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "cdcda08c26131230911208051ad1a518d71f3f61185f231fe27447cd37be70db",
+      "bytes": 238533,
+      "git_blob": "0a98b720776b67cf57e2781b05f395f655613527"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/measurements/summary.json": {
+      "sha256": "150a26aaedfd7922035f409bacbd61ccb4f6b13678d3deb27be29a72a192f7c2",
+      "bytes": 1088,
+      "git_blob": "4b38e6bb799601f030142e766f3c8331f43cd5a1"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/policy.json": {
+      "sha256": "c8344a12aa2ec486eb15f9a0ceef4597c1aa73ea704a76bb367f702bb23cb503",
+      "bytes": 3184,
+      "git_blob": "c79f1421f32e759577ff060218e45db9a4ae54ea"
+    },
+    "results/material_transfer_20261011/runs/foodseg_578/run_status.json": {
+      "sha256": "d1f5af1acc5dd410dc043b511eb8f71fdde20ec8bb81671276a4c78ee3dcd528",
+      "bytes": 171,
+      "git_blob": "5ab692f1d0156fed1e4d633d12fbbe894ff823ae"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/cases/foodseg_83/proxy.png": {
+      "sha256": "294f64881a3a71523cf99e42ad4892331f8a946a6f9def6c5a96ce506b5f5742",
+      "bytes": 302296,
+      "git_blob": "d12f0e3454319f01dc4b25fc196da28730eb4582"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/context/foodseg_83/selected.png": {
+      "sha256": "5b44a6b12191b0e3a73ad87000d52053e8eac7f603980eba76504df6975938d9",
+      "bytes": 648,
+      "git_blob": "131e9dcaa2c74e6499699c85ad93dac2bf03b9d2"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/context/foodseg_83/selection.json": {
+      "sha256": "8484a25a43c844200a418c73c40ad9b543911d8c1c6e80e89cb24b201698d8a7",
+      "bytes": 1694,
+      "git_blob": "1b8ec74febee39b4e743648d826cb97b90f3ea01"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "0298d802485cd78559428b4bf20d929a0c31171c0788b4a55fbe3c0740d1b501",
+      "bytes": 310844,
+      "git_blob": "33617e567ae7e332cbb8aca2253618226954348f"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "103db1cf865b72387e3050dccd42604e023cc4be9d6dc6c9235860a37f651320",
+      "bytes": 309816,
+      "git_blob": "77519d22aa6157e0e74c0a09eabdfc5335626f3e"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/measurements/summary.json": {
+      "sha256": "7c27fc95ba4aae41c6420b5923aa94435bc266545dc449c4c983d67da437ea86",
+      "bytes": 1145,
+      "git_blob": "c5cb2f4dfe28401f6fa21d4622a097d9a829cf55"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/policy.json": {
+      "sha256": "1df591fa76d0e55fc18accdc56fbee0a769d3935c7284a824eec42a1ba166a30",
+      "bytes": 3456,
+      "git_blob": "62252246984b4a4ecf404b2c3c2d3b2040b7444b"
+    },
+    "results/material_transfer_20261011/runs/foodseg_83/run_status.json": {
+      "sha256": "5f06ebe8457e339d543885b620b8c495e7fc22d9e6b98cfb18f6859d1aecaa84",
+      "bytes": 146,
+      "git_blob": "ca59a558db5b972e3f1630f9439da5f72f2b78b7"
+    },
+    "results/material_transfer_20261011/shape_v4/manifest.json": {
+      "sha256": "cc9de73ec304afc86eaff7135437d1c819be738bcb45df6bad7939160014b7a3",
+      "bytes": 2583,
+      "git_blob": "d46b375e74ce52287b35137216c7ada23b2d551b"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_152/cases/foodseg_152/proxy.png": {
+      "sha256": "aba79aefe61aac70d9acb7d14f3b48f989eaa8c5de0228e98c3898e997328494",
+      "bytes": 308991,
+      "git_blob": "77de424ee4ec95dd62939eedb9dee844e6f95962"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_152/context/foodseg_152/selected.png": {
+      "sha256": "06d289e08a3a98b91e3c5a1758af90a46e48e08086ad1deba5b520949c533334",
+      "bytes": 464,
+      "git_blob": "00d56e74815f5f99b919c1c63303eb80af381969"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_152/context/foodseg_152/selection.json": {
+      "sha256": "a2b5f5083c8bcff0cd7aa63c13f5804522807e2defa46a42374e4aa4b5625172",
+      "bytes": 415,
+      "git_blob": "9df45049d44f973e05d8b745c3c52d3d80cb97fa"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_152/policy.json": {
+      "sha256": "4e55b2d2f80018038be989521520f3fa88aab252ae153a3686b75c9b2de7e5d2",
+      "bytes": 3162,
+      "git_blob": "97d60cad2e8f0561151ee33c7ad9f4eedc152128"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_152/run_status.json": {
+      "sha256": "15628f11fce757fd158316f587c08f5d2be877789e0819c6156ff68e05239106",
+      "bytes": 132,
+      "git_blob": "20017c4dbe428270850724756838acce51c2f9be"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/cases/foodseg_261/proxy.png": {
+      "sha256": "d5753ae67ffa8e75fd414eb848053e2214f3804845a9b6666f3bab3acdade32d",
+      "bytes": 307544,
+      "git_blob": "d3d0bff887b6b910834e855662ab325aa08cf64d"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/context/foodseg_261/selected.png": {
+      "sha256": "40ab91163187c601a6b35c69a9562b5232fa4830e5385b98934b62c44e665b2e",
+      "bytes": 556,
+      "git_blob": "e6e69144d532e2acb0fe9e0eee1993b9fd1b92ff"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/context/foodseg_261/selection.json": {
+      "sha256": "720e5234983da93194f7aa582e222b5a921bff6a348b7e4f6006d766b42a6e6c",
+      "bytes": 13129,
+      "git_blob": "a0ede6430d379cbc790efe35e1831f9bd7ffa74d"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "43e45fade15652464000d5703000fb83a1ce8b9c96ec21cd1bd9dc1e8c62d843",
+      "bytes": 312586,
+      "git_blob": "f30d990d87e1251d784433c6fa9dff21c544302e"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "1e88189b9801e7db04094e8ab2f8e9e30815e619dd206b8c59ef69454dc29e65",
+      "bytes": 311692,
+      "git_blob": "405e529974d32f8ffc454b7d7415bcad08409afb"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/measurements/summary.json": {
+      "sha256": "143aa86c923cbf0f730a7b1d696a724ceb81e8fd3f6bbb6180c7a4228c64d958",
+      "bytes": 1147,
+      "git_blob": "0268a05807f5ff80796d62315bcc285fc4b8ae6c"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/policy.json": {
+      "sha256": "75eb1de56e2ff978ac88d6e21a39282875fec5f3f50be0e3bd4b4e1e6f42ed47",
+      "bytes": 3647,
+      "git_blob": "0ffebdd09dfe036ca93cfa7c434a803512653690"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_261/run_status.json": {
+      "sha256": "cc6d9eb9b173a27db9a14c32a111b302be37900d9f4e1551c0591e092c257fe2",
+      "bytes": 135,
+      "git_blob": "97b7ac8828740543a0cddbd30b64b26bd5f0dfc3"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/cases/foodseg_434/proxy.png": {
+      "sha256": "31e8abaa5b405b618834dabac27437eefabe8c948826d4c79cfb79fdd24da7cf",
+      "bytes": 229072,
+      "git_blob": "983a526610734e78259546c1da554f1b071cfcaa"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/context/foodseg_434/selected.png": {
+      "sha256": "cbd496e28220310daa39ffe98521fdc2ccad4437edcf76ff3b14368fb9bd97ca",
+      "bytes": 587,
+      "git_blob": "9c0af40b75e58f1aa2a56c96bb8afd9fa642460a"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/context/foodseg_434/selection.json": {
+      "sha256": "593e52060df039f031d7665b5f57dc54a0a469a744e0e8cc4f29daf907eca04f",
+      "bytes": 2190,
+      "git_blob": "e3e75783863e9bcf339bf5428921a87b13ca7c9c"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "a2d6818b87ef7ebd834089f9016b94ff2eef07773a0439c575cb1e1888f85ca0",
+      "bytes": 232955,
+      "git_blob": "9bc5178e150229ef58a1c2944b1a5044d2acf924"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "9b8187b24107a0975e40b794c2621d102d94122653c1ed6b69dc2063ff28a929",
+      "bytes": 233833,
+      "git_blob": "9c945da1aafb24d05c0acedd3f39a565c5796834"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/measurements/summary.json": {
+      "sha256": "98ad7163f74a79f7fde040ab583bceb2860a475d47a4f0cb238d979c58e403aa",
+      "bytes": 1084,
+      "git_blob": "22c4f337626063b5e31e6a5d9274f43e095485a9"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/policy.json": {
+      "sha256": "46b4446ce986f6d4cc6d5b5e174a17b42f5fbf7d5c67278468bd13a0f3540f16",
+      "bytes": 3304,
+      "git_blob": "cd6d35f96dbde8d433c1119c452eeb683d345893"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_434/run_status.json": {
+      "sha256": "3acc6a6c680db6858022c6a05a349d0da2d97eb43fd716338985865b8b6c5174",
+      "bytes": 136,
+      "git_blob": "a9eb689ff5b25d1a57944cf5b84f98abbd8cb197"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/cases/foodseg_487/proxy.png": {
+      "sha256": "9488211185af54a88ec234d9f95180114a8da56666b08e69f29faae96157e3b2",
+      "bytes": 322339,
+      "git_blob": "d30a35afc4d370a97c457d1c14fa2abb4c7f8e82"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/context/foodseg_487/selected.png": {
+      "sha256": "d85df93124dfbdfe59a5f42118389c50f48023864dbe3afe939ad2c75e354abc",
+      "bytes": 644,
+      "git_blob": "74aa6dddf2410a178a6fc409e21e6c18a63c6c1d"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/context/foodseg_487/selection.json": {
+      "sha256": "b23d36ee8ef40b7af23b38c5d3937f18f47697afbd41bf0e4909bc0e0a99b865",
+      "bytes": 7256,
+      "git_blob": "6d19f7d313c1c07949e5ca213a2133252adef6bf"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "132f212ffa5aabbb2116c3df4abab2900630fa9dd1f7f8d376667ab08ae82549",
+      "bytes": 326815,
+      "git_blob": "cdb077aeefb892dbdfe343da09b957df760a42c2"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "0225296097b6d101e3ee6a28c3cddb4677b9029bc3f6d97786788f747f7b64e0",
+      "bytes": 327448,
+      "git_blob": "7bcaef267c42beeb50fa5cfec19ec8710a506852"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/measurements/summary.json": {
+      "sha256": "df6c7eb0993de36f3c47d64d37f6b8fe9502fe316a327652cba93a279c025975",
+      "bytes": 1138,
+      "git_blob": "fa1629427d1e467e75c6a9cb232cdf76e495cb54"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/policy.json": {
+      "sha256": "59fcc87768360406820f7a5fe672b504ef120354649d0c11994cd0ecb9fef4d2",
+      "bytes": 3379,
+      "git_blob": "94bda13aad71d4ab9225526f3304ff6d45ab0eae"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_487/run_status.json": {
+      "sha256": "a5205e9f11edf52efc8d6288e88b7923a4ef0df53895b2407f64c4b150bf00da",
+      "bytes": 136,
+      "git_blob": "10b988e436a714dbfd4b322bf999ffb13a3a4a98"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/cases/foodseg_578/proxy.png": {
+      "sha256": "51f958ee82f9511270ddd866fa3b5e24b256ce95b9d52c338a23e32ab50ff347",
+      "bytes": 230370,
+      "git_blob": "089940360d5ee77cb3971208dedaaf8901cd675d"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/context/foodseg_578/selected.png": {
+      "sha256": "df61ddeb236d8a3f37ec4ebedea37588a66dc959b5c77a3cf859d9bc73132075",
+      "bytes": 613,
+      "git_blob": "e7c8631dbb522555161020959939eb9dd51d15d5"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/context/foodseg_578/selection.json": {
+      "sha256": "112c96a9fd1539557e6237f99524c5a1e483bcdcf412744be9ddebacc46ecf77",
+      "bytes": 12649,
+      "git_blob": "07290cc3ea015fc33c94ac55fdd9c4d130f56644"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png": {
+      "sha256": "8314580a0b5ce96493857699d0cab4d1361e817ef96ac3fb3a91126aab6414b0",
+      "bytes": 233855,
+      "git_blob": "050297611d86ba09ee8ee1b67d85a9956db619b5"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png": {
+      "sha256": "94e14291cf17ac366d5b9238b26c5927dc233cb44d689ca93f41b8bfb8ee109b",
+      "bytes": 233888,
+      "git_blob": "75245eb9fc2af2d3e854b04c6aafa6e903ec8767"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/measurements/summary.json": {
+      "sha256": "309d8086dd8c89c6fc59dd03803ec4ccda7f89788035c2a6da124ccf3d132ae4",
+      "bytes": 1202,
+      "git_blob": "b02fb2ff9391239b72bdb10c0cd204885f510dfc"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/policy.json": {
+      "sha256": "9d8c274df7e622c3937a051afd9720c3d0377b35ba64fc7a0bfa824874a4dae0",
+      "bytes": 3190,
+      "git_blob": "fb7dba93f76cc52ad639ffdd8c2074187718ac9d"
+    },
+    "results/material_transfer_20261011/shape_v4/runs/foodseg_578/run_status.json": {
+      "sha256": "24e6b479d4383fea65e3d1dddca4e38945c82e52ad11262bec838350a91016cf",
+      "bytes": 136,
+      "git_blob": "1995f08d496d5a662d50eccafcfe4a8b88a91cbf"
+    },
+    "results/material_transfer_20261011/speed_v6_report.json": {
+      "sha256": "d573901396e9423ca0399d292150b2e42a0b1d8cdd4355e07edd808d4cddb3f3",
+      "bytes": 19429,
+      "git_blob": "986959d7f9c5a596fc62e23bc675c156807ea7f6"
+    },
+    "results/material_transfer_20261011/summary.json": {
+      "sha256": "1a162c5e32fc55fb915def72d813df1d24d6fc1fe0aecd4a1668d21637720e6e",
+      "bytes": 56992,
+      "git_blob": "188a4dbc6550ae54a432eecf6137b750f8bf62a7"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/before.png": {
+      "sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7",
+      "bytes": 311201,
+      "git_blob": "a90831a336f6ded31aad4672a41ccae96bd114a5"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/policy.json": {
+      "sha256": "b2ba6d128fdc9f305858902816c451dff5c6d80c5fdfdaa6c1dc7ec85a697ff1",
+      "bytes": 3391,
+      "git_blob": "804ebf04cfe0866de455ba0745cb5cf85d7c33a1"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/quality.json": {
+      "sha256": "1ebd5b45366bc6bb3fecf2b278aff8a66a31fc895a6cea6082bb02d12098a494",
+      "bytes": 1098,
+      "git_blob": "986b44dd912068d86f0d86bbdd425f2aa36ba1ac"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/result_11.png": {
+      "sha256": "41a008a7522e5062e94b337d041bdcd743f5d2bf1a92d1b0859aa33cff815441",
+      "bytes": 316111,
+      "git_blob": "fb0c2c972e6ea646ba158e0b296942801f630534"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/result_23.png": {
+      "sha256": "4275839f951eb47308ef94a9cfb958224b3beae1f1aa7f28c8fbbfd78e40242c",
+      "bytes": 314525,
+      "git_blob": "05022e0e69f4ce32521f75c8f825216391a1e7c1"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/run.json": {
+      "sha256": "d33a9c1baecbf633856f87e0693a4d00dbe3e8c641106336d43d46dc6c32b0fd",
+      "bytes": 1695,
+      "git_blob": "7c68159543a9ea43263f9aeb72777dc638342d18"
+    },
+    "results/material_transfer_20261011/web_runs/v5_serial/source_plan.json": {
+      "sha256": "7cedc6070de7dca948582a23c65831d4cb7a8b914932c3043b22f3cbf77ee232",
+      "bytes": 1604,
+      "git_blob": "39c952dcdea1ee5312c3725a44ae41a1a0d688ca"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/before.png": {
+      "sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7",
+      "bytes": 311201,
+      "git_blob": "a90831a336f6ded31aad4672a41ccae96bd114a5"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/policy.json": {
+      "sha256": "b2ba6d128fdc9f305858902816c451dff5c6d80c5fdfdaa6c1dc7ec85a697ff1",
+      "bytes": 3391,
+      "git_blob": "804ebf04cfe0866de455ba0745cb5cf85d7c33a1"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/quality.json": {
+      "sha256": "387a30be232fa8840a9eb6d7cb06466cbea2e29db7a30d09bb76a5c44b629ea6",
+      "bytes": 1099,
+      "git_blob": "6fab46607dde1d94687fd560ac3e91ead73b9dd0"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/result_11.png": {
+      "sha256": "a1ea40cb5652e745f8e798589b84410edd4537535389ec3d4aba9a1c55c670fb",
+      "bytes": 316113,
+      "git_blob": "6abd8471bfd9fae86b1491bf4c5e756290b1df61"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/result_23.png": {
+      "sha256": "e1d692fad6eead042621cd9b088b91c679c60f01fa2662835f632a32cd0afff0",
+      "bytes": 314431,
+      "git_blob": "19510e427c0037c65cd69cdaca72cb85a5e019ed"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/run.json": {
+      "sha256": "f5c074f0397be9bcb6fac746dc2858262271ba8e15f796f0003a4b4b6b063698",
+      "bytes": 1766,
+      "git_blob": "5f643551880d5f5f5d12f219191eba8275b187c1"
+    },
+    "results/material_transfer_20261011/web_runs/v6_parallel/source_plan.json": {
+      "sha256": "7cedc6070de7dca948582a23c65831d4cb7a8b914932c3043b22f3cbf77ee232",
+      "bytes": 1604,
+      "git_blob": "39c952dcdea1ee5312c3725a44ae41a1a0d688ca"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/before.png": {
+      "sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7",
+      "bytes": 311201,
+      "git_blob": "a90831a336f6ded31aad4672a41ccae96bd114a5"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/policy.json": {
+      "sha256": "8c6e0c7c132423cce6f2f4b20b52d57494bfba7a7a9593fefbd827b4632a68c7",
+      "bytes": 3604,
+      "git_blob": "fc7252b09c4183c81ccd946176a6f80ffee25274"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/quality.json": {
+      "sha256": "d095890ef90764e5e5d3cc7bb6e0946cee4f4c2d06ef5c993e99603a4f084f29",
+      "bytes": 1100,
+      "git_blob": "e4b683ceaaea7289a1b26aa3bb727b43db298de3"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/result_11.png": {
+      "sha256": "ff7a0aef753ca2eb302c3e7d59303e4e439235a6cca2992848f66590172d973b",
+      "bytes": 316346,
+      "git_blob": "39eddacb21d3cd3adf1a7cca6fd9434acb3b1ad0"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/result_23.png": {
+      "sha256": "56ffa614d287158baa12a5d859c14d76361b39d79d9b23566c85fce37de7989d",
+      "bytes": 315803,
+      "git_blob": "6e3244c944a66c1ded39dcc1847fde71c681f303"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/run.json": {
+      "sha256": "c7bcd422c058187666cac370ea9e05a36ea8233f5dd2402ce6b215807884d8c3",
+      "bytes": 1775,
+      "git_blob": "efb69e5ce88650b8525b22a52019adc9290131ac"
+    },
+    "results/material_transfer_20261011/web_runs/v7_balanced/source_plan.json": {
+      "sha256": "7cedc6070de7dca948582a23c65831d4cb7a8b914932c3043b22f3cbf77ee232",
+      "bytes": 1604,
+      "git_blob": "39c952dcdea1ee5312c3725a44ae41a1a0d688ca"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/before.png": {
+      "sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7",
+      "bytes": 311201,
+      "git_blob": "a90831a336f6ded31aad4672a41ccae96bd114a5"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/policy.json": {
+      "sha256": "8c6e0c7c132423cce6f2f4b20b52d57494bfba7a7a9593fefbd827b4632a68c7",
+      "bytes": 3604,
+      "git_blob": "fc7252b09c4183c81ccd946176a6f80ffee25274"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/quality.json": {
+      "sha256": "e131adce0cd84b11333e2882b044366ef7c06b35eb40a6a62db287d346c66d78",
+      "bytes": 1098,
+      "git_blob": "a6ebfbf0583b411f7763b9b91d74e39a84b6e78d"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/result_11.png": {
+      "sha256": "00de94d773e69d1ecd9b481074a0cd415961ed995e8027f5441137dc006bc645",
+      "bytes": 316014,
+      "git_blob": "24e2c46fd06c11d2ee039eee81c7100af62b0c06"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/result_23.png": {
+      "sha256": "5b387e370204f0eac03e8245157a1de4c25bbb53dfba6edf357e8c641ac801ab",
+      "bytes": 315540,
+      "git_blob": "8d34e337a3bf92cf72e0c333289a166df906ec04"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/run.json": {
+      "sha256": "555d4db6147ea9e94eaf9a5b3b27c21abb5264936c09305bb7410b2f7b489105",
+      "bytes": 1773,
+      "git_blob": "3f72fdfa798f71e3f93369845be50cc0fbe8688e"
+    },
+    "results/material_transfer_20261011/web_runs/v7_repeat/source_plan.json": {
+      "sha256": "7cedc6070de7dca948582a23c65831d4cb7a8b914932c3043b22f3cbf77ee232",
+      "bytes": 1604,
+      "git_blob": "39c952dcdea1ee5312c3725a44ae41a1a0d688ca"
+    },
+    "scripts/bite_camera_response.py": {
+      "sha256": "4e8f62629e26353c0e979651731b198eca266fb5c96af83a8db2e266a742f7d5",
+      "bytes": 2255,
+      "git_blob": "b4ddeeeb9dac4fb75da978084196d82dd84a0804"
+    },
+    "scripts/bite_inference_policy.py": {
+      "sha256": "8ecf47df3048d63f68cd357f5933c872f058502664cbad31a709b8c0be0fa45d",
+      "bytes": 916,
+      "git_blob": "ca9ca2856027e239d5456d0cfdbbda15f55e39c3"
+    },
+    "scripts/build_whole_bite_lift.py": {
+      "sha256": "1614eb455d0430b57c417616f6f1d8cc1b6fc0d154c32ad7126ff98e945b5b84",
+      "bytes": 22262,
+      "git_blob": "beab9222a45c5e2acb7f09a7489836d579cb6607"
+    },
+    "scripts/category_bite_detail.py": {
+      "sha256": "8f172cb78f205c1a70bc0525779d7793aa192c904aae5380a5af81657837dac5",
+      "bytes": 9974,
+      "git_blob": "6d18a5bc09d291d16985739652703335bcb48a88"
+    },
+    "scripts/category_bite_policy.py": {
+      "sha256": "7c276ba5d304726dbb2c25462f23146f01c7faae1237fcf9b47b017b016c9fde",
+      "bytes": 14283,
+      "git_blob": "3e154e98ed59e5790cccf84c936e4a822423ed25"
+    },
+    "scripts/category_empty_spoon.py": {
+      "sha256": "99a4a93dac0e8fc96d9c1a01bf6c6cc8640cd21f9530a72d7e23877e2bc1df1f",
+      "bytes": 9044,
+      "git_blob": "69ed40fa40b0b8f32fbb1530582eedc86f7fc64b"
+    },
+    "scripts/category_food_surface.py": {
+      "sha256": "37d37589700dabe030a769f2bef651fb18decafc7401678041c42a319c2d32f4",
+      "bytes": 2044,
+      "git_blob": "1e90afa381699987ff639a55fe960e0bc4f77839"
+    },
+    "scripts/category_joint_harmonize.py": {
+      "sha256": "674c3bc7ed579e2937e8f4ba0af188203ceb6ddc8af891e631151c2f3beae137",
+      "bytes": 5128,
+      "git_blob": "de625b5cb6f7d58e934f40c54a5a273744fd1ca4"
+    },
+    "scripts/category_observed_surface.py": {
+      "sha256": "5fba8777161bebf650ff1cab9f50703b95c72bdbb2e108c3b47aef09aab2238b",
+      "bytes": 1397,
+      "git_blob": "a78ef4ce200ee06a63a88492efc3f5cdce5277da"
+    },
+    "scripts/category_scene_response.py": {
+      "sha256": "b837a39b156cc92c8bfee72e287380fc60aaa0cf159920dc7ea2f00f841192a4",
+      "bytes": 1384,
+      "git_blob": "29c290d5758453b1aa86a2e9b464e17026b42f62"
+    },
+    "scripts/category_source_exposure.py": {
+      "sha256": "ef6d65db458b0ba7149ebb44ab9843a531212aae4ed1c526ff7d4af209b31080",
+      "bytes": 7806,
+      "git_blob": "f298469f5f0bb58aef3e5a29ec1052f0b6a00305"
+    },
+    "scripts/complete_whole_bite_plate.py": {
+      "sha256": "c803212e88b72feac42c9189225d482ccb7f84ac45d9d47832245ec5c8e70cc0",
+      "bytes": 4985,
+      "git_blob": "2ef4a69fc6d2cbfb8bd4fbbdee555378b247fd83"
+    },
+    "scripts/compose_whole_bite_layers.py": {
+      "sha256": "cdd15e24574b4d0f7c2b2b0073df62cf258f53e874299c8f1ac69e45445e8f98",
+      "bytes": 5070,
+      "git_blob": "55c1b662fe5fc890d85ce49db6e6a6ce7b4fe221"
+    },
+    "scripts/diagnose_mld4_semantics.py": {
+      "sha256": "f230498ffa418ac71001aa1daf016a777f096e7d6b627ab936d437b10af7c463",
+      "bytes": 36516,
+      "git_blob": "44ace7c3cdd92c3d8dbd805cd38e953c1c0c5ffb"
+    },
+    "scripts/finish_category_materials.py": {
+      "sha256": "65e315e3c5e0f52172d3e5300ce9c04cbe9e71f39f3a51272e44cbf4b6cbb1d7",
+      "bytes": 4605,
+      "git_blob": "6525bc42a53ec9e71cf98840e7e781ad4a6bed4b"
+    },
+    "scripts/material_bite_surface.py": {
+      "sha256": "948dd7a2c8ed598800810b29fc87c62795ba4908d6d88af45fe6f2f9d04600a2",
+      "bytes": 2325,
+      "git_blob": "377cc33aeaa05cb55c05aa5329ee51f7151ca40f"
+    },
+    "scripts/material_source_exposure.py": {
+      "sha256": "6714483aca2c6d91d40fed4a96b7994e8c885d87a176398eaf5a92f2e3c8aa57",
+      "bytes": 6896,
+      "git_blob": "73ad119399e02292f1292e57a2eca687965031bd"
+    },
+    "scripts/measure_material_outputs.py": {
+      "sha256": "ced43185728b0acfe3c39bdfe3fdbb91fcb02eea39fc69c939679d0023c89fad",
+      "bytes": 7232,
+      "git_blob": "370596b8d29df53270967b77a3377e6f91345ede"
+    },
+    "scripts/merge_category_observations.py": {
+      "sha256": "cb6a845c34aefe7de55fa94d52babd5ee99cc67dbd4a41e66fa26fb06dfc05d9",
+      "bytes": 1876,
+      "git_blob": "499f287c7dd8ed71fde4848a6d9da3dcfc749151"
+    },
+    "scripts/mld2_real_geometry_v2.py": {
+      "sha256": "43ff3e20b2ed52b5893e03596496a89cad4a25d7d0129a157640e33d5ddb3764",
+      "bytes": 28324,
+      "git_blob": "54e9f5650283347bb22344691d58e9b07dd5d398"
+    },
+    "scripts/mld2_real_spoon_v3.py": {
+      "sha256": "f463f3a8f773c22b56653492f847b22fc1ed34310c2d25eb32071999f0ce0731",
+      "bytes": 11836,
+      "git_blob": "558e47c531a250a43a6a8393e9f77519da990ff4"
+    },
+    "scripts/observe_category_bite.py": {
+      "sha256": "62b7572b4d499ee5cac64210cf096ffbc2a2e24763a0054dca86b79bd6925062",
+      "bytes": 3714,
+      "git_blob": "020f5a8070220b1f626ad3d6ad86ff87a6f752c6"
+    },
+    "scripts/observe_material_bite.py": {
+      "sha256": "72d265b303bab9542811199bce4ed3dcd1f2842229541fa021ecd763fc81ea69",
+      "bytes": 5352,
+      "git_blob": "656c1e473cbefb4a0e4ccdf16eb9ca73f474e112"
+    },
+    "scripts/observe_sausage_family.py": {
+      "sha256": "2bfcc00915d399c5638a7f05dd806363ac7280fefdd361ae5d26d44934689a09",
+      "bytes": 2566,
+      "git_blob": "3f7c51724b8f1ce470985bf6840853c81d8e052c"
+    },
+    "scripts/package_category_bite.py": {
+      "sha256": "8a70ecaec4c37d5720c9cf5fcb1b32181b48e33f3c11be09bb42966616b1b799",
+      "bytes": 5643,
+      "git_blob": "f0b3b65e1c9149c20df4277437a1cbf7175e2103"
+    },
+    "scripts/photographic_bite_render.py": {
+      "sha256": "cf4ebe15aba4153b5f56b5fa5be44d0a1dbf3784d0543a79e83f81d86ef352cd",
+      "bytes": 5016,
+      "git_blob": "2100e14314718f47ffad968c947a57f220ed6239"
+    },
+    "scripts/plan_material_bite.py": {
+      "sha256": "f77c93404eed78a978191a9727676f737cd954bc7c24f93059c2367acd07b477",
+      "bytes": 5021,
+      "git_blob": "2e5a25f682540c68b4e126efb9fbe04241a2e6c1"
+    },
+    "scripts/prepare_category_bite_data.py": {
+      "sha256": "bef40064e0830e10493fc0490b4d5a4788e21cf05817d79e6c6805a077406fae",
+      "bytes": 3931,
+      "git_blob": "1f0b41b192c9dfa0d7e1c3b366dec4670965a016"
+    },
+    "scripts/prepare_category_bite_inputs.py": {
+      "sha256": "f1dc0cc10dc7f893d1ecf5efb93adb7b059c733e925b8fef4e5bc0210884d97a",
+      "bytes": 1718,
+      "git_blob": "c951d85f196c9a7a8dd6fac13efab4a0c7dd4b4f"
+    },
+    "scripts/prepare_foodseg_transfer.py": {
+      "sha256": "ddb1132e3c478219513863895fdde55c02accc2492837e4f6640c248bdfa02ef",
+      "bytes": 3557,
+      "git_blob": "abb9fd11fabc2ad6f1849d34505e12ad31c5ee83"
+    },
+    "scripts/prepare_whole_bite_condition.py": {
+      "sha256": "83217529b12ae8d565f574b433cecfbea3795d476ef770a71ebd1f8498c70f07",
+      "bytes": 3009,
+      "git_blob": "73edd3629f5e02d12cef590bffda398254088a1a"
+    },
+    "scripts/probe_mld3_metal_conditioning.py": {
+      "sha256": "3199c015392d22cd2ec2afa50b890dd6288aa3f191a8d963282858184513ac5e",
+      "bytes": 11572,
+      "git_blob": "038542800f3d4613af228cf7f365eae33c2adc8e"
+    },
+    "scripts/qwen_bite_worker.py": {
+      "sha256": "83bff7f3f0e6cfbf9a20b6839dea63a466ea017536e5c9c2757feed4e7ab1df9",
+      "bytes": 1183,
+      "git_blob": "fb43c7601912336b555b028c8af0e1889049134a"
+    },
+    "scripts/refine_whole_bite_lift.py": {
+      "sha256": "2bce45264f85f0d4abaf0dbd43a915b084cff2768708f9bbcbcbcdf25a5de6c3",
+      "bytes": 22399,
+      "git_blob": "dd74c3c6bc78dae1544aa84301b09940567cbc41"
+    },
+    "scripts/rescue_sausage_observations.py": {
+      "sha256": "f273a5ddb04b27ba87af592caf1cf5280ba1c3e3f0c2b5db390166bea9942b3f",
+      "bytes": 5232,
+      "git_blob": "f76c5e0390c200f7ff83ad7b99329761fd671fb1"
+    },
+    "scripts/rigid_bite_pose.py": {
+      "sha256": "2bc85dca9ee4ecd209d27f405e6e7538f7571abf46e80fc62aac865d307d88b5",
+      "bytes": 5502,
+      "git_blob": "44dd395cb6dd54d21c552ff2b3a6b00aa6ef7db7"
+    },
+    "scripts/run_category_bite.py": {
+      "sha256": "39fab5dfe68fcfe354ec661b818c6501e911c5ccd154cbc684b5d21d57babfa9",
+      "bytes": 10481,
+      "git_blob": "1ee2f56d2e0bedff250f3c07be9e715f178d4653"
+    },
+    "scripts/run_category_bite_batch.py": {
+      "sha256": "334560ef4b3a878a76ed60e956d8c74161c43cee82ed4faab2fabf7e14475999",
+      "bytes": 1936,
+      "git_blob": "ed1706065dad9884e90175747edf794ba34421e6"
+    },
+    "scripts/run_material_transfer.py": {
+      "sha256": "b2e26f4064394f9fe4affeef88f2b896577c42410fb1baba869590a5c06acf34",
+      "bytes": 3086,
+      "git_blob": "434f71f2c1cbd93a2c56d97efa8c4e560e9a2ef8"
+    },
+    "scripts/run_mld4_lama_source.py": {
+      "sha256": "d07f320be93993538e53a8a1eb8053f56a0f6fd6c1010decd3f1fbf29166a897",
+      "bytes": 11824,
+      "git_blob": "8ab370f7a7d1c8512a8861735555ab1b5115220b"
+    },
+    "scripts/run_paired_exposure_a0.py": {
+      "sha256": "c3c57f4c505f922e013ad3880d2079ef9486fb723bcc533ec42d783e723bcc05",
+      "bytes": 20396,
+      "git_blob": "e33343e4e4a22b7cb6c8cd6688ab25a0a1a8ca0c"
+    },
+    "scripts/run_parallel_bite.py": {
+      "sha256": "cf1119eac04c9f23cbeb66f73b2b428ac7f55cbd60d3efd0f85c7223923ddb5e",
+      "bytes": 5523,
+      "git_blob": "6718f441036983f3b58bf925267d97951a4b4918"
+    },
+    "scripts/run_resident_bite.py": {
+      "sha256": "80f86f20c25961c9706e396607f0eb56a1a937d00fc439b7950eefdb28129813",
+      "bytes": 2701,
+      "git_blob": "e4e142fdcf62da6667059690591317bcb8f9f8fa"
+    },
+    "scripts/show_category_batch_contact.py": {
+      "sha256": "55b256680409911bc2ab91f011dac3a977dd10170d103b2736c5afcdb4277da4",
+      "bytes": 2819,
+      "git_blob": "0e413752bf8bfe63d3b436622d1dd7b4357d93fc"
+    },
+    "scripts/show_category_bite_results.py": {
+      "sha256": "70eeaaacfd3d004271e7c46397651e844c0a6d2ded52a1d54c945634569e8855",
+      "bytes": 5909,
+      "git_blob": "4dd7e5cd800b68ce4690c36d5795af27bc982f28"
+    },
+    "scripts/show_category_bite_visual.py": {
+      "sha256": "38db831391efd0d7c1fdc85fdbbf5559e26d2cb9ac263c95dc6e8ce7a16e90f9",
+      "bytes": 9791,
+      "git_blob": "5cb69dbbc1a91d9f8c8fcc63d5e5219584ffe230"
+    },
+    "scripts/show_category_joint_comparison.py": {
+      "sha256": "461e9141e9a852b7fbf714fcc24fac1509712bc75d992b4d5f044b247f44453a",
+      "bytes": 1537,
+      "git_blob": "9d9aca856972a60ddec20fc232ed1d8cfa5ba27a"
+    },
+    "scripts/show_material_transfer.py": {
+      "sha256": "5eb780c89f00117c9f0c470b4b8d5fb7b2af9acd3dc789cdb98f2366573c6523",
+      "bytes": 4900,
+      "git_blob": "f96f3bafc056d0c49f88012de08d5fb99b6f01c7"
+    },
+    "scripts/spoon_reflection_prior.py": {
+      "sha256": "fee65de56e4c9727a04037078787a6f12a62ec22b0a3340058a525df7e344682",
+      "bytes": 5568,
+      "git_blob": "2b8314c635deb5f78e91bbd2c183b61b7b37b02f"
+    },
+    "scripts/sync_category_bite_results.py": {
+      "sha256": "01ff0b2cad4bbc4d60535aab9bc5baa24d9d11c433e45c5bc5006b1f4f26b71e",
+      "bytes": 1603,
+      "git_blob": "ee309d210d1febcfce96bfff2f6ed058e6fd34e7"
+    },
+    "scripts/sync_category_layers.py": {
+      "sha256": "14c3c2b965575585ea71723172afe3dd80ce5348e1632f109b8d40aa8ec17d1c",
+      "bytes": 1993,
+      "git_blob": "4299d24d77ede7c79a6ecbf9302292bfbb703203"
+    },
+    "scripts/sync_material_results.py": {
+      "sha256": "400888a10f4bd9a78c533a86aff3749cd77df0f2bbcc1bf245ff3ff88b78d0cf",
+      "bytes": 1629,
+      "git_blob": "8fdca260b384833716a784fa8836a92a140796bd"
+    },
+    "vendor_overrides/VideoX-Fun/LICENSE.VideoX-Fun": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    "vendor_overrides/VideoX-Fun/README.md": {
+      "sha256": "4fb9f77919c0f8bce729543fb380b17ad013ed2614ea4aa25293fa431021996f",
+      "bytes": 979,
+      "git_blob": "c1595968a8e882ee2122aa2d30da97cf0e2f8eed"
+    },
+    "vendor_overrides/VideoX-Fun/videox_fun/pipeline/pipeline_qwenimage21_reference_control.py": {
+      "sha256": "59b5a0c82c269dfb234085f4e80ec85a7e42db97e143c7214eeb0db242620850",
+      "bytes": 44545,
+      "git_blob": "5bbafa87100546c032a0c9cdc0727d6a05fac7a7"
+    }
+  }
+}

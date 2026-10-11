@@ -1,0 +1,135 @@
+{
+  "version": "material-transfer-v7",
+  "category": "target_food",
+  "segmentation_prompt": "couscous",
+  "thickness_width_ratio": 0.28,
+  "description": "pale yellow, small round granules, fluffy texture, lightly cooked with visible green celery pieces and light brown pine nuts mixed in",
+  "area_plate_range": [
+    0.004,
+    0.035
+  ],
+  "max_length_plate_width": 0.22,
+  "headings": [
+    25,
+    35,
+    45,
+    135,
+    145,
+    155
+  ],
+  "grip_y": [
+    0.62,
+    0.76,
+    0.9,
+    1.04
+  ],
+  "pitch": 24,
+  "lift_plate_widths": 0.34,
+  "bowl_aspect": 1.55,
+  "seeds": [
+    11,
+    23
+  ],
+  "fusion_sigma": 0.9,
+  "food_anchor": 0.65,
+  "food_anchor_band": 10,
+  "scope": "RGB-only material-specific spoonful selection on visible dish support; hidden geometry is inferred",
+  "head_frame_margin": 0.035,
+  "base_seeds": [
+    11
+  ],
+  "detail_seeds": [
+    11,
+    23
+  ],
+  "detail": {
+    "size": 768,
+    "sigma": 0.95,
+    "projection": 0,
+    "control_scale": 0.85,
+    "food_anchor": 0,
+    "observed_context": false,
+    "variant": "qwen_surface",
+    "reference": "source",
+    "reference_resolution": 512,
+    "contour_context": 0,
+    "tree": "detail",
+    "depth_focus": true,
+    "rgb_layout": 0.8,
+    "fidelity_prompt": true,
+    "cut_material_weight": 0.18
+  },
+  "material_finish": true,
+  "experiment_role": "Source-only cross-dataset material transfer; all inputs and both seeds retained",
+  "food_colour": false,
+  "camera_source": "Sharper of food boundary and plate outline",
+  "decision": "No universal visual acceptance claim; output geometry measurements are diagnostics",
+  "allow_touching": true,
+  "allow_edge_cut": true,
+  "segmentation_prompts": [
+    "couscous",
+    "bulgur"
+  ],
+  "allow_weak_observation": false,
+  "surface_reconstruction": "material",
+  "family_observation": false,
+  "scene_exposure": true,
+  "observed_transport": false,
+  "constructed_cuts": true,
+  "separate_surfaces": true,
+  "final_tree": "joint_final",
+  "compact_cut": true,
+  "source_exposure": true,
+  "camera_application": "Match food and empty steel separately; do not blur the food payload a second time",
+  "harmonize": {
+    "sigma": 0.65,
+    "projection": 0.1,
+    "control_scale": 0.55,
+    "food_anchor": 0.18,
+    "food_anchor_band": 4,
+    "rgb_layout": 0.8,
+    "reference": "Completed photographed background and original food crop; generated target appearance is not a native reference"
+  },
+  "material": "granular",
+  "preferred_action": "scoop",
+  "food_name": "couscous",
+  "source_plan": {
+    "food_name": "couscous",
+    "segmentation_prompts": [
+      "couscous",
+      "bulgur"
+    ],
+    "material": "granular",
+    "preferred_action": "scoop",
+    "appearance": "pale yellow, small round granules, fluffy texture, lightly cooked with visible green celery pieces and light brown pine nuts mixed in",
+    "interior": "likely soft and slightly chewy, with a uniform texture throughout",
+    "support": "plate",
+    "support_description": "blue and white patterned ceramic plate with colorful leaf and wave designs",
+    "box_xyxy": [
+      224,
+      325,
+      766,
+      793
+    ],
+    "confidence": 0.95,
+    "evidence": "small, distinct individual grains visible, consistent with couscous or bulgur"
+  },
+  "adaptive_thickness": true,
+  "pitch_candidates": [
+    14,
+    24,
+    34
+  ],
+  "adaptive_pose": true,
+  "adaptive_bowl": true,
+  "inference_profile": "balanced",
+  "inference_steps": {
+    "generate": 24,
+    "detail": 32,
+    "layers": 20,
+    "exposure": 28,
+    "harmonize": 24
+  },
+  "share_scene_appearance": true,
+  "scene_seed": 11
+}

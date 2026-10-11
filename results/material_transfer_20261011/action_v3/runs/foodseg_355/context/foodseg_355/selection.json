@@ -1,0 +1,94 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 1,
+    "component": null,
+    "pixels": 2001,
+    "area_plate_fraction": 0.02038383961860522,
+    "confidence": 0.7674458026885986,
+    "crowding": 0.009375,
+    "score": 1.5001763543623534,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_geometry": "compact_sector",
+    "cut_center": [
+      83.0,
+      302.0
+    ],
+    "cut_direction": 3.141592653589793,
+    "cut_opening_degrees": 90,
+    "parent_aspect": 1.3200708718016945,
+    "parent_pixels": 8435,
+    "new_surface": "Two inferred cut faces of a compact quarter portion; no observed interior ground truth"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 5149,
+      "area_plate_fraction": 0.052451969113542364,
+      "length_plate_width": 0.2604166666666667,
+      "confidence": 0.6216385364532471,
+      "solidity": 0.8482701812191104,
+      "crowding": 0.7521097046413502,
+      "score": 0.2980781638639573,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 8435,
+      "area_plate_fraction": 0.08592588065114194,
+      "length_plate_width": 0.296875,
+      "confidence": 0.7674458026885986,
+      "solidity": 0.8647290993900251,
+      "crowding": 0.3687615526802218,
+      "score": 1.2247717599476537,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 7401,
+      "area_plate_fraction": 0.07539270215756982,
+      "length_plate_width": 0.2994791666666667,
+      "confidence": 0.6256580352783203,
+      "solidity": 0.8510809567617296,
+      "crowding": 0.5371248025276462,
+      "score": 0.6300539597387336,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 4,
+      "component": 1,
+      "pixels": 13426,
+      "area_plate_fraction": 0.13676833119409978,
+      "length_plate_width": 0.5,
+      "confidence": 0.5951687693595886,
+      "solidity": 0.7753522753522754,
+      "crowding": 0.5754884547069272,
+      "score": 0.23794604234288497,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_355",
+  "material": "compact_solid",
+  "food_name": "pancake",
+  "input_only": true
+}

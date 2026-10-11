@@ -1,0 +1,52 @@
+{
+  "frozen_v2": {
+    "role": "frozen evaluation",
+    "development_inputs": 8,
+    "evaluation_inputs": 15,
+    "seeds": [
+      11,
+      23
+    ],
+    "evaluation_completed": 11,
+    "evaluation_failed": 2,
+    "evaluation_unsupported": 2,
+    "warning": "Completed means files produced, not visual acceptance"
+  },
+  "repairs_v2_1": {
+    "role": "post-test development",
+    "changes": [
+      "Support-plane normal oriented toward the camera",
+      "Observed dish points determine dish width",
+      "Lift and food vertices remain in front of the camera"
+    ]
+  },
+  "action_v3": {
+    "role": "development",
+    "changes": [
+      "Material and whole/cut/scoop decisions separated",
+      "Creamy paste uses a cohesive mound and source depression"
+    ]
+  },
+  "shape_v4": {
+    "role": "post-test development",
+    "changes": [
+      "Thickness prior uses short footprint axis",
+      "Monocular depth contributes relative surface relief with bounded weight"
+    ],
+    "known_failure": "Couscous still occluded by the back of the spoon"
+  },
+  "pose_v5": {
+    "role": "post-test development",
+    "changes": [
+      "Visible concave bowl required: dot(normal, camera direction) >= 0.18",
+      "Both positive and negative spoon pitches searched",
+      "One failed scene no longer aborts later scene roots"
+    ],
+    "caveats": [
+      "Appearance realism is not guaranteed by geometry diagnostics",
+      "Source removal and food identity can still drift",
+      "No paired real after photographs",
+      "No blinded human acceptance study"
+    ]
+  }
+}

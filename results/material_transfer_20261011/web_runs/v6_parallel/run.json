@@ -1,0 +1,61 @@
+{
+  "id": "d3d6e0e9897542f6823c22e2caeed9cd",
+  "status": "complete",
+  "completed_stages": [
+    "plan",
+    "observe",
+    "geometry",
+    "finish",
+    "generate",
+    "detail",
+    "layers",
+    "exposure",
+    "harmonize",
+    "measure"
+  ],
+  "size": [
+    512,
+    352
+  ],
+  "created_at": 1791719705.0293694,
+  "finished_at": 1791720132.4837697,
+  "started_at": 1791719710.515032,
+  "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "quality": [
+    {
+      "case": "f4f9974d03abf29f",
+      "seed": 11,
+      "food_iou": 0.9092904169714704,
+      "food_area_ratio": 1.0076923076923077,
+      "centroid_shift_in_bite_widths": 0.02620977627352941,
+      "support_gap_pixels": 1.0,
+      "source_ingredient_occupancy": 0.0019860973187686196,
+      "ingredient_identity_observed": true,
+      "flags": [],
+      "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+      "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+    },
+    {
+      "case": "f4f9974d03abf29f",
+      "seed": 23,
+      "food_iou": 0.9229902329075883,
+      "food_area_ratio": 0.9688461538461538,
+      "centroid_shift_in_bite_widths": 0.02430556666417176,
+      "support_gap_pixels": 1.0,
+      "source_ingredient_occupancy": 0.044687189672293945,
+      "ingredient_identity_observed": true,
+      "flags": [],
+      "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+      "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+    }
+  ],
+  "submit_to_download_seconds": 427.4544003009796,
+  "before_sha256": "de6b8cd072e529c01252464ac750a50f984c32eb16c1b65ed6a62d225481cfc7"
+}

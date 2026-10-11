@@ -1,0 +1,123 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 4,
+    "component": null,
+    "pixels": 1455,
+    "area_plate_fraction": 0.014169133686506699,
+    "confidence": 0.8546855449676514,
+    "crowding": 0.011152416356877323,
+    "score": 1.178806410408772,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      -0.7071067811865475,
+      0.7071067811865476
+    ],
+    "cut_threshold": 98.99494936611666,
+    "parent_pixels": 14813,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 15080,
+      "area_plate_fraction": 0.1468526020567155,
+      "length_plate_width": 0.41291585127201563,
+      "confidence": 0.8487427234649658,
+      "solidity": 0.8530376739450164,
+      "crowding": 0.15943396226415094,
+      "score": 1.6335460654224931,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 14809,
+      "area_plate_fraction": 0.1442135400436273,
+      "length_plate_width": 0.41487279843444225,
+      "confidence": 0.8466424345970154,
+      "solidity": 0.9708909722677506,
+      "crowding": 0.14830287206266318,
+      "score": 1.7749012439696354,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 2,
+      "component": 1,
+      "pixels": 20132,
+      "area_plate_fraction": 0.1960501713929573,
+      "length_plate_width": 0.4794520547945205,
+      "confidence": 0.8439450860023499,
+      "solidity": 0.9005793017065915,
+      "crowding": 0.26026840178934524,
+      "score": 1.383141171308157,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 15107,
+      "area_plate_fraction": 0.14711553443440323,
+      "length_plate_width": 0.41487279843444225,
+      "confidence": 0.8564943075180054,
+      "solidity": 0.8535751617368703,
+      "crowding": 0.14919735599622286,
+      "score": 1.6695232788617493,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 4,
+      "component": 1,
+      "pixels": 14813,
+      "area_plate_fraction": 0.14425249298846993,
+      "length_plate_width": 0.41487279843444225,
+      "confidence": 0.8546855449676514,
+      "solidity": 0.9710258931497869,
+      "crowding": 0.14673629242819844,
+      "score": 1.7941745239985083,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 5,
+      "component": 1,
+      "pixels": 20145,
+      "area_plate_fraction": 0.19617676846369586,
+      "length_plate_width": 0.4794520547945205,
+      "confidence": 0.8533674478530884,
+      "solidity": 0.9009593237773653,
+      "crowding": 0.25903369874137233,
+      "score": 1.404641664257594,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_514",
+  "material": "compact_solid",
+  "food_name": "pita",
+  "input_only": true
+}

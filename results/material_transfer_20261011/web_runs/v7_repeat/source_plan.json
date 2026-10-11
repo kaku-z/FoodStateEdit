@@ -1,0 +1,25 @@
+{
+  "raw_reply": "<|begin_of_box|>{\n    \"food_name\": \"couscous\",\n    \"segmentation_prompts\": [\n        \"couscous\",\n        \"bulgur\"\n    ],\n    \"material\": \"granular\",\n    \"preferred_action\": \"scoop\",\n    \"appearance\": \"pale yellow, small round granules, fluffy texture, lightly cooked with visible green celery pieces and light brown pine nuts mixed in\",\n    \"interior\": \"likely soft and slightly chewy, with a uniform texture throughout\",\n    \"support\": \"plate\",\n    \"support_description\": \"blue and white patterned ceramic plate with colorful leaf and wave designs\",\n    \"box_xyxy\": [224, 325, 766, 793],\n    \"confidence\": 0.95,\n    \"evidence\": \"small, distinct individual grains visible, consistent with couscous or bulgur\"\n}<|end_of_box|>",
+  "parsed": {
+    "food_name": "couscous",
+    "segmentation_prompts": [
+      "couscous",
+      "bulgur"
+    ],
+    "material": "granular",
+    "preferred_action": "scoop",
+    "appearance": "pale yellow, small round granules, fluffy texture, lightly cooked with visible green celery pieces and light brown pine nuts mixed in",
+    "interior": "likely soft and slightly chewy, with a uniform texture throughout",
+    "support": "plate",
+    "support_description": "blue and white patterned ceramic plate with colorful leaf and wave designs",
+    "box_xyxy": [
+      224,
+      325,
+      766,
+      793
+    ],
+    "confidence": 0.95,
+    "evidence": "small, distinct individual grains visible, consistent with couscous or bulgur"
+  },
+  "model_root": "/mnt/tmp/guo-z_material_runtime/GLM-4.6V-Flash"
+}

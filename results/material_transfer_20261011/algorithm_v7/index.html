@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v7 算法计算预算对照</title><style>body{background:#f4f6f2;color:#233b33;font:16px/1.7 system-ui;margin:0 auto;max-width:1100px;padding:32px}section{background:white;padding:22px;margin:25px 0;border-radius:14px}img{width:100%;height:auto}pre{white-space:pre-wrap;font-size:12px}a{color:#1c6250}</style><h1>v7：共享场景与分阶段采样</h1><p>4 张已参与开发的真实照片、8 个新结果。开发对照复用已有识别和几何；另有一次完整 RGB 上传任务。原始对照与新结果均保留，没有根据生成结果重新挑选输入。</p><p>完整上传耗时：v6 六卡 427.45 秒 → v7 四卡 305.65 秒。单次观测包含不同服务器负载，不代表所有输入的速度。标准模式保留分辨率与两种食物候选；固定勺面和缺口共享一次生成。<a href="../algorithm_v7_report.json">完整执行记录</a> · <a href="/">返回 Demo</a></p><p>目视对照未见明显新增的形状塌缩或悬空；源区断面仍可能不自然。煎饺与牛肉的自动类别确认仍未通过，不能视为全部视觉合格或物理真值验证。没有独立盲评，也没有真实取食后配对照片。</p><section><h2>f4f9974d03abf29f / scoop</h2><p>扩散调用 9 → 7；采样步数总和 360 → 184。左列：原 40 步；右列：标准模式；上下：种子 11 / 23。</p><a href="f4f9974d03abf29f/comparison.jpg"><img src="f4f9974d03abf29f/comparison.jpg"></a><details><summary>本次输出诊断</summary><pre>[
+  {
+    &quot;case&quot;: &quot;f4f9974d03abf29f&quot;,
+    &quot;seed&quot;: 11,
+    &quot;food_iou&quot;: 0.9165134240529607,
+    &quot;food_area_ratio&quot;: 1.0042307692307693,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.019890566415538415,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.014895729890764648,
+    &quot;ingredient_identity_observed&quot;: true,
+    &quot;flags&quot;: [],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  },
+  {
+    &quot;case&quot;: &quot;f4f9974d03abf29f&quot;,
+    &quot;seed&quot;: 23,
+    &quot;food_iou&quot;: 0.9129943502824859,
+    &quot;food_area_ratio&quot;: 0.9534615384615385,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.011863183623476293,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.014895729890764648,
+    &quot;ingredient_identity_observed&quot;: true,
+    &quot;flags&quot;: [],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  }
+]</pre></details></section><section><h2>foodseg_399 / edge_cut</h2><p>扩散调用 7 → 6；采样步数总和 280 → 156。左列：原 40 步；右列：标准模式；上下：种子 11 / 23。</p><a href="foodseg_399/comparison.jpg"><img src="foodseg_399/comparison.jpg"></a><details><summary>本次输出诊断</summary><pre>[
+  {
+    &quot;case&quot;: &quot;foodseg_399&quot;,
+    &quot;seed&quot;: 11,
+    &quot;food_iou&quot;: 0.8505595786701777,
+    &quot;food_area_ratio&quot;: 0.9823695345557123,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.025210716535741178,
+    &quot;support_gap_pixels&quot;: 0.0,
+    &quot;source_ingredient_occupancy&quot;: 0.08873974645786727,
+    &quot;ingredient_identity_observed&quot;: true,
+    &quot;flags&quot;: [],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  },
+  {
+    &quot;case&quot;: &quot;foodseg_399&quot;,
+    &quot;seed&quot;: 23,
+    &quot;food_iou&quot;: 0.7848024316109422,
+    &quot;food_area_ratio&quot;: 1.0705218617771508,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.10621751289694803,
+    &quot;support_gap_pixels&quot;: 0.0,
+    &quot;source_ingredient_occupancy&quot;: 0.08923688789460602,
+    &quot;ingredient_identity_observed&quot;: true,
+    &quot;flags&quot;: [],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  }
+]</pre></details></section><section><h2>foodseg_164 / edge_cut</h2><p>扩散调用 7 → 6；采样步数总和 280 → 156。左列：原 40 步；右列：标准模式；上下：种子 11 / 23。</p><a href="foodseg_164/comparison.jpg"><img src="foodseg_164/comparison.jpg"></a><details><summary>本次输出诊断</summary><pre>[
+  {
+    &quot;case&quot;: &quot;foodseg_164&quot;,
+    &quot;seed&quot;: 11,
+    &quot;food_iou&quot;: 0.8306472243540547,
+    &quot;food_area_ratio&quot;: 0.8452810727178959,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.02152254236795872,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.0,
+    &quot;ingredient_identity_observed&quot;: false,
+    &quot;flags&quot;: [
+      &quot;ingredient_identity_unconfirmed&quot;
+    ],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  },
+  {
+    &quot;case&quot;: &quot;foodseg_164&quot;,
+    &quot;seed&quot;: 23,
+    &quot;food_iou&quot;: 0.8778457772337821,
+    &quot;food_area_ratio&quot;: 0.9780814853017019,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.04442948874307052,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.0,
+    &quot;ingredient_identity_observed&quot;: false,
+    &quot;flags&quot;: [
+      &quot;ingredient_identity_unconfirmed&quot;
+    ],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  }
+]</pre></details></section><section><h2>foodseg_487 / whole_instance</h2><p>扩散调用 7 → 6；采样步数总和 280 → 156。左列：原 40 步；右列：标准模式；上下：种子 11 / 23。</p><a href="foodseg_487/comparison.jpg"><img src="foodseg_487/comparison.jpg"></a><details><summary>本次输出诊断</summary><pre>[
+  {
+    &quot;case&quot;: &quot;foodseg_487&quot;,
+    &quot;seed&quot;: 11,
+    &quot;food_iou&quot;: 0.9452807848443843,
+    &quot;food_area_ratio&quot;: 0.9489069649211997,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.007292174743813332,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.0,
+    &quot;ingredient_identity_observed&quot;: false,
+    &quot;flags&quot;: [
+      &quot;ingredient_identity_unconfirmed&quot;
+    ],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  },
+  {
+    &quot;case&quot;: &quot;foodseg_487&quot;,
+    &quot;seed&quot;: 23,
+    &quot;food_iou&quot;: 0.9225232853513972,
+    &quot;food_area_ratio&quot;: 0.9238264700898153,
+    &quot;centroid_shift_in_bite_widths&quot;: 0.013068976755105252,
+    &quot;support_gap_pixels&quot;: 1.0,
+    &quot;source_ingredient_occupancy&quot;: 0.0,
+    &quot;ingredient_identity_observed&quot;: false,
+    &quot;flags&quot;: [
+      &quot;ingredient_identity_unconfirmed&quot;
+    ],
+    &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+    &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+  }
+]</pre></details></section></html>

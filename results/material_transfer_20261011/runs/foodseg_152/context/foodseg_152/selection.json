@@ -1,0 +1,19 @@
+{
+  "status": "selected",
+  "action": "scoop",
+  "material": "granular",
+  "chosen": {
+    "confidence": 0.5288772583007812,
+    "pixels": 1007,
+    "center": [
+      313,
+      262
+    ],
+    "radius": 18.010509825207187,
+    "score": 1.5664206903005697
+  },
+  "selection": "Automatic disk search on observed ingredient; no manual region",
+  "case": "foodseg_152",
+  "food_name": "couscous",
+  "input_only": true
+}

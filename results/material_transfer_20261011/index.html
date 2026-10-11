@@ -1,0 +1,1563 @@
+<!doctype html><meta charset="utf-8"><title>Material transfer experiment</title><style>body{font:15px system-ui;background:#eff1ec;color:#243d37;margin:28px}h1{font-size:30px}article{background:white;padding:20px;margin:20px 0;border-radius:12px}.images{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}figure{margin:0}img{width:100%;height:260px;object-fit:contain;background:#f5f5f2}figcaption{margin-bottom:8px}pre{white-space:pre-wrap}.missing{height:260px;background:#eee;display:grid;place-items:center}@media(max-width:900px){.images{grid-template-columns:repeat(2,1fr)}}</style><h1>跨品类取食实验</h1><p>预先固定 23 张 FoodSeg103 图片；开发集用于调整，测试集保留全部失败与不支持项。选取品类标签仅用于抽样，运行只使用 RGB。实际被选中的食物可能与抽样标签不同。</p><p>几何条件是推断；SAM 测量不等于视觉合格，也不是真实的取食后照片。</p><p>complete 仅表示流程完成。后续 v2.1–v5 修正使用已看过的案例，属于开发结果，不计入冻结测试成绩。</p><nav><a href="#pose_v5">直接看 v5 整组结果</a> · <a href="#frozen_v2">首次冻结结果</a> · <a href="#action_v3">取法修正</a> · <a href="#shape_v4">厚度修正</a></nav><ul><li>action_v3 / post-test development / complete: 3</li><li>frozen_v2 / development / complete: 8</li><li>frozen_v2 / evaluation / complete: 11</li><li>frozen_v2 / evaluation / failed: 2</li><li>frozen_v2 / evaluation / unsupported: 2</li><li>pose_v5 / post-test development / complete: 8</li><li>repairs_v2_1 / post-test development / complete: 1</li><li>shape_v4 / post-test development / complete: 4</li><li>shape_v4 / post-test development / failed: 1</li></ul><h2 id="frozen_v2">冻结 v2：开发与测试</h2><article><h2>foodseg_259 · prosciutto</h2><p>frozen_v2 · development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_259/before.png"><img loading="lazy" src="inputs/foodseg_259/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_259/context/foodseg_259/selected.png"><img loading="lazy" src="runs/foodseg_259/context/foodseg_259/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_259/cases/foodseg_259/proxy.png"><img loading="lazy" src="runs/foodseg_259/cases/foodseg_259/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_259/joint_final/foodseg_259/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_259&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;sausage&quot;,
+  &quot;actual_food&quot;: &quot;prosciutto&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_259&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9020528879610299,
+      &quot;food_area_ratio&quot;: 0.980257199782648,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.024244772465690456,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_259&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9427958526993206,
+      &quot;food_area_ratio&quot;: 0.9684839702952364,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.011093290948309785,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 916.1599467722699,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_390 · hot dog</h2><p>frozen_v2 · evaluation · compact_solid · None · unsupported</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_390/before.png"><img loading="lazy" src="inputs/foodseg_390/before.png"></a></figure><figure><figcaption>取口区域</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>几何条件</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 11</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 23</figcaption><div class="missing">尚无输出</div></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_390&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;sausage&quot;,
+  &quot;actual_food&quot;: &quot;hot dog&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;unsupported&quot;,
+  &quot;reason&quot;: &quot;No sufficiently visible plate boundary&quot;,
+  &quot;action&quot;: null,
+  &quot;metrics&quot;: {},
+  &quot;resident_seconds&quot;: null,
+  &quot;model_loads&quot;: 0
+}</pre></details></article><article><h2>foodseg_399 · bacon</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_399/before.png"><img loading="lazy" src="inputs/foodseg_399/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_399/context/foodseg_399/selected.png"><img loading="lazy" src="runs/foodseg_399/context/foodseg_399/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_399/cases/foodseg_399/proxy.png"><img loading="lazy" src="runs/foodseg_399/cases/foodseg_399/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_399&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;sausage&quot;,
+  &quot;actual_food&quot;: &quot;bacon&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_399&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8035413153456998,
+      &quot;food_area_ratio&quot;: 1.0686653771760155,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.1338769415142004,
+      &quot;support_gap_pixels&quot;: 85.0,
+      &quot;source_ingredient_occupancy&quot;: 0.08873974645786727,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;visible_support_gap&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_399&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7228915662650602,
+      &quot;food_area_ratio&quot;: 1.074468085106383,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.06830642804375656,
+      &quot;support_gap_pixels&quot;: 86.46964785403026,
+      &quot;source_ingredient_occupancy&quot;: 0.08873974645786727,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;visible_support_gap&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 654.0054163550958,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_261 · roasted potato</h2><p>frozen_v2 · development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_261/before.png"><img loading="lazy" src="inputs/foodseg_261/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_261/context/foodseg_261/selected.png"><img loading="lazy" src="runs/foodseg_261/context/foodseg_261/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_261/cases/foodseg_261/proxy.png"><img loading="lazy" src="runs/foodseg_261/cases/foodseg_261/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_261&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;roasted potato&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_261&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_261&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 1020.1540434919298,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_487 · beef stew</h2><p>frozen_v2 · evaluation · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_487/before.png"><img loading="lazy" src="inputs/foodseg_487/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_487/context/foodseg_487/selected.png"><img loading="lazy" src="runs/foodseg_487/context/foodseg_487/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_487/cases/foodseg_487/proxy.png"><img loading="lazy" src="runs/foodseg_487/cases/foodseg_487/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_487&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;beef stew&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9308336366945759,
+      &quot;food_area_ratio&quot;: 0.9432130426818098,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.006591303176132916,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9293260473588343,
+      &quot;food_area_ratio&quot;: 0.9402821029492581,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.01462153251151935,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 526.1909274705686,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_83 · pork chop</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_83/before.png"><img loading="lazy" src="inputs/foodseg_83/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_83/context/foodseg_83/selected.png"><img loading="lazy" src="runs/foodseg_83/context/foodseg_83/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_83/cases/foodseg_83/proxy.png"><img loading="lazy" src="runs/foodseg_83/cases/foodseg_83/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_83/joint_final/foodseg_83/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_83&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;pork chop&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_83&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8762957843814789,
+      &quot;food_area_ratio&quot;: 0.9153439153439153,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.038043791761375616,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_83&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8114667604642983,
+      &quot;food_area_ratio&quot;: 0.8165784832451499,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.06400605083564549,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 593.2654042658396,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_518 · chicken</h2><p>frozen_v2 · development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_518/before.png"><img loading="lazy" src="inputs/foodseg_518/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_518/context/foodseg_518/selected.png"><img loading="lazy" src="runs/foodseg_518/context/foodseg_518/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_518/cases/foodseg_518/proxy.png"><img loading="lazy" src="runs/foodseg_518/cases/foodseg_518/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_518/joint_final/foodseg_518/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_518&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;chicken&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_518&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.34214002642007924,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_518&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.728921124206709,
+      &quot;centroid_shift_in_bite_widths&quot;: 1.6781857312097173,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.37780713342140027,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 983.0792075390927,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_434 · breaded fish</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_434/before.png"><img loading="lazy" src="inputs/foodseg_434/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_434/context/foodseg_434/selected.png"><img loading="lazy" src="runs/foodseg_434/context/foodseg_434/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_434/cases/foodseg_434/proxy.png"><img loading="lazy" src="runs/foodseg_434/cases/foodseg_434/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_434&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;breaded fish&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9496618013527945,
+      &quot;food_area_ratio&quot;: 0.9514680729760547,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.005753541455372046,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.16130732735898787,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9414395229982965,
+      &quot;food_area_ratio&quot;: 0.9491875712656784,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.00991224924097025,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.1528729573010016,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 564.1938364058733,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_36 · dip</h2><p>frozen_v2 · evaluation · soft_solid · edge_cut · failed</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_36/before.png"><img loading="lazy" src="inputs/foodseg_36/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_36/context/foodseg_36/selected.png"><img loading="lazy" src="runs/foodseg_36/context/foodseg_36/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_36/cases/foodseg_36/proxy.png"><img loading="lazy" src="runs/foodseg_36/cases/foodseg_36/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 23</figcaption><div class="missing">尚无输出</div></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_36&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;dip&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: {},
+  &quot;resident_seconds&quot;: null,
+  &quot;model_loads&quot;: 0
+}</pre></details></article><article><h2>foodseg_186 · wonton</h2><p>frozen_v2 · development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_186/before.png"><img loading="lazy" src="inputs/foodseg_186/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_186/context/foodseg_186/selected.png"><img loading="lazy" src="runs/foodseg_186/context/foodseg_186/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_186/cases/foodseg_186/proxy.png"><img loading="lazy" src="runs/foodseg_186/cases/foodseg_186/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_186/joint_final/foodseg_186/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_186&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;dumpling&quot;,
+  &quot;actual_food&quot;: &quot;wonton&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_186&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_186&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 1027.6079606781714,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_164 · fried dumpling</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_164/before.png"><img loading="lazy" src="inputs/foodseg_164/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_164/context/foodseg_164/selected.png"><img loading="lazy" src="runs/foodseg_164/context/foodseg_164/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_164/cases/foodseg_164/proxy.png"><img loading="lazy" src="runs/foodseg_164/cases/foodseg_164/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_164&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;dumpling&quot;,
+  &quot;actual_food&quot;: &quot;fried dumpling&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_164&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9451374916163648,
+      &quot;food_area_ratio&quot;: 0.9667706496677065,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.01067868717592615,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_164&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8532483385324834,
+      &quot;food_area_ratio&quot;: 0.8532483385324834,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.024666906043707314,
+      &quot;support_gap_pixels&quot;: 2.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 472.8283604057506,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_129 · dumpling</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_129/before.png"><img loading="lazy" src="inputs/foodseg_129/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_129/context/foodseg_129/selected.png"><img loading="lazy" src="runs/foodseg_129/context/foodseg_129/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_129/cases/foodseg_129/proxy.png"><img loading="lazy" src="runs/foodseg_129/cases/foodseg_129/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_129/joint_final/foodseg_129/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_129&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;dumpling&quot;,
+  &quot;actual_food&quot;: &quot;dumpling&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_129&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8601710010687567,
+      &quot;food_area_ratio&quot;: 0.9769048745858968,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.05570652838947284,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.13085480093676816,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_129&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8699547340626179,
+      &quot;food_area_ratio&quot;: 0.8768575485092286,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.021981332653121785,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.13144028103044497,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 559.2242568428628,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_355 · scrambled egg</h2><p>frozen_v2 · development · soft_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_355/before.png"><img loading="lazy" src="inputs/foodseg_355/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_355/context/foodseg_355/selected.png"><img loading="lazy" src="runs/foodseg_355/context/foodseg_355/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_355/cases/foodseg_355/proxy.png"><img loading="lazy" src="runs/foodseg_355/cases/foodseg_355/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_355&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;egg&quot;,
+  &quot;actual_food&quot;: &quot;scrambled egg&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_355&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8285024154589372,
+      &quot;food_area_ratio&quot;: 0.961139896373057,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.021778215576153788,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.20646859721699887,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_355&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8252551020408163,
+      &quot;food_area_ratio&quot;: 0.8536269430051814,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.015875770030180536,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.20609251598345243,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 1064.4132938501425,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_234 · meatloaf</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_234/before.png"><img loading="lazy" src="inputs/foodseg_234/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_234/context/foodseg_234/selected.png"><img loading="lazy" src="runs/foodseg_234/context/foodseg_234/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_234/cases/foodseg_234/proxy.png"><img loading="lazy" src="runs/foodseg_234/cases/foodseg_234/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_234/joint_final/foodseg_234/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_234&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;egg&quot;,
+  &quot;actual_food&quot;: &quot;meatloaf&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_234&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9280460505276623,
+      &quot;food_area_ratio&quot;: 0.9464712339381417,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.007421249614567524,
+      &quot;support_gap_pixels&quot;: 2.0,
+      &quot;source_ingredient_occupancy&quot;: 0.05625950329447542,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_234&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7962164596872788,
+      &quot;food_area_ratio&quot;: 0.8024794989345903,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.07772544031067284,
+      &quot;support_gap_pixels&quot;: 1.4142135623730951,
+      &quot;source_ingredient_occupancy&quot;: 0.05744213549586079,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 530.7526311259717,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_514 · pita</h2><p>frozen_v2 · evaluation · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_514/before.png"><img loading="lazy" src="inputs/foodseg_514/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_514/context/foodseg_514/selected.png"><img loading="lazy" src="runs/foodseg_514/context/foodseg_514/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_514/cases/foodseg_514/proxy.png"><img loading="lazy" src="runs/foodseg_514/cases/foodseg_514/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_514&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;egg&quot;,
+  &quot;actual_food&quot;: &quot;pita&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_514&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8244116289801569,
+      &quot;food_area_ratio&quot;: 0.9299487429826703,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.049163022474955125,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.9965635738831615,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;possible_source_refill&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_514&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8997560975609756,
+      &quot;food_area_ratio&quot;: 0.9011471808640469,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.006421536716940045,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.9965635738831615,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;possible_source_refill&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 477.4169796057977,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_187 · salmon</h2><p>frozen_v2 · development · soft_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_187/before.png"><img loading="lazy" src="inputs/foodseg_187/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_187/context/foodseg_187/selected.png"><img loading="lazy" src="runs/foodseg_187/context/foodseg_187/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_187/cases/foodseg_187/proxy.png"><img loading="lazy" src="runs/foodseg_187/cases/foodseg_187/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_187/joint_final/foodseg_187/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_187&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;tofu&quot;,
+  &quot;actual_food&quot;: &quot;salmon&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_187&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.28615863141524106,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_187&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.25972006220839816,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 489.54128509992734,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_578 · crispy chicken</h2><p>frozen_v2 · evaluation · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_578/before.png"><img loading="lazy" src="inputs/foodseg_578/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_578/context/foodseg_578/selected.png"><img loading="lazy" src="runs/foodseg_578/context/foodseg_578/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_578/cases/foodseg_578/proxy.png"><img loading="lazy" src="runs/foodseg_578/cases/foodseg_578/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_578&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;tofu&quot;,
+  &quot;actual_food&quot;: &quot;crispy chicken&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9199577613516368,
+      &quot;food_area_ratio&quot;: 0.9207690682442425,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.010134558566472005,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.1724879097259538,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9469712848459443,
+      &quot;food_area_ratio&quot;: 0.9626030002112825,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.0021718083408979807,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.15045674368619022,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 518.0638694441877,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_137 · salmon</h2><p>frozen_v2 · development · soft_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_137/before.png"><img loading="lazy" src="inputs/foodseg_137/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_137/context/foodseg_137/selected.png"><img loading="lazy" src="runs/foodseg_137/context/foodseg_137/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_137/cases/foodseg_137/proxy.png"><img loading="lazy" src="runs/foodseg_137/cases/foodseg_137/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_137&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;salmon&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_137&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 23.88781431334623,
+      &quot;centroid_shift_in_bite_widths&quot;: 1.9737690579911007,
+      &quot;support_gap_pixels&quot;: 1.4142135623730951,
+      &quot;source_ingredient_occupancy&quot;: 0.24354243542435425,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_137&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.24354243542435425,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 453.6576202386059,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_50 · rice</h2><p>frozen_v2 · evaluation · granular · scoop · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_50/before.png"><img loading="lazy" src="inputs/foodseg_50/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_50/context/foodseg_50/selected.png"><img loading="lazy" src="runs/foodseg_50/context/foodseg_50/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_50/cases/foodseg_50/proxy.png"><img loading="lazy" src="runs/foodseg_50/cases/foodseg_50/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_50/joint_final/foodseg_50/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_50&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;rice&quot;,
+  &quot;actual_material&quot;: &quot;granular&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_50&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.7835051546391752,
+      &quot;food_area_ratio&quot;: 0.8034251675353685,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.05169095196084774,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_50&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.834070796460177,
+      &quot;food_area_ratio&quot;: 0.8518242740134029,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.008449550773131748,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 652.6202815826982,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_152 · couscous</h2><p>frozen_v2 · evaluation · granular · scoop · failed</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_152/before.png"><img loading="lazy" src="inputs/foodseg_152/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_152/context/foodseg_152/selected.png"><img loading="lazy" src="runs/foodseg_152/context/foodseg_152/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_152/cases/foodseg_152/proxy.png"><img loading="lazy" src="runs/foodseg_152/cases/foodseg_152/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 23</figcaption><div class="missing">尚无输出</div></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_152&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;couscous&quot;,
+  &quot;actual_material&quot;: &quot;granular&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: {},
+  &quot;resident_seconds&quot;: null,
+  &quot;model_loads&quot;: 0
+}</pre></details></article><article><h2>foodseg_354 · stuffed pork loin</h2><p>frozen_v2 · development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_354/before.png"><img loading="lazy" src="inputs/foodseg_354/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_354/context/foodseg_354/selected.png"><img loading="lazy" src="runs/foodseg_354/context/foodseg_354/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_354/cases/foodseg_354/proxy.png"><img loading="lazy" src="runs/foodseg_354/cases/foodseg_354/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_354/joint_final/foodseg_354/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_354&quot;,
+  &quot;split&quot;: &quot;development&quot;,
+  &quot;selection_cohort&quot;: &quot;noodles&quot;,
+  &quot;actual_food&quot;: &quot;stuffed pork loin&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_354&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.10175438596491228,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_354&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.019649122807017545,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 495.2273332667537,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_342 · pasta</h2><p>frozen_v2 · evaluation · strands · None · unsupported</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_342/before.png"><img loading="lazy" src="inputs/foodseg_342/before.png"></a></figure><figure><figcaption>取口区域</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>几何条件</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 11</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 23</figcaption><div class="missing">尚无输出</div></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_342&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;noodles&quot;,
+  &quot;actual_food&quot;: &quot;pasta&quot;,
+  &quot;actual_material&quot;: &quot;strands&quot;,
+  &quot;status&quot;: &quot;unsupported&quot;,
+  &quot;reason&quot;: &quot;No visible dish support&quot;,
+  &quot;action&quot;: null,
+  &quot;metrics&quot;: {},
+  &quot;resident_seconds&quot;: null,
+  &quot;model_loads&quot;: 0
+}</pre></details></article><article><h2>foodseg_265 · pasta</h2><p>frozen_v2 · evaluation · strands · scoop · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_265/before.png"><img loading="lazy" src="inputs/foodseg_265/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="runs/foodseg_265/context/foodseg_265/selected.png"><img loading="lazy" src="runs/foodseg_265/context/foodseg_265/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="runs/foodseg_265/cases/foodseg_265/proxy.png"><img loading="lazy" src="runs/foodseg_265/cases/foodseg_265/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="runs/foodseg_265/joint_final/foodseg_265/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;frozen_v2&quot;,
+  &quot;case&quot;: &quot;foodseg_265&quot;,
+  &quot;split&quot;: &quot;evaluation&quot;,
+  &quot;selection_cohort&quot;: &quot;noodles&quot;,
+  &quot;actual_food&quot;: &quot;pasta&quot;,
+  &quot;actual_material&quot;: &quot;strands&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_265&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9104102388298481,
+      &quot;food_area_ratio&quot;: 0.91259581283606,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.028711406202493524,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 1.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_265&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9466575871070253,
+      &quot;food_area_ratio&quot;: 0.9622468825077223,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.008971541186643587,
+      &quot;support_gap_pixels&quot;: 1.4142135623730951,
+      &quot;source_ingredient_occupancy&quot;: 1.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 650.9388226517476,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><h2 id="repairs_v2_1">v2.1：相机前方约束</h2><article><h2>foodseg_36 · dip</h2><p>repairs_v2_1 · post-test development · soft_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_36/before.png"><img loading="lazy" src="inputs/foodseg_36/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="repairs_v2_1/runs/foodseg_36/context/foodseg_36/selected.png"><img loading="lazy" src="repairs_v2_1/runs/foodseg_36/context/foodseg_36/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="repairs_v2_1/runs/foodseg_36/cases/foodseg_36/proxy.png"><img loading="lazy" src="repairs_v2_1/runs/foodseg_36/cases/foodseg_36/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="repairs_v2_1/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;repairs_v2_1&quot;,
+  &quot;case&quot;: &quot;foodseg_36&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;dip&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0007253384912959381,
+      &quot;food_area_ratio&quot;: 12.015723270440251,
+      &quot;centroid_shift_in_bite_widths&quot;: 1.7935376947407131,
+      &quot;support_gap_pixels&quot;: 1.4142135623730951,
+      &quot;source_ingredient_occupancy&quot;: 0.0847457627118644,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 39.691299790356396,
+      &quot;centroid_shift_in_bite_widths&quot;: 3.8485727046072085,
+      &quot;support_gap_pixels&quot;: 2.23606797749979,
+      &quot;source_ingredient_occupancy&quot;: 0.0847457627118644,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 526.6248070537113,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><h2 id="action_v3">v3：取法与材质分离</h2><article><h2>foodseg_36 · dip</h2><p>action_v3 · post-test development · soft_solid · scoop · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_36/before.png"><img loading="lazy" src="inputs/foodseg_36/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="action_v3/runs/foodseg_36/context/foodseg_36/selected.png"><img loading="lazy" src="action_v3/runs/foodseg_36/context/foodseg_36/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="action_v3/runs/foodseg_36/cases/foodseg_36/proxy.png"><img loading="lazy" src="action_v3/runs/foodseg_36/cases/foodseg_36/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="action_v3/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;action_v3&quot;,
+  &quot;case&quot;: &quot;foodseg_36&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;dip&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;ingredient_identity_unconfirmed&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;ingredient_identity_unconfirmed&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 676.3134381338023,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_355 · pancake</h2><p>action_v3 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_355/before.png"><img loading="lazy" src="inputs/foodseg_355/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="action_v3/runs/foodseg_355/context/foodseg_355/selected.png"><img loading="lazy" src="action_v3/runs/foodseg_355/context/foodseg_355/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="action_v3/runs/foodseg_355/cases/foodseg_355/proxy.png"><img loading="lazy" src="action_v3/runs/foodseg_355/cases/foodseg_355/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="action_v3/runs/foodseg_355/joint_final/foodseg_355/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;action_v3&quot;,
+  &quot;case&quot;: &quot;foodseg_355&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;egg&quot;,
+  &quot;actual_food&quot;: &quot;pancake&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_355&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.6887459807073955,
+      &quot;food_area_ratio&quot;: 0.7040882543802726,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.08298174997381448,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.19390304847576212,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_355&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.763613068545804,
+      &quot;food_area_ratio&quot;: 0.7865022712524334,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.031860831773257714,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.16741629185407297,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 506.4239086951129,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_137 · salmon</h2><p>action_v3 · post-test development · soft_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_137/before.png"><img loading="lazy" src="inputs/foodseg_137/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="action_v3/runs/foodseg_137/context/foodseg_137/selected.png"><img loading="lazy" src="action_v3/runs/foodseg_137/context/foodseg_137/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="action_v3/runs/foodseg_137/cases/foodseg_137/proxy.png"><img loading="lazy" src="action_v3/runs/foodseg_137/cases/foodseg_137/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="action_v3/runs/foodseg_137/joint_final/foodseg_137/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;action_v3&quot;,
+  &quot;case&quot;: &quot;foodseg_137&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;salmon&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_137&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.5687022900763359,
+      &quot;food_area_ratio&quot;: 0.6374501992031872,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.15842573409823688,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.1992619926199262,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_137&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7458563535911602,
+      &quot;food_area_ratio&quot;: 0.8884462151394422,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.09726570382783403,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.23616236162361623,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 445.602251872886,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><h2 id="shape_v4">v4：短轴厚度</h2><article><h2>foodseg_261 · roasted potato</h2><p>shape_v4 · post-test development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_261/before.png"><img loading="lazy" src="inputs/foodseg_261/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="shape_v4/runs/foodseg_261/context/foodseg_261/selected.png"><img loading="lazy" src="shape_v4/runs/foodseg_261/context/foodseg_261/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="shape_v4/runs/foodseg_261/cases/foodseg_261/proxy.png"><img loading="lazy" src="shape_v4/runs/foodseg_261/cases/foodseg_261/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_261/joint_final/foodseg_261/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;shape_v4&quot;,
+  &quot;case&quot;: &quot;foodseg_261&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;roasted potato&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_261&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8406902086677368,
+      &quot;food_area_ratio&quot;: 0.8555825242718447,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.04152027411031083,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_261&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8211576846307386,
+      &quot;food_area_ratio&quot;: 0.8454692556634305,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.022165500537423888,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 534.7398986672051,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_487 · beef stew</h2><p>shape_v4 · post-test development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_487/before.png"><img loading="lazy" src="inputs/foodseg_487/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="shape_v4/runs/foodseg_487/context/foodseg_487/selected.png"><img loading="lazy" src="shape_v4/runs/foodseg_487/context/foodseg_487/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="shape_v4/runs/foodseg_487/cases/foodseg_487/proxy.png"><img loading="lazy" src="shape_v4/runs/foodseg_487/cases/foodseg_487/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;shape_v4&quot;,
+  &quot;case&quot;: &quot;foodseg_487&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;beef stew&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8779187817258883,
+      &quot;food_area_ratio&quot;: 0.9268229166666667,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.04612734553759035,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8827479338842975,
+      &quot;food_area_ratio&quot;: 0.8984375,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.028235897225475527,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 528.947465737816,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_434 · breaded fish</h2><p>shape_v4 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_434/before.png"><img loading="lazy" src="inputs/foodseg_434/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="shape_v4/runs/foodseg_434/context/foodseg_434/selected.png"><img loading="lazy" src="shape_v4/runs/foodseg_434/context/foodseg_434/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="shape_v4/runs/foodseg_434/cases/foodseg_434/proxy.png"><img loading="lazy" src="shape_v4/runs/foodseg_434/cases/foodseg_434/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;shape_v4&quot;,
+  &quot;case&quot;: &quot;foodseg_434&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;breaded fish&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8435114503816794,
+      &quot;food_area_ratio&quot;: 0.9300699300699301,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.02729436223241673,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.09541381128096996,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7176669484361792,
+      &quot;food_area_ratio&quot;: 1.02997002997003,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.11958953138608298,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.09804955192409066,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 510.4773290879093,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_578 · crispy chicken</h2><p>shape_v4 · post-test development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_578/before.png"><img loading="lazy" src="inputs/foodseg_578/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="shape_v4/runs/foodseg_578/context/foodseg_578/selected.png"><img loading="lazy" src="shape_v4/runs/foodseg_578/context/foodseg_578/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="shape_v4/runs/foodseg_578/cases/foodseg_578/proxy.png"><img loading="lazy" src="shape_v4/runs/foodseg_578/cases/foodseg_578/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="shape_v4/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;shape_v4&quot;,
+  &quot;case&quot;: &quot;foodseg_578&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;tofu&quot;,
+  &quot;actual_food&quot;: &quot;crispy chicken&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0004424126235068574,
+      &quot;food_area_ratio&quot;: 3.8981949458483753,
+      &quot;centroid_shift_in_bite_widths&quot;: 2.406175340703688,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.12681354110693177,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.005937726285300507,
+      &quot;food_area_ratio&quot;: 4.015162454873646,
+      &quot;centroid_shift_in_bite_widths&quot;: 2.3833462787078723,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.1552928533046749,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 524.0327235977165,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_152 · couscous</h2><p>shape_v4 · post-test development · granular · scoop · failed</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_152/before.png"><img loading="lazy" src="inputs/foodseg_152/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="shape_v4/runs/foodseg_152/context/foodseg_152/selected.png"><img loading="lazy" src="shape_v4/runs/foodseg_152/context/foodseg_152/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="shape_v4/runs/foodseg_152/cases/foodseg_152/proxy.png"><img loading="lazy" src="shape_v4/runs/foodseg_152/cases/foodseg_152/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><div class="missing">尚无输出</div></figure><figure><figcaption>生成结果 · 23</figcaption><div class="missing">尚无输出</div></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;shape_v4&quot;,
+  &quot;case&quot;: &quot;foodseg_152&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;couscous&quot;,
+  &quot;actual_material&quot;: &quot;granular&quot;,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: {},
+  &quot;resident_seconds&quot;: null,
+  &quot;model_loads&quot;: 0
+}</pre></details></article><h2 id="pose_v5">v5：联合修改</h2><article><h2>foodseg_399 · bacon</h2><p>pose_v5 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_399/before.png"><img loading="lazy" src="inputs/foodseg_399/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_399/context/foodseg_399/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_399/context/foodseg_399/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_399/cases/foodseg_399/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_399/cases/foodseg_399/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_399/joint_final/foodseg_399/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_399&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;sausage&quot;,
+  &quot;actual_food&quot;: &quot;bacon&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_399&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8512888301387971,
+      &quot;food_area_ratio&quot;: 0.9753173483779972,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.03165219055761542,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.08873974645786727,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_399&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7702702702702703,
+      &quot;food_area_ratio&quot;: 1.0324400564174894,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.11337859965741244,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.08973402933134476,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 578.3386528939009,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_487 · beef stew</h2><p>pose_v5 · post-test development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_487/before.png"><img loading="lazy" src="inputs/foodseg_487/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_487/context/foodseg_487/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_487/context/foodseg_487/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_487/cases/foodseg_487/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_487/cases/foodseg_487/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_487/joint_final/foodseg_487/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_487&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;potato&quot;,
+  &quot;actual_food&quot;: &quot;beef stew&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.9405982187867585,
+      &quot;food_area_ratio&quot;: 0.9570411794611083,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.01076901206449404,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_487&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9195869307601151,
+      &quot;food_area_ratio&quot;: 0.9215387222504661,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.01156793057835889,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 529.9640167080797,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_434 · breaded fish</h2><p>pose_v5 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_434/before.png"><img loading="lazy" src="inputs/foodseg_434/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_434/context/foodseg_434/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_434/context/foodseg_434/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_434/cases/foodseg_434/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_434/cases/foodseg_434/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_434/joint_final/foodseg_434/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_434&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;breaded fish&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8301597051597052,
+      &quot;food_area_ratio&quot;: 0.8409020698177325,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.03284850486310172,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.09225092250922509,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_434&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8694992412746586,
+      &quot;food_area_ratio&quot;: 0.9029966017917825,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.010708696550989681,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.09225092250922509,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 511.2802316090092,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_36 · dip</h2><p>pose_v5 · post-test development · soft_solid · scoop · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_36/before.png"><img loading="lazy" src="inputs/foodseg_36/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_36/context/foodseg_36/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_36/context/foodseg_36/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_36/cases/foodseg_36/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_36/cases/foodseg_36/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_36/joint_final/foodseg_36/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_36&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;broccoli&quot;,
+  &quot;actual_food&quot;: &quot;dip&quot;,
+  &quot;actual_material&quot;: &quot;soft_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;ingredient_identity_unconfirmed&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_36&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.0,
+      &quot;food_area_ratio&quot;: 0.0,
+      &quot;centroid_shift_in_bite_widths&quot;: null,
+      &quot;support_gap_pixels&quot;: null,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;food_not_measured&quot;,
+        &quot;ingredient_identity_unconfirmed&quot;,
+        &quot;food_contour_drift&quot;,
+        &quot;food_scale_drift&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 685.8836845252663,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_164 · fried dumpling</h2><p>pose_v5 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_164/before.png"><img loading="lazy" src="inputs/foodseg_164/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_164/context/foodseg_164/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_164/context/foodseg_164/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_164/cases/foodseg_164/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_164/cases/foodseg_164/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_164/joint_final/foodseg_164/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_164&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;dumpling&quot;,
+  &quot;actual_food&quot;: &quot;fried dumpling&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_164&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8374233128834356,
+      &quot;food_area_ratio&quot;: 0.8535327488396081,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.0211970720957602,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_164&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.8793634496919918,
+      &quot;food_area_ratio&quot;: 0.8880866425992779,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.011464803782293207,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.0,
+      &quot;ingredient_identity_observed&quot;: false,
+      &quot;flags&quot;: [
+        &quot;ingredient_identity_unconfirmed&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 508.51334886206314,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_514 · pita</h2><p>pose_v5 · post-test development · compact_solid · edge_cut · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_514/before.png"><img loading="lazy" src="inputs/foodseg_514/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_514/context/foodseg_514/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_514/context/foodseg_514/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_514/cases/foodseg_514/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_514/cases/foodseg_514/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_514/joint_final/foodseg_514/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_514&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;egg&quot;,
+  &quot;actual_food&quot;: &quot;pita&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;edge_cut&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_514&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.874760790984478,
+      &quot;food_area_ratio&quot;: 0.8759574468085106,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.007758646227724975,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 1.0,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;possible_source_refill&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_514&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.7942553191489362,
+      &quot;food_area_ratio&quot;: 0.7942553191489362,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.06420199562832062,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.9993127147766323,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [
+        &quot;possible_source_refill&quot;
+      ],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 516.354568044655,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_578 · crispy chicken</h2><p>pose_v5 · post-test development · compact_solid · whole_instance · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_578/before.png"><img loading="lazy" src="inputs/foodseg_578/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_578/context/foodseg_578/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_578/context/foodseg_578/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_578/cases/foodseg_578/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_578/cases/foodseg_578/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_578/joint_final/foodseg_578/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_578&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;tofu&quot;,
+  &quot;actual_food&quot;: &quot;crispy chicken&quot;,
+  &quot;actual_material&quot;: &quot;compact_solid&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;whole_instance&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8856023506366307,
+      &quot;food_area_ratio&quot;: 0.9110581695453643,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.022953172447712653,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.38957549704459965,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_578&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9038158929976396,
+      &quot;food_area_ratio&quot;: 0.9215803057375422,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.032769316822092165,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.2987641053197206,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 524.3624181780033,
+  &quot;model_loads&quot;: 1
+}</pre></details></article><article><h2>foodseg_152 · couscous</h2><p>pose_v5 · post-test development · granular · scoop · complete</p><div class="images"><figure><figcaption>原图</figcaption><a href="inputs/foodseg_152/before.png"><img loading="lazy" src="inputs/foodseg_152/before.png"></a></figure><figure><figcaption>取口区域</figcaption><a href="pose_v5/runs/foodseg_152/context/foodseg_152/selected.png"><img loading="lazy" src="pose_v5/runs/foodseg_152/context/foodseg_152/selected.png"></a></figure><figure><figcaption>几何条件</figcaption><a href="pose_v5/runs/foodseg_152/cases/foodseg_152/proxy.png"><img loading="lazy" src="pose_v5/runs/foodseg_152/cases/foodseg_152/proxy.png"></a></figure><figure><figcaption>生成结果 · 11</figcaption><a href="pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed11/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed11/final.png"></a></figure><figure><figcaption>生成结果 · 23</figcaption><a href="pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed23/final.png"><img loading="lazy" src="pose_v5/runs/foodseg_152/joint_final/foodseg_152/qwen_surface/sigma0.95_seed23/final.png"></a></figure></div><details><summary>测量与运行信息</summary><pre>{
+  &quot;branch&quot;: &quot;pose_v5&quot;,
+  &quot;case&quot;: &quot;foodseg_152&quot;,
+  &quot;split&quot;: &quot;post-test development&quot;,
+  &quot;selection_cohort&quot;: &quot;rice&quot;,
+  &quot;actual_food&quot;: &quot;couscous&quot;,
+  &quot;actual_material&quot;: &quot;granular&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;reason&quot;: null,
+  &quot;action&quot;: &quot;scoop&quot;,
+  &quot;metrics&quot;: [
+    {
+      &quot;case&quot;: &quot;foodseg_152&quot;,
+      &quot;seed&quot;: 11,
+      &quot;food_iou&quot;: 0.8986461763629711,
+      &quot;food_area_ratio&quot;: 0.9957692307692307,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.03267744525659635,
+      &quot;support_gap_pixels&quot;: 1.0,
+      &quot;source_ingredient_occupancy&quot;: 0.003972194637537239,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    },
+    {
+      &quot;case&quot;: &quot;foodseg_152&quot;,
+      &quot;seed&quot;: 23,
+      &quot;food_iou&quot;: 0.9100112485939258,
+      &quot;food_area_ratio&quot;: 0.9592307692307692,
+      &quot;centroid_shift_in_bite_widths&quot;: 0.013989301034569666,
+      &quot;support_gap_pixels&quot;: 0.0,
+      &quot;source_ingredient_occupancy&quot;: 0.04865938430983118,
+      &quot;ingredient_identity_observed&quot;: true,
+      &quot;flags&quot;: [],
+      &quot;observation&quot;: &quot;Full-frame and magnified target crop; source occupancy from full-frame only&quot;,
+      &quot;interpretation&quot;: &quot;SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass&quot;
+    }
+  ],
+  &quot;resident_seconds&quot;: 675.4452073690481,
+  &quot;model_loads&quot;: 1
+}</pre></details></article>

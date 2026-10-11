@@ -1,0 +1,61 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 1,
+    "component": null,
+    "pixels": 2017,
+    "area_plate_fraction": 0.01428895280465861,
+    "confidence": 0.9026084542274475,
+    "crowding": 0.012903225806451613,
+    "score": 1.3672565986790306,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "cut_threshold": 537.4011537017761,
+    "parent_pixels": 66129,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 66122,
+      "area_plate_fraction": 0.4684254523300132,
+      "length_plate_width": 0.7338551859099804,
+      "confidence": 0.8139162659645081,
+      "solidity": 0.9086561585290439,
+      "crowding": 0.05066232860794794,
+      "score": 1.4890706245710668,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 66129,
+      "area_plate_fraction": 0.4684750421513481,
+      "length_plate_width": 0.7338551859099804,
+      "confidence": 0.9026084542274475,
+      "solidity": 0.9079849788206864,
+      "crowding": 0.0502092050209205,
+      "score": 1.666658310768722,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_83",
+  "material": "compact_solid",
+  "food_name": "pork chop",
+  "input_only": true
+}

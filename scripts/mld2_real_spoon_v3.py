@@ -16,20 +16,25 @@ CtypesParameterHandler().register(CtypesParameterHandler.HANDLED_TYPES)
 from mld2_real_geometry_v2 import closed_patch, Render, color_mesh
 
 
-def utensil(bite,food_axes,translation,palette):
+def utensil(bite,food_axes,translation,palette,bowl_scale=.64,pose_axes=None,
+            bowl_radius=None,length_ratio=4.5,bowl_aspect=1.5,curvature_ratio=.14):
     up=food_axes[:,2].copy();view=np.array([0.,0.,-1.])
     tangent=view-up*(up@view);tangent/=np.linalg.norm(tangent)
     angle=min(np.deg2rad(12),np.arccos(np.clip(up@view,-1,1)))
     normal=np.cos(angle)*up+np.sin(angle)*tangent
     right=np.array([1.,0.,0.]);right-=normal*(right@normal);right/=np.linalg.norm(right)
     back=np.cross(normal,right);axes=np.stack([right,back,normal],axis=1)
+    if pose_axes is not None:
+        axes=np.asarray(pose_axes);right,back,normal=axes.T
+        angle=np.arccos(np.clip(up@normal,-1,1))
     lower=(bite['low']+translation)@axes;center=lower[:,:2].mean(0)
-    dimensions=np.ptp(lower[:,:2],axis=0);a=.64*max(dimensions);b=a/1.5
+    dimensions=np.ptp(lower[:,:2],axis=0);a=bowl_scale*max(dimensions) if bowl_radius is None else bowl_radius;b=a/bowl_aspect
     radial=((lower[:,0]-center[0])/a)**2+((lower[:,1]-center[1])/b)**2
-    inside=radial<.90;curvature=.14*b
+    inside=radial<(1.0 if bowl_radius is not None else .90);curvature=curvature_ratio*b
     floor=float(np.min(lower[inside,2]-curvature*radial[inside]))
-    x=np.linspace(-a,8*a,440);y=np.linspace(-b,b,129);xx,yy=np.meshgrid(x,y)
-    u=np.clip((xx-a)/(7*a),0,1);cy=.055*b*np.sin(np.pi*u)
+    tip=(2*length_ratio-1)*a
+    x=np.linspace(-a,tip,440);y=np.linspace(-b,b,129);xx,yy=np.meshgrid(x,y)
+    u=np.clip((xx-a)/(tip-a),0,1);cy=.055*b*np.sin(np.pi*u)
     width=b*(.11+.13*u**.7)
     tail=np.clip((u-.90)/.10,0,1);width*=np.sqrt(1-tail*tail)
     domain=(xx/a)**2+(yy/b)**2<=1
@@ -57,7 +62,9 @@ def utensil(bite,food_axes,translation,palette):
     mesh.remove_unreferenced_vertices();mesh.fix_normals(multibody=True)
     mesh.visual.vertex_colors=np.full((len(mesh.vertices),4),255,dtype=np.uint8)
     gaps=lower[inside,2]-(floor+curvature*radial[inside])
-    info=dict(aspect_ratio=1.5,plate_tilt_degrees=float(np.rad2deg(angle)),bowl_normal_camera=normal.tolist(),
+    info=dict(aspect_ratio=bowl_aspect,total_length_over_bowl_length=length_ratio,
+        bowl_center_camera=(np.r_[center,floor]@axes.T).tolist(),
+        plate_tilt_degrees=float(np.rad2deg(angle)),bowl_normal_camera=normal.tolist(),bowl_axes_camera=axes.tolist(),
         radius_ab=[float(a),float(b)],shell_thickness=float(thickness),bowl_curvature_height=float(curvature),
         inferred_contact_min_gap=float(gaps.min()),inferred_penetration=float(max(0,-gaps.min())),
         food_lower_points_inside_bowl_fraction=float(inside.mean()),watertight=bool(mesh.is_watertight),
@@ -68,19 +75,20 @@ def utensil(bite,food_axes,translation,palette):
     return mesh,info
 
 
-def metal_pass(mesh,info,palette,K,w,h):
+def metal_pass(mesh,info,palette,K,w,h,samples=2):
     rgb=np.asarray(palette).reshape(-1,3).astype(float)
     neutral=rgb[np.ptp(rgb,axis=1)<45]
     if len(neutral)==0:neutral=rgb
     tint=np.mean(neutral,axis=0);tint=np.clip(tint/max(1,tint.mean()),.92,1.08)
     material=pyrender.MetallicRoughnessMaterial(baseColorFactor=[*(.74*tint),1.],metallicFactor=1.,roughnessFactor=.2)
-    renderer=pyrender.OffscreenRenderer(w*2,h*2)
+    renderer=pyrender.OffscreenRenderer(w*samples,h*samples)
     scene=pyrender.Scene(bg_color=[0,0,0,0],ambient_light=[.18,.18,.18])
-    camera_pose=np.diag([1.,-1.,-1.,1.]);scene.add(pyrender.IntrinsicsCamera(K[0,0]*2,K[1,1]*2,K[0,2]*2,K[1,2]*2,znear=.001,zfar=100),pose=camera_pose)
+    camera_pose=np.diag([1.,-1.,-1.,1.]);scene.add(pyrender.IntrinsicsCamera(K[0,0]*samples,K[1,1]*samples,K[0,2]*samples,K[1,2]*samples,znear=.001,zfar=100),pose=camera_pose)
     scene.add(pyrender.Mesh.from_trimesh(mesh,material=material,smooth=True))
     normal=np.asarray(info['bowl_normal_camera']);toward=-mesh.vertices.mean(0);toward/=np.linalg.norm(toward)
     light=2*(normal@toward)*normal-toward
-    right=np.array([1.,0.,0.]);right-=normal*(normal@right);right/=np.linalg.norm(right)
+    right=np.asarray(info['bowl_axes_camera'])[:,0] if 'bowl_axes_camera' in info else np.array([1.,0.,0.])
+    right=right-normal*(normal@right);right/=np.linalg.norm(right)
     for offset in np.linspace(-.12,.12,5):
         direction=light+offset*right;direction/=np.linalg.norm(direction)
         pose=trimesh.geometry.align_vectors([0,0,-1],-direction)

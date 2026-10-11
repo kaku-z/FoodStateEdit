@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "foodseg_261",
+      "input": "inputs/foodseg_261/before.png",
+      "split": "development",
+      "cohort": "potato",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 261,
+      "source_id": 261,
+      "input_sha256": "58018fe72c8876bb95b50d5b000385b219a05391e8a1d7238d736ebb9e34f8db",
+      "size": [
+        512,
+        384
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_487",
+      "input": "inputs/foodseg_487/before.png",
+      "split": "evaluation",
+      "cohort": "potato",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 487,
+      "source_id": 487,
+      "input_sha256": "93c7cca713b4ea68a038aaa8f43cd0daa598da96f416c2e79a3e6865e859c991",
+      "size": [
+        512,
+        416
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_434",
+      "input": "inputs/foodseg_434/before.png",
+      "split": "evaluation",
+      "cohort": "broccoli",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 434,
+      "source_id": 434,
+      "input_sha256": "1a8b4bc4d209f0b29d9685d4c5d36830d12bcb1656ae75294c2a622770c7bf96",
+      "size": [
+        512,
+        288
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_578",
+      "input": "inputs/foodseg_578/before.png",
+      "split": "evaluation",
+      "cohort": "tofu",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 578,
+      "source_id": 578,
+      "input_sha256": "9c4ddcb560446b5a23f4e9b9e1e471fb867444a59e12b916df6e55550e47c340",
+      "size": [
+        512,
+        384
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_152",
+      "input": "inputs/foodseg_152/before.png",
+      "split": "evaluation",
+      "cohort": "rice",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 152,
+      "source_id": 152,
+      "input_sha256": "0aa195371b942f28453c3f718f73e17ed522ac01a9029dd367a4437668447ace",
+      "size": [
+        512,
+        352
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    }
+  ]
+}

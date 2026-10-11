@@ -1,0 +1,19 @@
+{
+  "status": "selected",
+  "action": "scoop",
+  "material": "granular",
+  "chosen": {
+    "confidence": 0.8884723782539368,
+    "pixels": 517,
+    "center": [
+      349,
+      211
+    ],
+    "radius": 12.988938206583702,
+    "score": 1.8638962253859641
+  },
+  "selection": "Automatic disk search on observed ingredient; no manual region",
+  "case": "foodseg_50",
+  "food_name": "rice",
+  "input_only": true
+}

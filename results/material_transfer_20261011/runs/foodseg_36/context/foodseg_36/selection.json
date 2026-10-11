@@ -1,0 +1,47 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": null,
+    "pixels": 1534,
+    "area_plate_fraction": 0.014243003843939759,
+    "confidence": 0.9703208804130554,
+    "crowding": 0.107981220657277,
+    "score": 1.3190913007708467,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      0.7071067811865476,
+      0.7071067811865475
+    ],
+    "cut_threshold": 574.1707063234766,
+    "parent_pixels": 77775,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 77775,
+      "area_plate_fraction": 0.7221314367421218,
+      "length_plate_width": 0.9706457925636007,
+      "confidence": 0.9703208804130554,
+      "solidity": 0.9868045422825604,
+      "crowding": 0.028354632587859425,
+      "score": 1.7947945696970153,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_36",
+  "material": "soft_solid",
+  "food_name": "dip",
+  "input_only": true
+}

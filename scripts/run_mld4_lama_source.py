@@ -43,7 +43,7 @@ class OpaqueLegacyTrainingMetadata:
 
 
 def load_model(vendor):
-    os.environ.update(CUDA_VISIBLE_DEVICES='5', OMP_NUM_THREADS='4')
+    os.environ.setdefault('OMP_NUM_THREADS', '4')
     import torch
     import yaml
     torch.set_num_threads(4)
@@ -80,7 +80,9 @@ def load_model(vendor):
     state = {k[len('generator.'):]: v for k,v in loaded['state_dict'].items() if k.startswith('generator.')}
     model.load_state_dict(state, strict=True)
     model.eval().requires_grad_(False).cuda()
-    audit = dict(torch_version=torch.__version__, physical_gpu=5, generator_kwargs=kwargs,
+    audit = dict(torch_version=torch.__version__,
+                 physical_gpu=os.environ.get('CUDA_VISIBLE_DEVICES', str(torch.cuda.current_device())),
+                 generator_kwargs=kwargs,
                  strict_generator_load=True, generator_state_entries=len(state), weights_only=True,
                  unused_training_metadata_substituted_as_inert_data=opaque_names,
                  checkpoint_sha256=sha(checkpoint), configuration_sha256=sha(vendor/'big-lama/config.yaml'),

@@ -1,0 +1,62 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": null,
+    "pixels": 542,
+    "area_plate_fraction": 0.009016802528697389,
+    "confidence": 0.867146909236908,
+    "crowding": 0.011695906432748537,
+    "score": 0.9414976024392642,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_geometry": "spoon_round_boundary",
+    "cut_center": [
+      230.9852194192726,
+      127.0
+    ],
+    "cut_radius_pixels": 17.18508737350688,
+    "parent_pixels": 13355,
+    "new_surface": "Inferred cooked interior along the round boundary cut"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 13355,
+      "area_plate_fraction": 0.2221760106471469,
+      "length_plate_width": 0.7686274509803922,
+      "confidence": 0.867146909236908,
+      "solidity": 0.9747463688781841,
+      "crowding": 0.1947449768160742,
+      "score": 1.5972289432381515,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 13337,
+      "area_plate_fraction": 0.2218765596406588,
+      "length_plate_width": 0.7686274509803922,
+      "confidence": 0.8403277397155762,
+      "solidity": 0.9758542474573791,
+      "crowding": 0.20681642137877615,
+      "score": 1.520960209325779,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_137",
+  "material": "soft_solid",
+  "food_name": "salmon",
+  "input_only": true
+}

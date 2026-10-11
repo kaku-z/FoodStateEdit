@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "dataset": "FoodSeg103",
+  "input": "RGB original photos only",
+  "development": 8,
+  "evaluation": 15,
+  "seeds": [
+    11,
+    23
+  ],
+  "selection": "Frozen deterministic cohort sampling before visual inspection; full manifest retained",
+  "target_choice": "Automatic source-only semantic plan followed by SAM geometry; actual target can differ from cohort label",
+  "alternative": "One source-only alternative food proposal if primary cannot be selected",
+  "ground_truth_after_photos": false,
+  "annotation_masks": "Reserved for dataset interpretation, never passed to runtime or selection",
+  "diagnostics": [
+    "target mask IoU",
+    "area ratio",
+    "centroid displacement",
+    "visible food-spoon gap",
+    "source occupancy for removal, not scoop"
+  ],
+  "diagnostic_caveat": "These are uncalibrated automatic observations, not visual acceptance or physical accuracy",
+  "evaluation_freeze": "Freeze code and shared parameters after development v2; log execution failures without tuning on evaluation outputs",
+  "reporting": "All inputs and both seeds including unsupported and failed cases; no best-seed filtering"
+}

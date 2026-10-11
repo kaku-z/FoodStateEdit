@@ -1,0 +1,78 @@
+{
+  "v2_development_and_evaluation": {
+    "statuses": {
+      "complete": 19,
+      "failed": 2,
+      "unsupported": 2
+    },
+    "output_images": 38,
+    "diagnostic_flags": {
+      "no_flag": 18,
+      "food_contour_drift": 12,
+      "food_scale_drift": 11,
+      "food_not_measured": 10,
+      "ingredient_identity_unconfirmed": 4,
+      "visible_support_gap": 2,
+      "possible_source_refill": 2
+    }
+  },
+  "repairs_v2_1": {
+    "statuses": {
+      "complete": 1
+    },
+    "output_images": 2,
+    "diagnostic_flags": {
+      "food_contour_drift": 2,
+      "food_scale_drift": 2
+    }
+  },
+  "action_v3": {
+    "statuses": {
+      "complete": 3
+    },
+    "output_images": 6,
+    "diagnostic_flags": {
+      "no_flag": 4,
+      "food_not_measured": 2,
+      "ingredient_identity_unconfirmed": 2,
+      "food_contour_drift": 2,
+      "food_scale_drift": 2
+    }
+  },
+  "shape_v4": {
+    "statuses": {
+      "failed": 1,
+      "complete": 4
+    },
+    "output_images": 8,
+    "diagnostic_flags": {
+      "ingredient_identity_unconfirmed": 4,
+      "no_flag": 2,
+      "food_contour_drift": 2,
+      "food_scale_drift": 2
+    }
+  },
+  "pose_v5": {
+    "statuses": {
+      "complete": 8
+    },
+    "output_images": 16,
+    "diagnostic_flags": {
+      "no_flag": 8,
+      "ingredient_identity_unconfirmed": 6,
+      "food_not_measured": 2,
+      "food_contour_drift": 2,
+      "food_scale_drift": 2,
+      "possible_source_refill": 2
+    }
+  },
+  "web_integration": {
+    "job_id": "29bda98fe9be406183c652c5d0cc5ad7",
+    "version": "material-transfer-v5",
+    "status": "complete",
+    "seconds": 808.1221749782562,
+    "outputs": 2,
+    "zip_files": 11,
+    "zip_crc_passed": true
+  }
+}

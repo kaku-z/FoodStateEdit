@@ -1,0 +1,28 @@
+[
+  {
+    "case": "f4f9974d03abf29f",
+    "seed": 11,
+    "food_iou": 0.9104258443465492,
+    "food_area_ratio": 1.0015384615384615,
+    "centroid_shift_in_bite_widths": 0.023046662178912276,
+    "support_gap_pixels": 1.0,
+    "source_ingredient_occupancy": 0.011916583912611719,
+    "ingredient_identity_observed": true,
+    "flags": [],
+    "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+    "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+  },
+  {
+    "case": "f4f9974d03abf29f",
+    "seed": 23,
+    "food_iou": 0.9132539091586002,
+    "food_area_ratio": 0.9765384615384616,
+    "centroid_shift_in_bite_widths": 0.027888869249010496,
+    "support_gap_pixels": 1.0,
+    "source_ingredient_occupancy": 0.016881827209533268,
+    "ingredient_identity_observed": true,
+    "flags": [],
+    "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+    "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": null,
+    "pixels": 4023,
+    "area_plate_fraction": 0.01400531944521807,
+    "confidence": 0.8582624197006226,
+    "crowding": 0.015665796344647518,
+    "score": 1.3146391290119521,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      0.7071067811865474,
+      -0.7071067811865477
+    ],
+    "cut_threshold": 31.81980515339444,
+    "parent_pixels": 14566,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 14566,
+      "area_plate_fraction": 0.050708795187433854,
+      "length_plate_width": 0.3599374021909233,
+      "confidence": 0.8582624197006226,
+      "solidity": 0.9359378011951424,
+      "crowding": 0.14136807817589578,
+      "score": 2.090616355115977,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_399",
+  "material": "compact_solid",
+  "food_name": "bacon",
+  "input_only": true
+}

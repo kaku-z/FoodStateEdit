@@ -1,0 +1,35 @@
+{
+  "version": "category-v1",
+  "category": "sausage",
+  "segmentation_prompt": "sausage",
+  "thickness_width_ratio": 0.34,
+  "description": "intact piece of cooked sausage retaining its source outline, browned casing, thickness and photographed texture",
+  "area_plate_range": [
+    0.0007,
+    0.055
+  ],
+  "max_length_plate_width": 0.24,
+  "headings": [
+    25,
+    35,
+    45,
+    135,
+    145,
+    155
+  ],
+  "grip_y": [
+    0.72,
+    0.9
+  ],
+  "pitch": 24,
+  "lift_plate_widths": 0.34,
+  "bowl_aspect": 1.55,
+  "seeds": [
+    11,
+    23
+  ],
+  "fusion_sigma": 0.9,
+  "food_anchor": 0.65,
+  "food_anchor_band": 10,
+  "scope": "One intact isolated sausage portion on a visible approximately planar plate; one image and one category policy, no per-image coordinates"
+}

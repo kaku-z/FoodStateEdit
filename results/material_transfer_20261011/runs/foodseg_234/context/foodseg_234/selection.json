@@ -1,0 +1,64 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": null,
+    "pixels": 5919,
+    "area_plate_fraction": 0.027021228030130108,
+    "confidence": 0.8943538069725037,
+    "crowding": 0.054959785522788206,
+    "score": 1.6491778796170617,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_geometry": "compact_sector",
+    "cut_center": [
+      255.0,
+      352.0
+    ],
+    "cut_direction": 3.4033920413889422,
+    "cut_opening_degrees": 90,
+    "parent_aspect": 1.4570095508429703,
+    "parent_pixels": 24933,
+    "new_surface": "Two inferred cut faces of a compact quarter portion; no observed interior ground truth"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 24933,
+      "area_plate_fraction": 0.11382332800730427,
+      "length_plate_width": 0.3968871595330739,
+      "confidence": 0.8943538069725037,
+      "solidity": 0.8874216970387244,
+      "crowding": 0.1443809523809524,
+      "score": 1.8656928406996558,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 24802,
+      "area_plate_fraction": 0.11322529102944533,
+      "length_plate_width": 0.3949416342412451,
+      "confidence": 0.8610672950744629,
+      "solidity": 0.8837971706517479,
+      "crowding": 0.1910368401063426,
+      "score": 1.7037638947133429,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_234",
+  "material": "compact_solid",
+  "food_name": "meatloaf",
+  "input_only": true
+}

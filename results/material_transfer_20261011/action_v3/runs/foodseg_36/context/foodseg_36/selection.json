@@ -1,0 +1,19 @@
+{
+  "status": "selected",
+  "action": "scoop",
+  "material": "soft_solid",
+  "chosen": {
+    "confidence": 0.9703208804130554,
+    "pixels": 479,
+    "center": [
+      150,
+      212
+    ],
+    "radius": 12.211179418981981,
+    "score": 2.010381454688223
+  },
+  "selection": "Automatic disk search on observed ingredient; no manual region",
+  "case": "foodseg_36",
+  "food_name": "dip",
+  "input_only": true
+}

@@ -1,0 +1,465 @@
+{
+  "status": "selected",
+  "action": "whole_instance",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": 1,
+    "pixels": 1278,
+    "area_plate_fraction": 0.006850746988726822,
+    "length_plate_width": 0.1095890410958904,
+    "confidence": 0.5181224942207336,
+    "solidity": 0.8819875776397516,
+    "crowding": 0.0,
+    "score": 1.5968201927483754,
+    "reasons": []
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 1278,
+      "area_plate_fraction": 0.006850746988726822,
+      "length_plate_width": 0.1095890410958904,
+      "confidence": 0.5181224942207336,
+      "solidity": 0.8819875776397516,
+      "crowding": 0.0,
+      "score": 1.5968201927483754,
+      "reasons": []
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 4023,
+      "area_plate_fraction": 0.021565379605358377,
+      "length_plate_width": 0.1780821917808219,
+      "confidence": 0.7249032855033875,
+      "solidity": 0.8162726996043421,
+      "crowding": 0.4018264840182648,
+      "score": 1.4398192148037385,
+      "reasons": []
+    },
+    {
+      "instance": 2,
+      "component": 1,
+      "pixels": 4806,
+      "area_plate_fraction": 0.02576266825338115,
+      "length_plate_width": 0.2700587084148728,
+      "confidence": 0.7058301568031311,
+      "solidity": 0.978021978021978,
+      "crowding": 0.30196078431372547,
+      "score": 1.7098024619259524,
+      "reasons": [
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 9449,
+      "area_plate_fraction": 0.050651571436995106,
+      "length_plate_width": 0.3013698630136986,
+      "confidence": 0.6745579838752747,
+      "solidity": 0.9103082851637765,
+      "crowding": 0.17431803060545575,
+      "score": 1.6320167970827144,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 4,
+      "component": 1,
+      "pixels": 2231,
+      "area_plate_fraction": 0.011959324359819673,
+      "length_plate_width": 0.13111545988258316,
+      "confidence": 0.4539938271045685,
+      "solidity": 0.9278436265335829,
+      "crowding": 0.06077348066298342,
+      "score": 1.5600180139324253,
+      "reasons": []
+    },
+    {
+      "instance": 5,
+      "component": 1,
+      "pixels": 2323,
+      "area_plate_fraction": 0.012452492374657597,
+      "length_plate_width": 0.1761252446183953,
+      "confidence": 0.7549059391021729,
+      "solidity": 0.9408667476711219,
+      "crowding": 0.558303886925795,
+      "score": 1.191927408040913,
+      "reasons": []
+    },
+    {
+      "instance": 6,
+      "component": 1,
+      "pixels": 15092,
+      "area_plate_fraction": 0.08090099652102128,
+      "length_plate_width": 0.35812133072407043,
+      "confidence": 0.5772918462753296,
+      "solidity": 0.7378868625629492,
+      "crowding": 0.029870708872046365,
+      "score": 1.4134809768583427,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 7,
+      "component": 1,
+      "pixels": 4516,
+      "area_plate_fraction": 0.024208116902261604,
+      "length_plate_width": 0.17416829745596868,
+      "confidence": 0.621515154838562,
+      "solidity": 0.8713100520933822,
+      "crowding": 0.5203327171903882,
+      "score": 1.0163882136229516,
+      "reasons": []
+    },
+    {
+      "instance": 8,
+      "component": 1,
+      "pixels": 1153,
+      "area_plate_fraction": 0.006180681751175294,
+      "length_plate_width": 0.1232876712328767,
+      "confidence": 0.49410688877105713,
+      "solidity": 1.0,
+      "crowding": 0.4983221476510067,
+      "score": 0.6392783745067311,
+      "reasons": []
+    },
+    {
+      "instance": 9,
+      "component": 1,
+      "pixels": 3237,
+      "area_plate_fraction": 0.01735200939163437,
+      "length_plate_width": 0.22113502935420742,
+      "confidence": 0.6099411845207214,
+      "solidity": 0.9445579223810914,
+      "crowding": 0.7180232558139535,
+      "score": 0.6857865921584128,
+      "reasons": [
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 10,
+      "component": 1,
+      "pixels": 2294,
+      "area_plate_fraction": 0.012297037239545642,
+      "length_plate_width": 0.18003913894324852,
+      "confidence": 0.7318158745765686,
+      "solidity": 0.7153102588088557,
+      "crowding": 0.5970924195223261,
+      "score": 0.8388449944100482,
+      "reasons": []
+    },
+    {
+      "instance": 11,
+      "component": 1,
+      "pixels": 4621,
+      "area_plate_fraction": 0.024770971701804888,
+      "length_plate_width": 0.24266144814090018,
+      "confidence": 0.6503964066505432,
+      "solidity": 0.9288442211055277,
+      "crowding": 0.09627059843885516,
+      "score": 1.972913778081911,
+      "reasons": [
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 12,
+      "component": 1,
+      "pixels": 14338,
+      "area_plate_fraction": 0.07685916300811046,
+      "length_plate_width": 0.3639921722113503,
+      "confidence": 0.6568960547447205,
+      "solidity": 0.9743798844716276,
+      "crowding": 0.36258278145695366,
+      "score": 1.1591337045374033,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 13,
+      "component": 1,
+      "pixels": 9940,
+      "area_plate_fraction": 0.05328358769009751,
+      "length_plate_width": 0.30919765166340507,
+      "confidence": 0.7601074576377869,
+      "solidity": 0.9108820160366552,
+      "crowding": 0.40809968847352024,
+      "score": 1.32092872828409,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 14,
+      "component": 1,
+      "pixels": 4686,
+      "area_plate_fraction": 0.025119405625331683,
+      "length_plate_width": 0.273972602739726,
+      "confidence": 0.5543885827064514,
+      "solidity": 0.7223678125481733,
+      "crowding": 0.5545774647887324,
+      "score": 0.6536175264773767,
+      "reasons": [
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 15,
+      "component": 1,
+      "pixels": 1406,
+      "area_plate_fraction": 0.007536893791979587,
+      "length_plate_width": 0.1232876712328767,
+      "confidence": 0.5990578532218933,
+      "solidity": 0.857055775678147,
+      "crowding": 0.13957055214723926,
+      "score": 1.4832537357245508,
+      "reasons": []
+    },
+    {
+      "instance": 16,
+      "component": 1,
+      "pixels": 1173,
+      "area_plate_fraction": 0.006287892189183539,
+      "length_plate_width": 0.08610567514677103,
+      "confidence": 0.7146603465080261,
+      "solidity": 0.9706247414149772,
+      "crowding": 0.5037037037037037,
+      "score": 1.0454061178055774,
+      "reasons": []
+    },
+    {
+      "instance": 17,
+      "component": 1,
+      "pixels": 2540,
+      "area_plate_fraction": 0.01361572562704705,
+      "length_plate_width": 0.15459882583170254,
+      "confidence": 0.4516173005104065,
+      "solidity": 0.9534534534534534,
+      "crowding": 0.7020262216924911,
+      "score": 0.33728355527897164,
+      "reasons": []
+    },
+    {
+      "instance": 18,
+      "component": 1,
+      "pixels": 1272,
+      "area_plate_fraction": 0.006818583857324349,
+      "length_plate_width": 0.1095890410958904,
+      "confidence": 0.47881728410720825,
+      "solidity": 0.8827203331020125,
+      "crowding": 0.009244992295839754,
+      "score": 1.4990407760806823,
+      "reasons": []
+    },
+    {
+      "instance": 19,
+      "component": 1,
+      "pixels": 4143,
+      "area_plate_fraction": 0.022208642233407846,
+      "length_plate_width": 0.1780821917808219,
+      "confidence": 0.6492146253585815,
+      "solidity": 0.8468928863450531,
+      "crowding": 0.3418241577649959,
+      "score": 1.430249052723091,
+      "reasons": []
+    },
+    {
+      "instance": 20,
+      "component": 1,
+      "pixels": 4801,
+      "area_plate_fraction": 0.02573586564387909,
+      "length_plate_width": 0.2700587084148728,
+      "confidence": 0.6245254874229431,
+      "solidity": 0.9772033380826379,
+      "crowding": 0.3045751633986928,
+      "score": 1.5414579973859437,
+      "reasons": [
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 21,
+      "component": 1,
+      "pixels": 9447,
+      "area_plate_fraction": 0.050640850393194284,
+      "length_plate_width": 0.3013698630136986,
+      "confidence": 0.5940325856208801,
+      "solidity": 0.9094584837545127,
+      "crowding": 0.17916390179163902,
+      "score": 1.4604879622963423,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 23,
+      "component": 1,
+      "pixels": 9925,
+      "area_plate_fraction": 0.05320317986159132,
+      "length_plate_width": 0.30724070450097846,
+      "confidence": 0.670478880405426,
+      "solidity": 0.911386593204775,
+      "crowding": 0.4148009950248756,
+      "score": 1.1292265961133459,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 24,
+      "component": 1,
+      "pixels": 2322,
+      "area_plate_fraction": 0.012447131852757184,
+      "length_plate_width": 0.1761252446183953,
+      "confidence": 0.6691891551017761,
+      "solidity": 0.9404617253948967,
+      "crowding": 0.558303886925795,
+      "score": 1.0199596466101224,
+      "reasons": []
+    },
+    {
+      "instance": 25,
+      "component": 1,
+      "pixels": 15059,
+      "area_plate_fraction": 0.08072409929830768,
+      "length_plate_width": 0.3561643835616438,
+      "confidence": 0.4950934648513794,
+      "solidity": 0.7373910488688669,
+      "crowding": 0.04375,
+      "score": 1.2214865129596675,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 27,
+      "component": 1,
+      "pixels": 3241,
+      "area_plate_fraction": 0.017373451479236017,
+      "length_plate_width": 0.22113502935420742,
+      "confidence": 0.5447766184806824,
+      "solidity": 0.9410569105691057,
+      "crowding": 0.7170542635658915,
+      "score": 0.554264917527064,
+      "reasons": [
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 28,
+      "component": 1,
+      "pixels": 2298,
+      "area_plate_fraction": 0.01231847932714729,
+      "length_plate_width": 0.18003913894324852,
+      "confidence": 0.6504096984863281,
+      "solidity": 0.7100262629383594,
+      "crowding": 0.5952380952380952,
+      "score": 0.6749799431433476,
+      "reasons": []
+    },
+    {
+      "instance": 29,
+      "component": 1,
+      "pixels": 4613,
+      "area_plate_fraction": 0.02472808752660159,
+      "length_plate_width": 0.24266144814090018,
+      "confidence": 0.5654193162918091,
+      "solidity": 0.9309788092835519,
+      "crowding": 0.10393013100436681,
+      "score": 1.7902949386051779,
+      "reasons": [
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 30,
+      "component": 1,
+      "pixels": 14336,
+      "area_plate_fraction": 0.07684844196430965,
+      "length_plate_width": 0.3639921722113503,
+      "confidence": 0.5827935934066772,
+      "solidity": 0.9732849044434638,
+      "crowding": 0.36378646119977986,
+      "score": 1.0074682921069325,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 31,
+      "component": 1,
+      "pixels": 4695,
+      "area_plate_fraction": 0.02516765032243539,
+      "length_plate_width": 0.273972602739726,
+      "confidence": 0.47051429748535156,
+      "solidity": 0.723253485326966,
+      "crowding": 0.5549692172383466,
+      "score": 0.4853954921423544,
+      "reasons": [
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 32,
+      "component": 1,
+      "pixels": 1417,
+      "area_plate_fraction": 0.007595859532884121,
+      "length_plate_width": 0.12524461839530332,
+      "confidence": 0.5309635996818542,
+      "solidity": 0.8549019607843137,
+      "crowding": 0.1282051282051282,
+      "score": 1.3699802118308826,
+      "reasons": []
+    },
+    {
+      "instance": 33,
+      "component": 1,
+      "pixels": 4507,
+      "area_plate_fraction": 0.024159872205157893,
+      "length_plate_width": 0.17416829745596868,
+      "confidence": 0.5512398481369019,
+      "solidity": 0.8703292459206334,
+      "crowding": 0.5248618784530387,
+      "score": 0.866396942295253,
+      "reasons": []
+    },
+    {
+      "instance": 34,
+      "component": 1,
+      "pixels": 1170,
+      "area_plate_fraction": 0.006271810623482302,
+      "length_plate_width": 0.08610567514677103,
+      "confidence": 0.6345659494400024,
+      "solidity": 0.968944099378882,
+      "crowding": 0.5055555555555555,
+      "score": 0.8790647316712289,
+      "reasons": []
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_261",
+  "material": "compact_solid",
+  "food_name": "roasted potato",
+  "input_only": true
+}

@@ -1,0 +1,36 @@
+{
+  "stages": [
+    {
+      "stage": "generate",
+      "seconds": 45.95854472974315
+    },
+    {
+      "stage": "detail",
+      "seconds": 176.56078211497515
+    },
+    {
+      "stage": "layers",
+      "seconds": 33.759741763118654
+    },
+    {
+      "stage": "exposure",
+      "seconds": 1.5014468682929873
+    },
+    {
+      "stage": "harmonize",
+      "seconds": 86.14919524686411
+    }
+  ],
+  "seconds": 343.92980047268793,
+  "model_loads": [
+    {
+      "seconds": 26.46674902085215,
+      "key": [
+        "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+        "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+        true
+      ]
+    }
+  ],
+  "cache_entries": 1
+}

@@ -1,0 +1,1241 @@
+{
+  "development": [
+    {
+      "root": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/algorithm_v7/f4f9974d03abf29f",
+      "baseline": "/host/space0/guo-z/tf-ufi/web_demo/d3d6e0e9897542f6823c22e2caeed9cd",
+      "case": "f4f9974d03abf29f",
+      "gpu": 0,
+      "pid": 1320056,
+      "started_at": 1791722951.3015652,
+      "action": "scoop",
+      "quality": [
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 11,
+          "food_iou": 0.9165134240529607,
+          "food_area_ratio": 1.0042307692307693,
+          "centroid_shift_in_bite_widths": 0.019890566415538415,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.014895729890764648,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 23,
+          "food_iou": 0.9129943502824859,
+          "food_area_ratio": 0.9534615384615385,
+          "centroid_shift_in_bite_widths": 0.011863183623476293,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.014895729890764648,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "baseline_quality": [
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 11,
+          "food_iou": 0.9092904169714704,
+          "food_area_ratio": 1.0076923076923077,
+          "centroid_shift_in_bite_widths": 0.02620977627352941,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0019860973187686196,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 23,
+          "food_iou": 0.9229902329075883,
+          "food_area_ratio": 0.9688461538461538,
+          "centroid_shift_in_bite_widths": 0.02430556666417176,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.044687189672293945,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "runtime": {
+        "stages": [
+          {
+            "stage": "generate",
+            "seconds": 48.079489565920085
+          },
+          {
+            "stage": "detail",
+            "seconds": 181.15428488515317
+          },
+          {
+            "stage": "layers",
+            "seconds": 34.117012883070856
+          },
+          {
+            "stage": "exposure",
+            "seconds": 58.87538857711479
+          },
+          {
+            "stage": "harmonize",
+            "seconds": 84.16632183501497
+          }
+        ],
+        "seconds": 406.39264460420236,
+        "model_loads": [
+          {
+            "seconds": 29.153859950602055,
+            "key": [
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+              true
+            ]
+          }
+        ],
+        "cache_entries": 1
+      },
+      "calls": [
+        {
+          "path": "cases/f4f9974d03abf29f/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 24,
+          "seconds": 12.474133158568293
+        },
+        {
+          "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 32,
+          "seconds": 87.53733630105853
+        },
+        {
+          "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 32,
+          "seconds": 88.39042600011453
+        },
+        {
+          "path": "empty_detail/f4f9974d03abf29f/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 20,
+          "seconds": 27.173656409140676
+        },
+        {
+          "path": "source_exposure/f4f9974d03abf29f/qwen_source_exposure/sigma0.85_seed11/result.json",
+          "steps": 28,
+          "seconds": 54.562023859936744
+        },
+        {
+          "path": "joint_detail/f4f9974d03abf29f_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 24,
+          "seconds": 40.4177334420383
+        },
+        {
+          "path": "joint_detail/f4f9974d03abf29f_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 24,
+          "seconds": 40.45382530009374
+        }
+      ],
+      "baseline_calls": [
+        {
+          "path": "cases/f4f9974d03abf29f/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 40,
+          "seconds": 20.44547900184989
+        },
+        {
+          "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 108.03954322682694
+        },
+        {
+          "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 108.51636361377314
+        },
+        {
+          "path": "empty_detail/f4f9974d03abf29f/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 51.989495056681335
+        },
+        {
+          "path": "empty_detail/f4f9974d03abf29f/qwen_empty/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 52.53442135779187
+        },
+        {
+          "path": "source_exposure/f4f9974d03abf29f/qwen_source_exposure/sigma0.85_seed11/result.json",
+          "steps": 40,
+          "seconds": 75.71460096072406
+        },
+        {
+          "path": "source_exposure/f4f9974d03abf29f/qwen_source_exposure/sigma0.85_seed23/result.json",
+          "steps": 40,
+          "seconds": 76.30622029630467
+        },
+        {
+          "path": "joint_detail/f4f9974d03abf29f_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 40,
+          "seconds": 66.08456724509597
+        },
+        {
+          "path": "joint_detail/f4f9974d03abf29f_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 40,
+          "seconds": 65.07168903620914
+        }
+      ],
+      "diffusion_updates": 184,
+      "baseline_diffusion_updates": 360
+    },
+    {
+      "root": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/algorithm_v7/foodseg_399",
+      "baseline": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/pose_v5/runs/foodseg_399",
+      "case": "foodseg_399",
+      "gpu": 1,
+      "pid": 1320074,
+      "started_at": 1791722955.606065,
+      "action": "edge_cut",
+      "quality": [
+        {
+          "case": "foodseg_399",
+          "seed": 11,
+          "food_iou": 0.8505595786701777,
+          "food_area_ratio": 0.9823695345557123,
+          "centroid_shift_in_bite_widths": 0.025210716535741178,
+          "support_gap_pixels": 0.0,
+          "source_ingredient_occupancy": 0.08873974645786727,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_399",
+          "seed": 23,
+          "food_iou": 0.7848024316109422,
+          "food_area_ratio": 1.0705218617771508,
+          "centroid_shift_in_bite_widths": 0.10621751289694803,
+          "support_gap_pixels": 0.0,
+          "source_ingredient_occupancy": 0.08923688789460602,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "baseline_quality": [
+        {
+          "case": "foodseg_399",
+          "seed": 11,
+          "food_iou": 0.8512888301387971,
+          "food_area_ratio": 0.9753173483779972,
+          "centroid_shift_in_bite_widths": 0.03165219055761542,
+          "support_gap_pixels": 0.0,
+          "source_ingredient_occupancy": 0.08873974645786727,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_399",
+          "seed": 23,
+          "food_iou": 0.7702702702702703,
+          "food_area_ratio": 1.0324400564174894,
+          "centroid_shift_in_bite_widths": 0.11337859965741244,
+          "support_gap_pixels": 0.0,
+          "source_ingredient_occupancy": 0.08973402933134476,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "runtime": {
+        "stages": [
+          {
+            "stage": "generate",
+            "seconds": 55.44798071309924
+          },
+          {
+            "stage": "detail",
+            "seconds": 177.84272571792826
+          },
+          {
+            "stage": "layers",
+            "seconds": 34.70881891576573
+          },
+          {
+            "stage": "exposure",
+            "seconds": 2.8305695760063827
+          },
+          {
+            "stage": "harmonize",
+            "seconds": 108.98621522076428
+          }
+        ],
+        "seconds": 379.8164025438018,
+        "model_loads": [
+          {
+            "seconds": 26.593548231292516,
+            "key": [
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+              true
+            ]
+          }
+        ],
+        "cache_entries": 1
+      },
+      "calls": [
+        {
+          "path": "cases/foodseg_399/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 24,
+          "seconds": 22.468255922198296
+        },
+        {
+          "path": "detail/foodseg_399/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 32,
+          "seconds": 85.76862489804626
+        },
+        {
+          "path": "detail/foodseg_399/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 32,
+          "seconds": 86.09390956303105
+        },
+        {
+          "path": "empty_detail/foodseg_399/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 20,
+          "seconds": 26.88389389682561
+        },
+        {
+          "path": "joint_detail/foodseg_399_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 24,
+          "seconds": 52.72019629506394
+        },
+        {
+          "path": "joint_detail/foodseg_399_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 24,
+          "seconds": 52.77881400473416
+        }
+      ],
+      "baseline_calls": [
+        {
+          "path": "cases/foodseg_399/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 40,
+          "seconds": 37.07970325183123
+        },
+        {
+          "path": "detail/foodseg_399/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 105.4753875429742
+        },
+        {
+          "path": "detail/foodseg_399/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 105.28585123596713
+        },
+        {
+          "path": "empty_detail/foodseg_399/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 52.109094399027526
+        },
+        {
+          "path": "empty_detail/foodseg_399/qwen_empty/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 52.138082234188914
+        },
+        {
+          "path": "joint_detail/foodseg_399_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 40,
+          "seconds": 85.14801452122629
+        },
+        {
+          "path": "joint_detail/foodseg_399_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 40,
+          "seconds": 85.2513837357983
+        }
+      ],
+      "diffusion_updates": 156,
+      "baseline_diffusion_updates": 280
+    },
+    {
+      "root": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/algorithm_v7/foodseg_164",
+      "baseline": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/pose_v5/runs/foodseg_164",
+      "case": "foodseg_164",
+      "gpu": 2,
+      "pid": 1320093,
+      "started_at": 1791722959.4277506,
+      "action": "edge_cut",
+      "quality": [
+        {
+          "case": "foodseg_164",
+          "seed": 11,
+          "food_iou": 0.8306472243540547,
+          "food_area_ratio": 0.8452810727178959,
+          "centroid_shift_in_bite_widths": 0.02152254236795872,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_164",
+          "seed": 23,
+          "food_iou": 0.8778457772337821,
+          "food_area_ratio": 0.9780814853017019,
+          "centroid_shift_in_bite_widths": 0.04442948874307052,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "baseline_quality": [
+        {
+          "case": "foodseg_164",
+          "seed": 11,
+          "food_iou": 0.8374233128834356,
+          "food_area_ratio": 0.8535327488396081,
+          "centroid_shift_in_bite_widths": 0.0211970720957602,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_164",
+          "seed": 23,
+          "food_iou": 0.8793634496919918,
+          "food_area_ratio": 0.8880866425992779,
+          "centroid_shift_in_bite_widths": 0.011464803782293207,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "runtime": {
+        "stages": [
+          {
+            "stage": "generate",
+            "seconds": 43.163404068909585
+          },
+          {
+            "stage": "detail",
+            "seconds": 172.1606272100471
+          },
+          {
+            "stage": "layers",
+            "seconds": 34.46901700133458
+          },
+          {
+            "stage": "exposure",
+            "seconds": 1.3946305299177766
+          },
+          {
+            "stage": "harmonize",
+            "seconds": 79.40882036881521
+          }
+        ],
+        "seconds": 330.59662529686466,
+        "model_loads": [
+          {
+            "seconds": 27.42611136427149,
+            "key": [
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+              true
+            ]
+          }
+        ],
+        "cache_entries": 1
+      },
+      "calls": [
+        {
+          "path": "cases/foodseg_164/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 24,
+          "seconds": 10.03769503813237
+        },
+        {
+          "path": "detail/foodseg_164/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 32,
+          "seconds": 83.26742584770545
+        },
+        {
+          "path": "detail/foodseg_164/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 32,
+          "seconds": 84.0187542391941
+        },
+        {
+          "path": "empty_detail/foodseg_164/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 20,
+          "seconds": 27.10158299189061
+        },
+        {
+          "path": "joint_detail/foodseg_164_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 24,
+          "seconds": 38.0070810620673
+        },
+        {
+          "path": "joint_detail/foodseg_164_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 24,
+          "seconds": 38.08586602518335
+        }
+      ],
+      "baseline_calls": [
+        {
+          "path": "cases/foodseg_164/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 40,
+          "seconds": 16.738401127047837
+        },
+        {
+          "path": "detail/foodseg_164/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 104.19977691536769
+        },
+        {
+          "path": "detail/foodseg_164/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 104.70346109522507
+        },
+        {
+          "path": "empty_detail/foodseg_164/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 53.38894233899191
+        },
+        {
+          "path": "empty_detail/foodseg_164/qwen_empty/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 53.5934289409779
+        },
+        {
+          "path": "joint_detail/foodseg_164_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 40,
+          "seconds": 62.59077800763771
+        },
+        {
+          "path": "joint_detail/foodseg_164_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 40,
+          "seconds": 62.63460131827742
+        }
+      ],
+      "diffusion_updates": 156,
+      "baseline_diffusion_updates": 280
+    },
+    {
+      "root": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/algorithm_v7/foodseg_487",
+      "baseline": "/host/space0/guo-z/tf-ufi/material_transfer_20261011/pose_v5/runs/foodseg_487",
+      "case": "foodseg_487",
+      "gpu": 3,
+      "pid": 1320356,
+      "started_at": 1791723032.9507387,
+      "action": "whole_instance",
+      "quality": [
+        {
+          "case": "foodseg_487",
+          "seed": 11,
+          "food_iou": 0.9452807848443843,
+          "food_area_ratio": 0.9489069649211997,
+          "centroid_shift_in_bite_widths": 0.007292174743813332,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_487",
+          "seed": 23,
+          "food_iou": 0.9225232853513972,
+          "food_area_ratio": 0.9238264700898153,
+          "centroid_shift_in_bite_widths": 0.013068976755105252,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "baseline_quality": [
+        {
+          "case": "foodseg_487",
+          "seed": 11,
+          "food_iou": 0.9405982187867585,
+          "food_area_ratio": 0.9570411794611083,
+          "centroid_shift_in_bite_widths": 0.01076901206449404,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "foodseg_487",
+          "seed": 23,
+          "food_iou": 0.9195869307601151,
+          "food_area_ratio": 0.9215387222504661,
+          "centroid_shift_in_bite_widths": 0.01156793057835889,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.0,
+          "ingredient_identity_observed": false,
+          "flags": [
+            "ingredient_identity_unconfirmed"
+          ],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "runtime": {
+        "stages": [
+          {
+            "stage": "generate",
+            "seconds": 45.95854472974315
+          },
+          {
+            "stage": "detail",
+            "seconds": 176.56078211497515
+          },
+          {
+            "stage": "layers",
+            "seconds": 33.759741763118654
+          },
+          {
+            "stage": "exposure",
+            "seconds": 1.5014468682929873
+          },
+          {
+            "stage": "harmonize",
+            "seconds": 86.14919524686411
+          }
+        ],
+        "seconds": 343.92980047268793,
+        "model_loads": [
+          {
+            "seconds": 26.46674902085215,
+            "key": [
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_runtime/vendor",
+              "/mnt/tmp/guo-z_first_bite_structure_20260930_models",
+              true
+            ]
+          }
+        ],
+        "cache_entries": 1
+      },
+      "calls": [
+        {
+          "path": "cases/foodseg_487/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 24,
+          "seconds": 13.729791137389839
+        },
+        {
+          "path": "detail/foodseg_487/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 32,
+          "seconds": 85.22485413309187
+        },
+        {
+          "path": "detail/foodseg_487/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 32,
+          "seconds": 85.68343986338004
+        },
+        {
+          "path": "empty_detail/foodseg_487/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 20,
+          "seconds": 26.89126894203946
+        },
+        {
+          "path": "joint_detail/foodseg_487_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 24,
+          "seconds": 41.39868695894256
+        },
+        {
+          "path": "joint_detail/foodseg_487_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 24,
+          "seconds": 41.596084588672966
+        }
+      ],
+      "baseline_calls": [
+        {
+          "path": "cases/foodseg_487/qwen_category/sigma0.9_seed11/result.json",
+          "steps": 40,
+          "seconds": 22.73987022554502
+        },
+        {
+          "path": "detail/foodseg_487/qwen_surface/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 105.9084433647804
+        },
+        {
+          "path": "detail/foodseg_487/qwen_surface/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 105.81162157282233
+        },
+        {
+          "path": "empty_detail/foodseg_487/qwen_empty/sigma0.95_seed11/result.json",
+          "steps": 40,
+          "seconds": 52.51637175818905
+        },
+        {
+          "path": "empty_detail/foodseg_487/qwen_empty/sigma0.95_seed23/result.json",
+          "steps": 40,
+          "seconds": 52.64392846589908
+        },
+        {
+          "path": "joint_detail/foodseg_487_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+          "steps": 40,
+          "seconds": 67.88671553693712
+        },
+        {
+          "path": "joint_detail/foodseg_487_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+          "steps": 40,
+          "seconds": 68.02807206707075
+        }
+      ],
+      "diffusion_updates": 156,
+      "baseline_diffusion_updates": 280
+    }
+  ],
+  "web": {
+    "remote": {
+      "status": "complete",
+      "stage": "complete",
+      "completed_stages": [
+        "plan",
+        "observe",
+        "geometry",
+        "finish",
+        "generate",
+        "detail",
+        "layers",
+        "exposure",
+        "harmonize",
+        "measure"
+      ],
+      "started_at": 1791723098.888768,
+      "pid": 1320509,
+      "gpu": 4,
+      "updated_at": 1791723390.0154583,
+      "elapsed_seconds": 291,
+      "case": "f4f9974d03abf29f",
+      "stage_started_at": 1791723370.8624568,
+      "food_name": "couscous",
+      "material": "granular",
+      "gpus": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "execution": "parallel-v6",
+      "inference_profile": "balanced",
+      "active_stages": [],
+      "quality": [
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 11,
+          "food_iou": 0.9104258443465492,
+          "food_area_ratio": 1.0015384615384615,
+          "centroid_shift_in_bite_widths": 0.023046662178912276,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.011916583912611719,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 23,
+          "food_iou": 0.9132539091586002,
+          "food_area_ratio": 0.9765384615384616,
+          "centroid_shift_in_bite_widths": 0.027888869249010496,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.016881827209533268,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "quality_status": "geometry_measured",
+      "finished_at": 1791723389.8737605
+    },
+    "runtime": {
+      "seconds": 196.16883041663095,
+      "gpus": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "model_loads": [
+        {
+          "gpu": "4",
+          "seconds": 32.635510527994484
+        },
+        {
+          "gpu": "5",
+          "seconds": 33.18927783239633
+        },
+        {
+          "gpu": "6",
+          "seconds": 32.57565743289888
+        },
+        {
+          "gpu": "7",
+          "seconds": 32.053620455320925
+        }
+      ],
+      "batches": [
+        {
+          "stages": [
+            "generate"
+          ],
+          "seconds": 46.861345233395696
+        },
+        {
+          "stages": [
+            "detail",
+            "layers",
+            "exposure"
+          ],
+          "seconds": 101.81028742808849
+        },
+        {
+          "stages": [
+            "harmonize"
+          ],
+          "seconds": 42.652046501170844
+        }
+      ],
+      "tasks": [
+        {
+          "stage": "generate",
+          "gpu": "4",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/cases",
+            "--cases",
+            "f4f9974d03abf29f",
+            "--seeds",
+            "11",
+            "--region",
+            "foreground",
+            "--food-anchor",
+            "0.65",
+            "--food-anchor-band",
+            "10",
+            "--food-anchor-surface",
+            "observed",
+            "--observed-context",
+            "--sigmas",
+            "0.9",
+            "--output-name",
+            "qwen_category",
+            "--steps",
+            "24"
+          ],
+          "inference_seconds": 13.20633530896157,
+          "wall_seconds": 45.75978767732158
+        },
+        {
+          "stage": "layers",
+          "gpu": "7",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/empty_detail",
+            "--cases",
+            "f4f9974d03abf29f",
+            "--seeds",
+            "11",
+            "--region",
+            "foreground",
+            "--sigmas",
+            "0.95",
+            "--projection",
+            "0",
+            "--control-scale",
+            "0.85",
+            "--food-anchor",
+            "0",
+            "--output-name",
+            "qwen_empty",
+            "--steps",
+            "20"
+          ],
+          "inference_seconds": 26.902327422983944,
+          "wall_seconds": 26.90276431804523
+        },
+        {
+          "stage": "exposure",
+          "gpu": "4",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/source_exposure",
+            "--cases",
+            "f4f9974d03abf29f",
+            "--seeds",
+            "11",
+            "--region",
+            "all",
+            "--sigmas",
+            "0.85",
+            "--projection",
+            "0.5",
+            "--control-scale",
+            "0",
+            "--food-anchor",
+            "0",
+            "--output-name",
+            "qwen_source_exposure",
+            "--steps",
+            "28"
+          ],
+          "inference_seconds": 54.476834441069514,
+          "wall_seconds": 54.47710040723905
+        },
+        {
+          "stage": "detail",
+          "gpu": "5",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/detail",
+            "--cases",
+            "f4f9974d03abf29f",
+            "--seeds",
+            "11",
+            "--region",
+            "foreground",
+            "--sigmas",
+            "0.95",
+            "--projection",
+            "0",
+            "--control-scale",
+            "0.85",
+            "--food-anchor",
+            "0",
+            "--food-anchor-band",
+            "0",
+            "--output-name",
+            "qwen_surface",
+            "--reference-resolution",
+            "512",
+            "--contour-context",
+            "0",
+            "--rgb-layout",
+            "0.8",
+            "--cut-material-weight",
+            "0.18",
+            "--source-reference",
+            "--fidelity-prompt",
+            "--steps",
+            "32"
+          ],
+          "inference_seconds": 87.44162272103131,
+          "wall_seconds": 87.44227640191093
+        },
+        {
+          "stage": "detail",
+          "gpu": "6",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/detail",
+            "--cases",
+            "f4f9974d03abf29f",
+            "--seeds",
+            "23",
+            "--region",
+            "foreground",
+            "--sigmas",
+            "0.95",
+            "--projection",
+            "0",
+            "--control-scale",
+            "0.85",
+            "--food-anchor",
+            "0",
+            "--food-anchor-band",
+            "0",
+            "--output-name",
+            "qwen_surface",
+            "--reference-resolution",
+            "512",
+            "--contour-context",
+            "0",
+            "--rgb-layout",
+            "0.8",
+            "--cut-material-weight",
+            "0.18",
+            "--source-reference",
+            "--fidelity-prompt",
+            "--steps",
+            "32"
+          ],
+          "inference_seconds": 87.61658798810095,
+          "wall_seconds": 87.61713081086054
+        },
+        {
+          "stage": "harmonize",
+          "gpu": "7",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/joint_detail",
+            "--cases",
+            "f4f9974d03abf29f_seed11",
+            "--seed-from-metadata",
+            "--sigmas",
+            "0.65",
+            "--region",
+            "all",
+            "--projection",
+            "0.1",
+            "--control-scale",
+            "0.55",
+            "--food-anchor",
+            "0.18",
+            "--food-anchor-surface",
+            "all",
+            "--food-anchor-band",
+            "4",
+            "--rgb-layout",
+            "0.8",
+            "--scene-style-reference",
+            "--output-name",
+            "qwen_joint_guarded",
+            "--steps",
+            "24"
+          ],
+          "inference_seconds": 39.63008663197979,
+          "wall_seconds": 39.6302893999964
+        },
+        {
+          "stage": "harmonize",
+          "gpu": "4",
+          "args": [
+            "--root",
+            "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5/joint_detail",
+            "--cases",
+            "f4f9974d03abf29f_seed23",
+            "--seed-from-metadata",
+            "--sigmas",
+            "0.65",
+            "--region",
+            "all",
+            "--projection",
+            "0.1",
+            "--control-scale",
+            "0.55",
+            "--food-anchor",
+            "0.18",
+            "--food-anchor-surface",
+            "all",
+            "--food-anchor-band",
+            "4",
+            "--rgb-layout",
+            "0.8",
+            "--scene-style-reference",
+            "--output-name",
+            "qwen_joint_guarded",
+            "--steps",
+            "24"
+          ],
+          "inference_seconds": 40.09506905917078,
+          "wall_seconds": 40.09530503582209
+        }
+      ],
+      "recipe": {
+        "generate": 24,
+        "detail": 32,
+        "layers": 20,
+        "exposure": 28,
+        "harmonize": 24
+      }
+    },
+    "calls": [
+      {
+        "path": "cases/f4f9974d03abf29f/qwen_category/sigma0.9_seed11/result.json",
+        "steps": 24,
+        "seconds": 12.559936818666756
+      },
+      {
+        "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed11/result.json",
+        "steps": 32,
+        "seconds": 86.79858951596543
+      },
+      {
+        "path": "detail/f4f9974d03abf29f/qwen_surface/sigma0.95_seed23/result.json",
+        "steps": 32,
+        "seconds": 86.91781845269725
+      },
+      {
+        "path": "empty_detail/f4f9974d03abf29f/qwen_empty/sigma0.95_seed11/result.json",
+        "steps": 20,
+        "seconds": 26.324583113193512
+      },
+      {
+        "path": "source_exposure/f4f9974d03abf29f/qwen_source_exposure/sigma0.85_seed11/result.json",
+        "steps": 28,
+        "seconds": 54.092914503999054
+      },
+      {
+        "path": "joint_detail/f4f9974d03abf29f_seed11/qwen_joint_guarded/sigma0.65_seed11/result.json",
+        "steps": 24,
+        "seconds": 39.35195965319872
+      },
+      {
+        "path": "joint_detail/f4f9974d03abf29f_seed23/qwen_joint_guarded/sigma0.65_seed23/result.json",
+        "steps": 24,
+        "seconds": 39.7478033718653
+      }
+    ],
+    "local": {
+      "id": "90d336a5c98b49c49dc08c967fa82ef5",
+      "name": "v7-couscous-full-upload.png",
+      "status": "complete",
+      "stage": "complete",
+      "created_at": 1791723093.8578415,
+      "completed_stages": [
+        "plan",
+        "observe",
+        "geometry",
+        "finish",
+        "generate",
+        "detail",
+        "layers",
+        "exposure",
+        "harmonize",
+        "measure"
+      ],
+      "size": [
+        512,
+        352
+      ],
+      "remote_started": true,
+      "mode": "material",
+      "profile": "balanced",
+      "updated_at": 1791723399.507852,
+      "connection_issue": null,
+      "remote_root": "/host/space0/guo-z/tf-ufi/web_demo/90d336a5c98b49c49dc08c967fa82ef5",
+      "started_at": 1791723098.888768,
+      "pid": 1320509,
+      "gpu": 4,
+      "elapsed_seconds": 291,
+      "case": "f4f9974d03abf29f",
+      "stage_started_at": 1791723370.8624568,
+      "food_name": "couscous",
+      "material": "granular",
+      "gpus": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "execution": "parallel-v6",
+      "inference_profile": "balanced",
+      "active_stages": [],
+      "quality": [
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 11,
+          "food_iou": 0.9104258443465492,
+          "food_area_ratio": 1.0015384615384615,
+          "centroid_shift_in_bite_widths": 0.023046662178912276,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.011916583912611719,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        },
+        {
+          "case": "f4f9974d03abf29f",
+          "seed": 23,
+          "food_iou": 0.9132539091586002,
+          "food_area_ratio": 0.9765384615384616,
+          "centroid_shift_in_bite_widths": 0.027888869249010496,
+          "support_gap_pixels": 1.0,
+          "source_ingredient_occupancy": 0.016881827209533268,
+          "ingredient_identity_observed": true,
+          "flags": [],
+          "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+          "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+        }
+      ],
+      "quality_status": "geometry_measured",
+      "finished_at": 1791723399.5073404,
+      "algorithm_version": "material-transfer-v7",
+      "before": "/api/jobs/90d336a5c98b49c49dc08c967fa82ef5/files/before.png",
+      "outputs": [
+        {
+          "seed": 11,
+          "url": "/api/jobs/90d336a5c98b49c49dc08c967fa82ef5/files/result_11.png"
+        },
+        {
+          "seed": 23,
+          "url": "/api/jobs/90d336a5c98b49c49dc08c967fa82ef5/files/result_23.png"
+        }
+      ]
+    }
+  },
+  "v6_seconds": {
+    "submit_to_download": 427.4544003009796,
+    "server_start_to_download": 421.9687376022339,
+    "remote": 409.3569595813751,
+    "appearance": 259.6003322782926
+  },
+  "v5_seconds": {
+    "submit_to_download": 820.2467584609985,
+    "server_start_to_download": 808.1221749782562,
+    "remote": 774.2899143695831,
+    "appearance": 680.5916483970359
+  },
+  "v7_seconds": {
+    "submit_to_download": 305.64949893951416,
+    "remote": 290.9849925041199,
+    "appearance": 196.16883041663095
+  },
+  "latency_reduction_from_v6": 0.28495414078250236,
+  "scope": "Four previously inspected development photos, eight outputs. Development runs reuse prepared geometry; only the web task reruns the entire RGB pipeline. Single-run latency observations under changing server load, not a general quality or latency guarantee.",
+  "download": {
+    "files": 11,
+    "crc_error": null
+  },
+  "production_repeat": {
+    "job_id": "e00f647cf9284ac2a316d712e6a9424a",
+    "status": "complete",
+    "submit_to_download_seconds": 309.10796213150024,
+    "gpus": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "profile": "balanced",
+    "same_normalized_input": true
+  }
+}

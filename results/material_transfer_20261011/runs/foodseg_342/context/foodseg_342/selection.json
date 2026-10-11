@@ -1,0 +1,8 @@
+{
+  "status": "outside_scope",
+  "reason": "No visible dish support",
+  "case": "foodseg_342",
+  "material": "strands",
+  "food_name": "pasta",
+  "input_only": true
+}

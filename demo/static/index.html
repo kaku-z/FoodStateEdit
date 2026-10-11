@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243d37"><title>First Bite · FoodState</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><a class="brand" href="/"><span class="brand-mark">f<span>·</span></span> FoodState <span class="lab">INTERACTIVE LAB</span></a><div class="server" id="server"><i></i><span>正在连接推理服务器</span></div></header>
+<main>
+  <div class="intro"><div><div class="eyebrow">PHOTO → FIRST BITE</div><h1>把第一口，<span>托起来。</span></h1><p>从一张真实照片出发，生成食物被勺子托起、离开盘面的瞬间。</p></div><span class="scope">按食物材质处理 <small>实验 Demo</small></span></div>
+  <div class="workspace">
+    <aside class="controls">
+      <section class="input-card"><div class="section-label"><span>01</span><h2>放入一张照片</h2></div>
+        <label class="dropzone" id="dropzone" for="file"><input id="file" type="file" aria-label="上传原始照片" accept="image/jpeg,image/png,image/webp"><div id="drop-prompt"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="7" width="30" height="26" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="m8 28 9-9 6 6 5-5 5 5M27 13h.02" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><strong>点击上传，或拖放图片</strong><small>JPG / PNG / WebP · 最大 20 MB</small></div><img id="input-preview" hidden alt="待处理的原始图片"><span class="change-photo">换一张照片 ↗</span></label>
+        <div class="file-info" id="file-info">建议选择食物和盘面清晰的照片</div>
+        <label class="file-info" for="algorithm-mode">处理方式</label><select id="algorithm-mode" aria-label="选择处理方式"><option value="material">自动识别材质 · 新实验流程</option><option value="legacy">香肠 / 肉饼 · 原流程</option></select>
+        <label class="file-info" for="inference-profile">生成设置</label><select id="inference-profile" aria-label="选择生成设置"><option value="balanced">标准 · 更快</option><option value="full">完整采样 · 更慢</option></select>
+        <button class="primary" id="generate" disabled><span>生成第一口</span><span aria-hidden="true">↗</span></button>
+        <p class="helper">输出 2 张候选，保留原分辨率。<br>标准模式按阶段分配计算；完整采样保留每阶段 40 步。</p>
+        <div id="message" role="alert" hidden></div>
+      </section>
+      <section class="process-card"><div class="section-label"><span>02</span><h2>处理进度</h2><span class="elapsed" id="elapsed"></span></div><div id="process-title" role="status" aria-live="polite">等待上传</div><div class="progress-track" id="stage-progress" role="progressbar" aria-label="已完成阶段数" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progress-bar"></div></div><div id="progress-note">完成后可拖动滑块对比，并下载原图与结果。</div><ol id="stages"></ol><a id="log-link" hidden target="_blank" rel="noopener">查看运行日志 ↗</a></section>
+    </aside>
+    <section class="result-card"><div class="result-toolbar"><div><div class="eyebrow">VISUAL WORKSPACE</div><h2 id="result-title">第一口预览</h2></div><div class="badge" id="result-badge">预计算示例</div></div>
+      <div class="view-tools"><div class="segmented" aria-label="查看方式"><button id="mode-slider" class="active">滑动对比</button><button id="mode-pair">并排查看</button></div><div class="seeds" id="seed-buttons"><button data-seed="11" class="active">结果 1</button><button data-seed="23">结果 2</button></div></div>
+      <div class="viewer" id="viewer"><div id="slider-view"><div class="compare" id="compare"><img id="after-image" alt="生成结果"><div class="before-clip" id="before-clip"><img id="before-image" alt="原始照片"></div><span class="image-label original">原图</span><span class="image-label edited">生成结果</span><div class="divider" id="divider"><span>‹ ›</span></div><input type="range" min="0" max="100" value="25" id="compare-range" aria-label="调整原图与结果的显示比例"></div><div class="viewer-hint">左右拖动，观察食物位置、盘面与光影的变化</div></div>
+      <div id="pair-view" hidden><figure><img id="pair-before" alt="原图"><figcaption>原始照片</figcaption></figure><figure><img id="pair-after" alt="结果"><figcaption>生成结果</figcaption></figure></div>
+      <div id="pending-view" hidden><img id="pending-image" alt="正在处理的原图"><div class="pending-caption"><span class="spinner"></span><span id="pending-caption">正在处理原图</span></div></div></div>
+      <div class="result-footer"><p id="result-caption">预计算示例可以即时查看；上传新照片后将真实运行生成流程。</p><div class="downloads"><a id="download-image" class="secondary" download="first-bite.png">下载结果 ↓</a><a id="download-all" class="secondary" hidden>下载全部 ↓</a></div></div>
+      <details id="quality-panel" hidden><summary>这个结果的测量信息</summary><div id="quality-details"></div><p>这是图像分割得到的诊断，不能证明食物身份、三维接触或视觉真实感。</p></details>
+    </section>
+  </div>
+  <p class="attribution"><a href="/experiments/" target="_blank" rel="noopener">查看跨品类实验：原图、几何、两个结果与失败记录 ↗</a></p>
+  <p class="attribution"><a href="/experiments/algorithm_v7/" target="_blank" rel="noopener">查看采样优化对照：完整采样与标准模式 ↗</a></p>
+  <section class="examples-section"><div class="section-heading"><div><div class="eyebrow">TRY AN EXAMPLE</div><h2>先看看不同盘中的第一口</h2></div><p>21 张真实输入 · 已有实验结果 <span>点击可查看或重新生成</span></p></div><div class="examples" id="examples"></div><p class="attribution">示例图片：Nutrition5k · CC BY 4.0。示例已参与开发，不代表独立测试表现。</p></section>
+  <section class="history-section" id="history-section" hidden><div class="section-heading"><h2>你的生成记录</h2><button id="refresh-history" class="text-button">刷新 ↻</button></div><div class="history" id="history"></div></section>
+  <details class="about"><summary>这个 Demo 做了什么？<span>＋</span></summary><div><p>自动识别食物与盘面，按材质选择取口方式，在三维空间内确定勺子的倾斜姿态与承托关系，再生成食物表面、勺面和光照。整块取走、切取和舀取分别构造露出盘面、切口或局部下凹。</p><p>新流程先识别食物与材质，再选择完整取走、边缘切取或舀取，使用 SAM3、MoGe、Big-LaMa、Qwen-Image 2.1 与深度控制生成。已接入块状、软质、颗粒和面条分支，液体尚不支持。这是跨品类实验流程，不是已验证的通用算法。内部和背面仍由模型推断；输出会测量轮廓漂移与承托间隙，测量正常也不等于视觉合格。可切回原香肠流程对比。</p><p>图片在本机接收并发送到 gp40 计算，任务记录与结果保存在本机和服务器。页面关闭不影响已启动任务，重新打开后可在生成记录中继续查看。大图最长边缩至 1024 像素，尺寸对齐模型要求。</p></div></details>
+</main><footer><span>FoodState / First Bite</span><span>One photo. A new moment.</span></footer>
+<script src="/static/app.js"></script></body></html>

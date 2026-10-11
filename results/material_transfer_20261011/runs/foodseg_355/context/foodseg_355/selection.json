@@ -1,0 +1,66 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": null,
+    "pixels": 2659,
+    "area_plate_fraction": 0.02708677138724202,
+    "confidence": 0.9528400301933289,
+    "crowding": 0.05568445475638051,
+    "score": 1.448212800811128,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_geometry": "compact_sector",
+    "cut_center": [
+      101.0,
+      415.0
+    ],
+    "cut_direction": 2.0943951023931953,
+    "cut_opening_degrees": 90,
+    "parent_aspect": 1.4360993348840414,
+    "parent_pixels": 14462,
+    "new_surface": "Two inferred cut faces of a compact quarter portion; no observed interior ground truth"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 14462,
+      "area_plate_fraction": 0.14732188334046412,
+      "length_plate_width": 0.4635416666666667,
+      "confidence": 0.9528400301933289,
+      "solidity": 0.9336346029696578,
+      "crowding": 0.1943828529194383,
+      "score": 1.8514826769318655,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 14535,
+      "area_plate_fraction": 0.14806552166737974,
+      "length_plate_width": 0.4635416666666667,
+      "confidence": 0.9057057499885559,
+      "solidity": 0.9375302351082013,
+      "crowding": 0.1544172234595397,
+      "score": 1.8395305033032363,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_355",
+  "material": "soft_solid",
+  "food_name": "scrambled egg",
+  "input_only": true
+}

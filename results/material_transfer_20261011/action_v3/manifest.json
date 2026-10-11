@@ -1,0 +1,61 @@
+{
+  "dataset": "EduardoPacheco/FoodSeg103",
+  "source": "https://github.com/LARC-CMU-SMU/FoodSeg103-Benchmark-v1",
+  "source_revision": "34e1208e14bc3595d544fc8c3f3c6673253fd9ef",
+  "cases": [
+    {
+      "id": "foodseg_36",
+      "input": "inputs/foodseg_36/before.png",
+      "split": "evaluation",
+      "cohort": "broccoli",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 36,
+      "source_id": 36,
+      "input_sha256": "c76c6def7c1084fb7c83dca22f79a55e436607bdd0813d2d336a02b074d9d766",
+      "size": [
+        512,
+        384
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_355",
+      "input": "inputs/foodseg_355/before.png",
+      "split": "development",
+      "cohort": "egg",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 355,
+      "source_id": 355,
+      "input_sha256": "a65e29695d7506e361a3e0f13db24109616640560f46f76fd8ee623d9e88b2d7",
+      "size": [
+        416,
+        608
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    },
+    {
+      "id": "foodseg_137",
+      "input": "inputs/foodseg_137/before.png",
+      "split": "development",
+      "cohort": "rice",
+      "source_dataset": "EduardoPacheco/FoodSeg103",
+      "source_split": "validation",
+      "source_row": 137,
+      "source_id": 137,
+      "input_sha256": "303b85b6415d6393da23cc6accf0cfc6688bc84ae14f9f27ed38be7d548da7c3",
+      "size": [
+        256,
+        256
+      ],
+      "annotation_use": "Evaluation only; not model input",
+      "after_photo_used": false
+    }
+  ],
+  "selection": "Hash order stratified by ingredient labels; images not inspected before freezing",
+  "protocol": "One development and two evaluation images per available cohort; no outcome-based exclusions",
+  "exclusion": "Different source dataset from the prior Nutrition5k cohort; foundation-model training overlap unknown"
+}

@@ -1,0 +1,489 @@
+{
+  "dataset": "Nutrition5k",
+  "source": "https://github.com/google-research-datasets/Nutrition5k",
+  "license": "CC BY 4.0",
+  "category": "sausage",
+  "after_images_used": false,
+  "selection_frozen_before_segmentation": true,
+  "independence": "Distinct dish IDs and UTC days; same capture rig/domain, not cross-domain validation",
+  "prior_use": "Excluded published local Nutrition5k pair manifests; no claim of exclusion from foundation-model training",
+  "cases": [
+    {
+      "id": "dish_1560360112",
+      "ingredients": [
+        "berries",
+        "scrambled eggs",
+        "sausage"
+      ],
+      "day": 18059,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1560360112/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1560360112/rgb.png",
+      "download_sha256": "2daa6932b05848b3bb1e06f24d754562fbe3292e871e53eb6ab87a2ef1d2e163",
+      "rgb_sha256": "b04407d83301efcb91176016e0b14e1b43c0a5540d9c4ea4e0b68575b02b0b35",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "development",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1562774504",
+      "ingredients": [
+        "sausage",
+        "roasted potatoes",
+        "watermelon"
+      ],
+      "day": 18087,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1562774504/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1562774504/rgb.png",
+      "download_sha256": "a818a843052ef4b1a1bf41fdc8c0e42dd448d293a2784fed9a65fd2e7c062130",
+      "rgb_sha256": "8b5ed3057c1a200d21637d13ffa1c7a69aae891b850509e9caa018fec7d5969b",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "development",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1572453753",
+      "ingredients": [
+        "scrambled eggs",
+        "hash browns",
+        "broccoli",
+        "sausage",
+        "olive oil",
+        "salsa"
+      ],
+      "day": 18199,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1572453753/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1572453753/rgb.png",
+      "download_sha256": "ab908142d0d9877307d2221e39e7393aa842a75444b661ab4478712fe7f83180",
+      "rgb_sha256": "2c3fb678e35724c9ea9d29351b35c9a945af70224358a9d9363651eded0c3e5e",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "development",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1558376984",
+      "ingredients": [
+        "almonds",
+        "deprecated",
+        "sausage",
+        "mixed greens",
+        "grapes"
+      ],
+      "day": 18036,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1558376984/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558376984/rgb.png",
+      "download_sha256": "938ae5a917cfd056299193ec6d7f3e48f2570d016b97093ccdcc5ed4cd8009a2",
+      "rgb_sha256": "7c9cb21d4372d4a20d08a055b106fd9de76542b0cc51b2bb35d981d05d26f81e",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "development",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1567789190",
+      "ingredients": [
+        "salt",
+        "bell peppers",
+        "garlic",
+        "olive oil",
+        "cucumbers",
+        "vinegar",
+        "mustard",
+        "sausage",
+        "radishes"
+      ],
+      "day": 18145,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1567789190/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1567789190/rgb.png",
+      "download_sha256": "1c890d0586ecaf072432e5fa1ba49b7722d55ff9ffec6176352f6f0e3d2ea494",
+      "rgb_sha256": "78f73e8bee3bf5c1b40df6b91f10ed7c921dd8c0e965ffa66802ec8da29f883b",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1563813395",
+      "ingredients": [
+        "salt",
+        "pepper",
+        "brussels sprouts",
+        "olive oil",
+        "bacon",
+        "pineapple",
+        "sausage"
+      ],
+      "day": 18099,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1563813395/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1563813395/rgb.png",
+      "download_sha256": "6ffe20ea337db56e754531185bd71dc2dc2540ca8afb8f0bc6ba56d307eff7e5",
+      "rgb_sha256": "2cd2ab80e08db08813528232c8af5a853591c1c5ccd0f60cde32c8ce344fc698",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1572540238",
+      "ingredients": [
+        "strawberries",
+        "scrambled eggs",
+        "sausage",
+        "roasted potatoes"
+      ],
+      "day": 18200,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1572540238/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1572540238/rgb.png",
+      "download_sha256": "fb9cb3ec0299c9eb00608eb24ceaf889cfebd8d9b118866a3f46dc5348bee815",
+      "rgb_sha256": "b1322ab1432c032cb2000f05df56b259ad2d1d1ab029208331ee0cc8c5077807",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1573665080",
+      "ingredients": [
+        "scrambled eggs",
+        "hash browns",
+        "sausage"
+      ],
+      "day": 18213,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1573665080/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1573665080/rgb.png",
+      "download_sha256": "cda546e0629e0741e10a72dc35e4b60c9c55dbe6054912495e0163c1f6dca1fb",
+      "rgb_sha256": "db445a762feef3a885e365b74d5240f3f415efde448c9fe0037d0a298b76c835",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1558116001",
+      "ingredients": [
+        "almonds",
+        "grapes",
+        "sausage",
+        "bacon",
+        "potatoes"
+      ],
+      "day": 18033,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1558116001/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1558116001/rgb.png",
+      "download_sha256": "b45e4ac7b7f9d58b4676420c9211c3f9273e76d8d1f89e6b3365f4838a6bdfd9",
+      "rgb_sha256": "7e9ad195d79bb8a44f65de67e491de90fc289d3b3fed2674cada81ccefb1eb8d",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1562602589",
+      "ingredients": [
+        "sausage"
+      ],
+      "day": 18085,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1562602589/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1562602589/rgb.png",
+      "download_sha256": "86c4a4e3687c72b8236ff2589857e3385e7f5575b2f13360e4b9786df4380bf3",
+      "rgb_sha256": "8d89685b9a18acc7271fb7290813e76d29138b6202c5c3989c7fa073c6a71821",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1561392459",
+      "ingredients": [
+        "strawberries",
+        "sausage",
+        "scrambled eggs",
+        "broccoli"
+      ],
+      "day": 18071,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1561392459/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1561392459/rgb.png",
+      "download_sha256": "3d22057a81e76ac4f9f4cee8ee272e8e7611a6bc4954330893f463960cb3133c",
+      "rgb_sha256": "c9eff5deb60fe3eb6364c64f45a2a4ff57be625be5503b6f1e9ed4d88aeb20ed",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1565021220",
+      "ingredients": [
+        "turnips",
+        "egg whites",
+        "sweet potato",
+        "salt",
+        "olive oil",
+        "waffles",
+        "tofu",
+        "pepper",
+        "sausage"
+      ],
+      "day": 18113,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1565021220/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1565021220/rgb.png",
+      "download_sha256": "5652bf39669453c14111c0bd48223f37e5ee22e999f3cbb45dc20cda29256ea2",
+      "rgb_sha256": "6b85990ef98faebc252c691c9af2043f9481a8cb070804ff3994051ca2da0c73",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1564588688",
+      "ingredients": [
+        "sausage"
+      ],
+      "day": 18108,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1564588688/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1564588688/rgb.png",
+      "download_sha256": "0959071f1dc35465419b8b7406390bfc16b713e1835b91391f41a640ccd2f7cd",
+      "rgb_sha256": "cd8a8bd7a76e1f5885dec373eabeae3d6257bddb8b957689ccfbf3085114910e",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1562173381",
+      "ingredients": [
+        "sausage"
+      ],
+      "day": 18080,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1562173381/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1562173381/rgb.png",
+      "download_sha256": "239d1e1a2d155a01f8d2a40bcdb7232c3710711e01b3da8953ff06dd2c08be76",
+      "rgb_sha256": "ef417e7e20bc9e327dd5962f59658bb87ac47c90321a9be45fb991d6d22a9c37",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1571931678",
+      "ingredients": [
+        "scrambled eggs",
+        "sausage",
+        "egg whites",
+        "roasted potatoes"
+      ],
+      "day": 18193,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1571931678/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1571931678/rgb.png",
+      "download_sha256": "9a8fafcdd549f6384e08db44647910b9421c84596a35366831e1ce6addcceacc",
+      "rgb_sha256": "0b2631b14cf9262710809a9dbbb5e26ea5420d9060cf97382453a79165a43920",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1561737248",
+      "ingredients": [
+        "sausage",
+        "egg whites",
+        "hash browns",
+        "broccoli"
+      ],
+      "day": 18075,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1561737248/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1561737248/rgb.png",
+      "download_sha256": "e2a35d1efa6f807b866d5f854273306cbd98ee56757b6be8e1eb1085d540ad4d",
+      "rgb_sha256": "66a848372f16b0c026923e7a7be151530a887d5afd2cc564dc4fe2e3d2698c89",
+      "size": [
+        640,
+        480
+      ],
+      "original_split": "evaluation",
+      "cohort": "initial_16"
+    },
+    {
+      "id": "dish_1560527225",
+      "ingredients": [
+        "garlic",
+        "tomatoes",
+        "mustard greens",
+        "potatoes",
+        "olive oil",
+        "cucumbers",
+        "vinegar",
+        "spinach (raw)",
+        "mustard",
+        "bacon",
+        "sausage",
+        "scrambled eggs",
+        "berries",
+        "salt"
+      ],
+      "day": 18061,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1560527225/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1560527225/rgb.png",
+      "download_sha256": "527635745b861deb037f28f96a35f35a3666609de2d3a721859f84d6fc468fa6",
+      "rgb_sha256": "332613756ae6f2fc812f78fdb9f60c12f9eedaaef9921ae75eda51dfb0d074d6",
+      "size": [
+        640,
+        480
+      ],
+      "cohort": "extension_5"
+    },
+    {
+      "id": "dish_1575481443",
+      "ingredients": [
+        "hash browns",
+        "sausage"
+      ],
+      "day": 18234,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1575481443/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1575481443/rgb.png",
+      "download_sha256": "71bfd5aa4323cecfdb92ee70022efeaf9d87c51c5d827ea8e7da6dd2e767aacf",
+      "rgb_sha256": "b9659afb602e07617c4f427480182f856c2fc80e81f23df27d9de504ce6a3f91",
+      "size": [
+        640,
+        480
+      ],
+      "cohort": "extension_5"
+    },
+    {
+      "id": "dish_1564159588",
+      "ingredients": [
+        "turkey bacon",
+        "sausage",
+        "bacon"
+      ],
+      "day": 18103,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1564159588/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1564159588/rgb.png",
+      "download_sha256": "cffbefb61753e8c7c3ab1e3f52c0b3b6123bb316184385f487d5ea09a6a5336b",
+      "rgb_sha256": "55e720a332cd275759443d68a3797d96c0bf533fa58a4b96c55e5e6cb386f894",
+      "size": [
+        640,
+        480
+      ],
+      "cohort": "extension_5"
+    },
+    {
+      "id": "dish_1559581378",
+      "ingredients": [
+        "onions",
+        "cucumbers",
+        "olive oil",
+        "mixed greens",
+        "cherry tomatoes",
+        "lime",
+        "lettuce",
+        "eggs",
+        "salt",
+        "pepper",
+        "sausage",
+        "broccoli",
+        "vinegar",
+        "bacon"
+      ],
+      "day": 18050,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1559581378/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1559581378/rgb.png",
+      "download_sha256": "10a3c1f400b6d8740691430e6eebd4bc70cbd84ae09cf1dffac66554e5fb4088",
+      "rgb_sha256": "833b193a2fca3e8ab9594220869b49c842d747d7e3d92a3f848ad8e193046e75",
+      "size": [
+        640,
+        480
+      ],
+      "cohort": "extension_5"
+    },
+    {
+      "id": "dish_1574357682",
+      "ingredients": [
+        "sausage"
+      ],
+      "day": 18221,
+      "category": "sausage",
+      "split": "development",
+      "input": "inputs/dish_1574357682/before.png",
+      "source_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1574357682/rgb.png",
+      "download_sha256": "413ff03c90adfb2bb537042151118b068e04b0b724ac23688a38cd263eb3652c",
+      "rgb_sha256": "17841b4b8d62db0dfb1525f18e22aac83367ef8b560935bfb8c8b70deaa222e2",
+      "size": [
+        640,
+        480
+      ],
+      "cohort": "extension_5"
+    }
+  ],
+  "role": "Visual development: all images seen by now; not held-out perceptual evaluation"
+}

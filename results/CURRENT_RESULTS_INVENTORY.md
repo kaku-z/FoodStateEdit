@@ -2,7 +2,7 @@
 
 Snapshot date: 2026-08-26
 
-Latest consolidated status: [2026-09-05 local progress report](LOCAL_PROGRESS_20260905.md).
+Latest consolidated status: [2026-10-11 material-transfer-v7 and web results](material_transfer_20261011/README.md).
 The dated sections below retain historical observations; later sections supersede
 earlier pending-work statements.
 

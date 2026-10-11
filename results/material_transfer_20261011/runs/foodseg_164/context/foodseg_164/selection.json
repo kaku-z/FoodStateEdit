@@ -1,0 +1,91 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 4,
+    "component": null,
+    "pixels": 2031,
+    "area_plate_fraction": 0.013999076378023311,
+    "confidence": 0.470370352268219,
+    "crowding": 0.0034482758620689655,
+    "score": 0.5272838203502572,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      -0.4999999999999998,
+      0.8660254037844387
+    ],
+    "cut_threshold": -2.238089775754532,
+    "parent_pixels": 10236,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 11597,
+      "area_plate_fraction": 0.07993465719149992,
+      "length_plate_width": 0.36203522504892366,
+      "confidence": 0.47042036056518555,
+      "solidity": 0.9570850870677561,
+      "crowding": 0.15745692216280452,
+      "score": 1.167368791193637,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 9982,
+      "area_plate_fraction": 0.0688029445620033,
+      "length_plate_width": 0.33463796477495106,
+      "confidence": 0.46823832392692566,
+      "solidity": 0.9597615499254843,
+      "crowding": 0.15598705501618124,
+      "score": 1.2136098069462367,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 11153,
+      "area_plate_fraction": 0.07687429780605318,
+      "length_plate_width": 0.34637964774951074,
+      "confidence": 0.46709144115448,
+      "solidity": 0.9317071133202456,
+      "crowding": 0.09931895573212259,
+      "score": 1.263320288674729,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 4,
+      "component": 1,
+      "pixels": 10236,
+      "area_plate_fraction": 0.07055369069692104,
+      "length_plate_width": 0.3287671232876712,
+      "confidence": 0.470370352268219,
+      "solidity": 0.934922592135909,
+      "crowding": 0.05930232558139535,
+      "score": 1.3788661305337822,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_164",
+  "material": "compact_solid",
+  "food_name": "fried dumpling",
+  "input_only": true
+}

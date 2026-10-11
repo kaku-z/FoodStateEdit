@@ -1,0 +1,106 @@
+{
+  "status": "selected",
+  "action": "whole_instance",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 0,
+    "component": 1,
+    "pixels": 757,
+    "area_plate_fraction": 0.011574746563508204,
+    "length_plate_width": 0.2196078431372549,
+    "confidence": 0.4943148195743561,
+    "solidity": 0.9637173774665818,
+    "crowding": 0.68,
+    "score": 0.4282750459204918,
+    "reasons": []
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 757,
+      "area_plate_fraction": 0.011574746563508204,
+      "length_plate_width": 0.2196078431372549,
+      "confidence": 0.4943148195743561,
+      "solidity": 0.9637173774665818,
+      "crowding": 0.68,
+      "score": 0.4282750459204918,
+      "reasons": []
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 3166,
+      "area_plate_fraction": 0.04840904573324567,
+      "length_plate_width": 0.30980392156862746,
+      "confidence": 0.5243510603904724,
+      "solidity": 0.977613092481087,
+      "crowding": 1.0,
+      "score": -0.23887111214421847,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 4,
+      "component": 1,
+      "pixels": 3376,
+      "area_plate_fraction": 0.05162000581030871,
+      "length_plate_width": 0.42745098039215684,
+      "confidence": 0.5467742681503296,
+      "solidity": 0.9509859154929577,
+      "crowding": 1.0,
+      "score": -0.23991865819510066,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 6,
+      "component": 1,
+      "pixels": 2459,
+      "area_plate_fraction": 0.0375988134738001,
+      "length_plate_width": 0.34509803921568627,
+      "confidence": 0.45985332131385803,
+      "solidity": 0.9796812749003984,
+      "crowding": 0.9966329966329966,
+      "score": -0.28325014167669993,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 6,
+      "component": 12,
+      "pixels": 268,
+      "area_plate_fraction": 0.004097796669775691,
+      "length_plate_width": 0.09019607843137255,
+      "confidence": 0.45985332131385803,
+      "solidity": 0.8888888888888888,
+      "crowding": 1.0,
+      "score": -0.6669893210561749,
+      "reasons": []
+    },
+    {
+      "instance": 7,
+      "component": 1,
+      "pixels": 1043,
+      "area_plate_fraction": 0.01594776838274644,
+      "length_plate_width": 0.1568627450980392,
+      "confidence": 0.5170163512229919,
+      "solidity": 1.0,
+      "crowding": 1.0,
+      "score": -0.033891307779821286,
+      "reasons": []
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_518",
+  "material": "compact_solid",
+  "food_name": "chicken",
+  "input_only": true
+}

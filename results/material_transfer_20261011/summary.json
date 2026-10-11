@@ -1,0 +1,1604 @@
+[
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_259",
+    "split": "development",
+    "selection_cohort": "sausage",
+    "actual_food": "prosciutto",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_259",
+        "seed": 11,
+        "food_iou": 0.9020528879610299,
+        "food_area_ratio": 0.980257199782648,
+        "centroid_shift_in_bite_widths": 0.024244772465690456,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_259",
+        "seed": 23,
+        "food_iou": 0.9427958526993206,
+        "food_area_ratio": 0.9684839702952364,
+        "centroid_shift_in_bite_widths": 0.011093290948309785,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 916.1599467722699,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_390",
+    "split": "evaluation",
+    "selection_cohort": "sausage",
+    "actual_food": "hot dog",
+    "actual_material": "compact_solid",
+    "status": "unsupported",
+    "reason": "No sufficiently visible plate boundary",
+    "action": null,
+    "metrics": {},
+    "resident_seconds": null,
+    "model_loads": 0
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_399",
+    "split": "evaluation",
+    "selection_cohort": "sausage",
+    "actual_food": "bacon",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_399",
+        "seed": 11,
+        "food_iou": 0.8035413153456998,
+        "food_area_ratio": 1.0686653771760155,
+        "centroid_shift_in_bite_widths": 0.1338769415142004,
+        "support_gap_pixels": 85.0,
+        "source_ingredient_occupancy": 0.08873974645786727,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "visible_support_gap"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_399",
+        "seed": 23,
+        "food_iou": 0.7228915662650602,
+        "food_area_ratio": 1.074468085106383,
+        "centroid_shift_in_bite_widths": 0.06830642804375656,
+        "support_gap_pixels": 86.46964785403026,
+        "source_ingredient_occupancy": 0.08873974645786727,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "visible_support_gap"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 654.0054163550958,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_261",
+    "split": "development",
+    "selection_cohort": "potato",
+    "actual_food": "roasted potato",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_261",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_261",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 1020.1540434919298,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_487",
+    "split": "evaluation",
+    "selection_cohort": "potato",
+    "actual_food": "beef stew",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_487",
+        "seed": 11,
+        "food_iou": 0.9308336366945759,
+        "food_area_ratio": 0.9432130426818098,
+        "centroid_shift_in_bite_widths": 0.006591303176132916,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_487",
+        "seed": 23,
+        "food_iou": 0.9293260473588343,
+        "food_area_ratio": 0.9402821029492581,
+        "centroid_shift_in_bite_widths": 0.01462153251151935,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 526.1909274705686,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_83",
+    "split": "evaluation",
+    "selection_cohort": "potato",
+    "actual_food": "pork chop",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_83",
+        "seed": 11,
+        "food_iou": 0.8762957843814789,
+        "food_area_ratio": 0.9153439153439153,
+        "centroid_shift_in_bite_widths": 0.038043791761375616,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_83",
+        "seed": 23,
+        "food_iou": 0.8114667604642983,
+        "food_area_ratio": 0.8165784832451499,
+        "centroid_shift_in_bite_widths": 0.06400605083564549,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 593.2654042658396,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_518",
+    "split": "development",
+    "selection_cohort": "broccoli",
+    "actual_food": "chicken",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_518",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.34214002642007924,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_518",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.728921124206709,
+        "centroid_shift_in_bite_widths": 1.6781857312097173,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.37780713342140027,
+        "flags": [
+          "food_contour_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 983.0792075390927,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_434",
+    "split": "evaluation",
+    "selection_cohort": "broccoli",
+    "actual_food": "breaded fish",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_434",
+        "seed": 11,
+        "food_iou": 0.9496618013527945,
+        "food_area_ratio": 0.9514680729760547,
+        "centroid_shift_in_bite_widths": 0.005753541455372046,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.16130732735898787,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_434",
+        "seed": 23,
+        "food_iou": 0.9414395229982965,
+        "food_area_ratio": 0.9491875712656784,
+        "centroid_shift_in_bite_widths": 0.00991224924097025,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.1528729573010016,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 564.1938364058733,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_36",
+    "split": "evaluation",
+    "selection_cohort": "broccoli",
+    "actual_food": "dip",
+    "actual_material": "soft_solid",
+    "status": "failed",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": {},
+    "resident_seconds": null,
+    "model_loads": 0
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_186",
+    "split": "development",
+    "selection_cohort": "dumpling",
+    "actual_food": "wonton",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_186",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_186",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 1027.6079606781714,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_164",
+    "split": "evaluation",
+    "selection_cohort": "dumpling",
+    "actual_food": "fried dumpling",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_164",
+        "seed": 11,
+        "food_iou": 0.9451374916163648,
+        "food_area_ratio": 0.9667706496677065,
+        "centroid_shift_in_bite_widths": 0.01067868717592615,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_164",
+        "seed": 23,
+        "food_iou": 0.8532483385324834,
+        "food_area_ratio": 0.8532483385324834,
+        "centroid_shift_in_bite_widths": 0.024666906043707314,
+        "support_gap_pixels": 2.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 472.8283604057506,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_129",
+    "split": "evaluation",
+    "selection_cohort": "dumpling",
+    "actual_food": "dumpling",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_129",
+        "seed": 11,
+        "food_iou": 0.8601710010687567,
+        "food_area_ratio": 0.9769048745858968,
+        "centroid_shift_in_bite_widths": 0.05570652838947284,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.13085480093676816,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_129",
+        "seed": 23,
+        "food_iou": 0.8699547340626179,
+        "food_area_ratio": 0.8768575485092286,
+        "centroid_shift_in_bite_widths": 0.021981332653121785,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.13144028103044497,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 559.2242568428628,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_355",
+    "split": "development",
+    "selection_cohort": "egg",
+    "actual_food": "scrambled egg",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_355",
+        "seed": 11,
+        "food_iou": 0.8285024154589372,
+        "food_area_ratio": 0.961139896373057,
+        "centroid_shift_in_bite_widths": 0.021778215576153788,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.20646859721699887,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_355",
+        "seed": 23,
+        "food_iou": 0.8252551020408163,
+        "food_area_ratio": 0.8536269430051814,
+        "centroid_shift_in_bite_widths": 0.015875770030180536,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.20609251598345243,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 1064.4132938501425,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_234",
+    "split": "evaluation",
+    "selection_cohort": "egg",
+    "actual_food": "meatloaf",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_234",
+        "seed": 11,
+        "food_iou": 0.9280460505276623,
+        "food_area_ratio": 0.9464712339381417,
+        "centroid_shift_in_bite_widths": 0.007421249614567524,
+        "support_gap_pixels": 2.0,
+        "source_ingredient_occupancy": 0.05625950329447542,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_234",
+        "seed": 23,
+        "food_iou": 0.7962164596872788,
+        "food_area_ratio": 0.8024794989345903,
+        "centroid_shift_in_bite_widths": 0.07772544031067284,
+        "support_gap_pixels": 1.4142135623730951,
+        "source_ingredient_occupancy": 0.05744213549586079,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 530.7526311259717,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_514",
+    "split": "evaluation",
+    "selection_cohort": "egg",
+    "actual_food": "pita",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_514",
+        "seed": 11,
+        "food_iou": 0.8244116289801569,
+        "food_area_ratio": 0.9299487429826703,
+        "centroid_shift_in_bite_widths": 0.049163022474955125,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.9965635738831615,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "possible_source_refill"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_514",
+        "seed": 23,
+        "food_iou": 0.8997560975609756,
+        "food_area_ratio": 0.9011471808640469,
+        "centroid_shift_in_bite_widths": 0.006421536716940045,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.9965635738831615,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "possible_source_refill"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 477.4169796057977,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_187",
+    "split": "development",
+    "selection_cohort": "tofu",
+    "actual_food": "salmon",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_187",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.28615863141524106,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_187",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.25972006220839816,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 489.54128509992734,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_578",
+    "split": "evaluation",
+    "selection_cohort": "tofu",
+    "actual_food": "crispy chicken",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_578",
+        "seed": 11,
+        "food_iou": 0.9199577613516368,
+        "food_area_ratio": 0.9207690682442425,
+        "centroid_shift_in_bite_widths": 0.010134558566472005,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.1724879097259538,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_578",
+        "seed": 23,
+        "food_iou": 0.9469712848459443,
+        "food_area_ratio": 0.9626030002112825,
+        "centroid_shift_in_bite_widths": 0.0021718083408979807,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.15045674368619022,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 518.0638694441877,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_137",
+    "split": "development",
+    "selection_cohort": "rice",
+    "actual_food": "salmon",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_137",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 23.88781431334623,
+        "centroid_shift_in_bite_widths": 1.9737690579911007,
+        "support_gap_pixels": 1.4142135623730951,
+        "source_ingredient_occupancy": 0.24354243542435425,
+        "flags": [
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_137",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.24354243542435425,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 453.6576202386059,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_50",
+    "split": "evaluation",
+    "selection_cohort": "rice",
+    "actual_food": "rice",
+    "actual_material": "granular",
+    "status": "complete",
+    "reason": null,
+    "action": "scoop",
+    "metrics": [
+      {
+        "case": "foodseg_50",
+        "seed": 11,
+        "food_iou": 0.7835051546391752,
+        "food_area_ratio": 0.8034251675353685,
+        "centroid_shift_in_bite_widths": 0.05169095196084774,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_50",
+        "seed": 23,
+        "food_iou": 0.834070796460177,
+        "food_area_ratio": 0.8518242740134029,
+        "centroid_shift_in_bite_widths": 0.008449550773131748,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 652.6202815826982,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_152",
+    "split": "evaluation",
+    "selection_cohort": "rice",
+    "actual_food": "couscous",
+    "actual_material": "granular",
+    "status": "failed",
+    "reason": null,
+    "action": "scoop",
+    "metrics": {},
+    "resident_seconds": null,
+    "model_loads": 0
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_354",
+    "split": "development",
+    "selection_cohort": "noodles",
+    "actual_food": "stuffed pork loin",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_354",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.10175438596491228,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_354",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.019649122807017545,
+        "flags": [
+          "food_not_measured",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 495.2273332667537,
+    "model_loads": 1
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_342",
+    "split": "evaluation",
+    "selection_cohort": "noodles",
+    "actual_food": "pasta",
+    "actual_material": "strands",
+    "status": "unsupported",
+    "reason": "No visible dish support",
+    "action": null,
+    "metrics": {},
+    "resident_seconds": null,
+    "model_loads": 0
+  },
+  {
+    "branch": "frozen_v2",
+    "case": "foodseg_265",
+    "split": "evaluation",
+    "selection_cohort": "noodles",
+    "actual_food": "pasta",
+    "actual_material": "strands",
+    "status": "complete",
+    "reason": null,
+    "action": "scoop",
+    "metrics": [
+      {
+        "case": "foodseg_265",
+        "seed": 11,
+        "food_iou": 0.9104102388298481,
+        "food_area_ratio": 0.91259581283606,
+        "centroid_shift_in_bite_widths": 0.028711406202493524,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 1.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_265",
+        "seed": 23,
+        "food_iou": 0.9466575871070253,
+        "food_area_ratio": 0.9622468825077223,
+        "centroid_shift_in_bite_widths": 0.008971541186643587,
+        "support_gap_pixels": 1.4142135623730951,
+        "source_ingredient_occupancy": 1.0,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 650.9388226517476,
+    "model_loads": 1
+  },
+  {
+    "branch": "repairs_v2_1",
+    "case": "foodseg_36",
+    "split": "post-test development",
+    "selection_cohort": "broccoli",
+    "actual_food": "dip",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_36",
+        "seed": 11,
+        "food_iou": 0.0007253384912959381,
+        "food_area_ratio": 12.015723270440251,
+        "centroid_shift_in_bite_widths": 1.7935376947407131,
+        "support_gap_pixels": 1.4142135623730951,
+        "source_ingredient_occupancy": 0.0847457627118644,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_36",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 39.691299790356396,
+        "centroid_shift_in_bite_widths": 3.8485727046072085,
+        "support_gap_pixels": 2.23606797749979,
+        "source_ingredient_occupancy": 0.0847457627118644,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 526.6248070537113,
+    "model_loads": 1
+  },
+  {
+    "branch": "action_v3",
+    "case": "foodseg_36",
+    "split": "post-test development",
+    "selection_cohort": "broccoli",
+    "actual_food": "dip",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "scoop",
+    "metrics": [
+      {
+        "case": "foodseg_36",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "food_not_measured",
+          "ingredient_identity_unconfirmed",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_36",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "food_not_measured",
+          "ingredient_identity_unconfirmed",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 676.3134381338023,
+    "model_loads": 1
+  },
+  {
+    "branch": "action_v3",
+    "case": "foodseg_355",
+    "split": "post-test development",
+    "selection_cohort": "egg",
+    "actual_food": "pancake",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_355",
+        "seed": 11,
+        "food_iou": 0.6887459807073955,
+        "food_area_ratio": 0.7040882543802726,
+        "centroid_shift_in_bite_widths": 0.08298174997381448,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.19390304847576212,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_355",
+        "seed": 23,
+        "food_iou": 0.763613068545804,
+        "food_area_ratio": 0.7865022712524334,
+        "centroid_shift_in_bite_widths": 0.031860831773257714,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.16741629185407297,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 506.4239086951129,
+    "model_loads": 1
+  },
+  {
+    "branch": "action_v3",
+    "case": "foodseg_137",
+    "split": "post-test development",
+    "selection_cohort": "rice",
+    "actual_food": "salmon",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_137",
+        "seed": 11,
+        "food_iou": 0.5687022900763359,
+        "food_area_ratio": 0.6374501992031872,
+        "centroid_shift_in_bite_widths": 0.15842573409823688,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.1992619926199262,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_137",
+        "seed": 23,
+        "food_iou": 0.7458563535911602,
+        "food_area_ratio": 0.8884462151394422,
+        "centroid_shift_in_bite_widths": 0.09726570382783403,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.23616236162361623,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 445.602251872886,
+    "model_loads": 1
+  },
+  {
+    "branch": "shape_v4",
+    "case": "foodseg_261",
+    "split": "post-test development",
+    "selection_cohort": "potato",
+    "actual_food": "roasted potato",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_261",
+        "seed": 11,
+        "food_iou": 0.8406902086677368,
+        "food_area_ratio": 0.8555825242718447,
+        "centroid_shift_in_bite_widths": 0.04152027411031083,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_261",
+        "seed": 23,
+        "food_iou": 0.8211576846307386,
+        "food_area_ratio": 0.8454692556634305,
+        "centroid_shift_in_bite_widths": 0.022165500537423888,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 534.7398986672051,
+    "model_loads": 1
+  },
+  {
+    "branch": "shape_v4",
+    "case": "foodseg_487",
+    "split": "post-test development",
+    "selection_cohort": "potato",
+    "actual_food": "beef stew",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_487",
+        "seed": 11,
+        "food_iou": 0.8779187817258883,
+        "food_area_ratio": 0.9268229166666667,
+        "centroid_shift_in_bite_widths": 0.04612734553759035,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_487",
+        "seed": 23,
+        "food_iou": 0.8827479338842975,
+        "food_area_ratio": 0.8984375,
+        "centroid_shift_in_bite_widths": 0.028235897225475527,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 528.947465737816,
+    "model_loads": 1
+  },
+  {
+    "branch": "shape_v4",
+    "case": "foodseg_434",
+    "split": "post-test development",
+    "selection_cohort": "broccoli",
+    "actual_food": "breaded fish",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_434",
+        "seed": 11,
+        "food_iou": 0.8435114503816794,
+        "food_area_ratio": 0.9300699300699301,
+        "centroid_shift_in_bite_widths": 0.02729436223241673,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.09541381128096996,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_434",
+        "seed": 23,
+        "food_iou": 0.7176669484361792,
+        "food_area_ratio": 1.02997002997003,
+        "centroid_shift_in_bite_widths": 0.11958953138608298,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.09804955192409066,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 510.4773290879093,
+    "model_loads": 1
+  },
+  {
+    "branch": "shape_v4",
+    "case": "foodseg_578",
+    "split": "post-test development",
+    "selection_cohort": "tofu",
+    "actual_food": "crispy chicken",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_578",
+        "seed": 11,
+        "food_iou": 0.0004424126235068574,
+        "food_area_ratio": 3.8981949458483753,
+        "centroid_shift_in_bite_widths": 2.406175340703688,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.12681354110693177,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_578",
+        "seed": 23,
+        "food_iou": 0.005937726285300507,
+        "food_area_ratio": 4.015162454873646,
+        "centroid_shift_in_bite_widths": 2.3833462787078723,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.1552928533046749,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 524.0327235977165,
+    "model_loads": 1
+  },
+  {
+    "branch": "shape_v4",
+    "case": "foodseg_152",
+    "split": "post-test development",
+    "selection_cohort": "rice",
+    "actual_food": "couscous",
+    "actual_material": "granular",
+    "status": "failed",
+    "reason": null,
+    "action": "scoop",
+    "metrics": {},
+    "resident_seconds": null,
+    "model_loads": 0
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_399",
+    "split": "post-test development",
+    "selection_cohort": "sausage",
+    "actual_food": "bacon",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_399",
+        "seed": 11,
+        "food_iou": 0.8512888301387971,
+        "food_area_ratio": 0.9753173483779972,
+        "centroid_shift_in_bite_widths": 0.03165219055761542,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.08873974645786727,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_399",
+        "seed": 23,
+        "food_iou": 0.7702702702702703,
+        "food_area_ratio": 1.0324400564174894,
+        "centroid_shift_in_bite_widths": 0.11337859965741244,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.08973402933134476,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 578.3386528939009,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_487",
+    "split": "post-test development",
+    "selection_cohort": "potato",
+    "actual_food": "beef stew",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_487",
+        "seed": 11,
+        "food_iou": 0.9405982187867585,
+        "food_area_ratio": 0.9570411794611083,
+        "centroid_shift_in_bite_widths": 0.01076901206449404,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_487",
+        "seed": 23,
+        "food_iou": 0.9195869307601151,
+        "food_area_ratio": 0.9215387222504661,
+        "centroid_shift_in_bite_widths": 0.01156793057835889,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 529.9640167080797,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_434",
+    "split": "post-test development",
+    "selection_cohort": "broccoli",
+    "actual_food": "breaded fish",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_434",
+        "seed": 11,
+        "food_iou": 0.8301597051597052,
+        "food_area_ratio": 0.8409020698177325,
+        "centroid_shift_in_bite_widths": 0.03284850486310172,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.09225092250922509,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_434",
+        "seed": 23,
+        "food_iou": 0.8694992412746586,
+        "food_area_ratio": 0.9029966017917825,
+        "centroid_shift_in_bite_widths": 0.010708696550989681,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.09225092250922509,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 511.2802316090092,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_36",
+    "split": "post-test development",
+    "selection_cohort": "broccoli",
+    "actual_food": "dip",
+    "actual_material": "soft_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "scoop",
+    "metrics": [
+      {
+        "case": "foodseg_36",
+        "seed": 11,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "food_not_measured",
+          "ingredient_identity_unconfirmed",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_36",
+        "seed": 23,
+        "food_iou": 0.0,
+        "food_area_ratio": 0.0,
+        "centroid_shift_in_bite_widths": null,
+        "support_gap_pixels": null,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "food_not_measured",
+          "ingredient_identity_unconfirmed",
+          "food_contour_drift",
+          "food_scale_drift"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 685.8836845252663,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_164",
+    "split": "post-test development",
+    "selection_cohort": "dumpling",
+    "actual_food": "fried dumpling",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_164",
+        "seed": 11,
+        "food_iou": 0.8374233128834356,
+        "food_area_ratio": 0.8535327488396081,
+        "centroid_shift_in_bite_widths": 0.0211970720957602,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_164",
+        "seed": 23,
+        "food_iou": 0.8793634496919918,
+        "food_area_ratio": 0.8880866425992779,
+        "centroid_shift_in_bite_widths": 0.011464803782293207,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.0,
+        "ingredient_identity_observed": false,
+        "flags": [
+          "ingredient_identity_unconfirmed"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 508.51334886206314,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_514",
+    "split": "post-test development",
+    "selection_cohort": "egg",
+    "actual_food": "pita",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "edge_cut",
+    "metrics": [
+      {
+        "case": "foodseg_514",
+        "seed": 11,
+        "food_iou": 0.874760790984478,
+        "food_area_ratio": 0.8759574468085106,
+        "centroid_shift_in_bite_widths": 0.007758646227724975,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 1.0,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "possible_source_refill"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_514",
+        "seed": 23,
+        "food_iou": 0.7942553191489362,
+        "food_area_ratio": 0.7942553191489362,
+        "centroid_shift_in_bite_widths": 0.06420199562832062,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.9993127147766323,
+        "ingredient_identity_observed": true,
+        "flags": [
+          "possible_source_refill"
+        ],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 516.354568044655,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_578",
+    "split": "post-test development",
+    "selection_cohort": "tofu",
+    "actual_food": "crispy chicken",
+    "actual_material": "compact_solid",
+    "status": "complete",
+    "reason": null,
+    "action": "whole_instance",
+    "metrics": [
+      {
+        "case": "foodseg_578",
+        "seed": 11,
+        "food_iou": 0.8856023506366307,
+        "food_area_ratio": 0.9110581695453643,
+        "centroid_shift_in_bite_widths": 0.022953172447712653,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.38957549704459965,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_578",
+        "seed": 23,
+        "food_iou": 0.9038158929976396,
+        "food_area_ratio": 0.9215803057375422,
+        "centroid_shift_in_bite_widths": 0.032769316822092165,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.2987641053197206,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 524.3624181780033,
+    "model_loads": 1
+  },
+  {
+    "branch": "pose_v5",
+    "case": "foodseg_152",
+    "split": "post-test development",
+    "selection_cohort": "rice",
+    "actual_food": "couscous",
+    "actual_material": "granular",
+    "status": "complete",
+    "reason": null,
+    "action": "scoop",
+    "metrics": [
+      {
+        "case": "foodseg_152",
+        "seed": 11,
+        "food_iou": 0.8986461763629711,
+        "food_area_ratio": 0.9957692307692307,
+        "centroid_shift_in_bite_widths": 0.03267744525659635,
+        "support_gap_pixels": 1.0,
+        "source_ingredient_occupancy": 0.003972194637537239,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      },
+      {
+        "case": "foodseg_152",
+        "seed": 23,
+        "food_iou": 0.9100112485939258,
+        "food_area_ratio": 0.9592307692307692,
+        "centroid_shift_in_bite_widths": 0.013989301034569666,
+        "support_gap_pixels": 0.0,
+        "source_ingredient_occupancy": 0.04865938430983118,
+        "ingredient_identity_observed": true,
+        "flags": [],
+        "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+        "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+      }
+    ],
+    "resident_seconds": 675.4452073690481,
+    "model_loads": 1
+  }
+]

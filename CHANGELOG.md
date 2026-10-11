@@ -1,5 +1,20 @@
 # Change log
 
+## 2026-10-11 — Publish material-transfer-v7 and the web demo
+
+- publish material/action routing, diagonal spoon geometry, staged food/metal/
+  exposure rendering, resident multi-GPU execution and adaptive sampling budgets;
+- add the local web demo with upload, persistent jobs, two candidates, downloads,
+  balanced/full profiles and 21 precomputed Nutrition5k examples;
+- publish all 70 cross-material outputs across the frozen and repair branches,
+  four-photo v7 comparisons, and same-input v5/v6/v7 end-to-end web results;
+- record 305.65 and 309.11 second v7 full-upload runs versus the 427.45 second v6
+  observation, while retaining the scope and remaining quality limitations;
+- include the deployed Qwen reference/control pipeline with its Apache license,
+  source/evidence hashes and clone-friendly demo example paths;
+- keep model weights, user-upload history, runtime caches and unrelated thesis
+  edits out of this publication.
+
 ## 2026-10-07 — Publish MLD4 v3 and the complete 24-photo regression
 
 - publish the first-bite, observed-edit, material-transfer and material-lineage

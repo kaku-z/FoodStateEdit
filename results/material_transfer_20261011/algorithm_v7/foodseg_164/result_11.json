@@ -1,0 +1,320 @@
+{
+  "case": "foodseg_164_seed11",
+  "seed": 11,
+  "sigma": 0.65,
+  "projection": 0.1,
+  "food_anchor": 0.18,
+  "food_anchor_surface": "all",
+  "food_anchor_band": 4.0,
+  "target_reference": false,
+  "food_reference": false,
+  "observed_context": false,
+  "condition_mask_pixels": 29167,
+  "control_scale": 0.55,
+  "region": "all",
+  "prompt": "The first reference supplies the camera appearance and room illumination from this exact photograph; the picked portion is already absent from that plate. The second reference supplies the actual cooked food appearance. The noisy target image and depth supply the final raised-spoon arrangement. Keep that target arrangement, while matching the ordinary photographic appearance of these references. Do not reproduce a reference image layout. An ordinary camera photograph of this exact meal with the same single raised diagonal stainless steel spoon and the same fried dumpling spoonful resting in its bowl. Refine photographic integration only: make the metal, food and their contact share this room lighting, camera exposure, focus and fine sensor texture. Natural imperfect soft reflections from this actual room, rather than a smooth computer-rendered material. Preserve the exact food outline, thickness, observed material surface and bite size, the complete spoon silhouette and handle, and the already missing food on the plate. Keep the food fully solid, keep it seated in the bowl, and keep all remaining food and the background unchanged. No new hand or object.",
+  "channels": [
+    "explicit target-state noisy initial latent",
+    "target-state depth ControlNet",
+    "masked RGB outside edit",
+    "completed photographed background for scene appearance",
+    "original isolated food crop"
+  ],
+  "source_reference": false,
+  "scene_reference": false,
+  "scene_style_reference": true,
+  "reference_resolution": 512,
+  "contour_context_pixels": 0.0,
+  "metal_appearance": "polished",
+  "background_reference": false,
+  "shape_anchor": 0.0,
+  "shape_stop_sigma": 0.35,
+  "shape_filter": "5x5 latent-token mean; food plus 12-pixel contact band; disabled in late denoising",
+  "rgb_layout": 0.8,
+  "rgb_layout_steps": [
+    8,
+    12,
+    16,
+    20,
+    24
+  ],
+  "rgb_layout_surface": "Full food shape and contact band",
+  "cut_material_weight": null,
+  "fidelity_prompt": false,
+  "negative_prompt": "hand, person, extra utensil, extra food, hollow food, steel inside food, raw meat, changed food shape, new cut, replaced food, refill, CGI, plastic, studio beauty lighting, outlines, cartoon",
+  "appearance_reference_origin": "Completed photographed background and original isolated food crop",
+  "protected": "Outside edit domain uses the completed target-state canvas for foreground mode, original photo for all mode. Generated food interior is not replaced.",
+  "schedule": {
+    "sigma_start_requested": 0.65,
+    "actual_sigmas": [
+      0.6499999761581421,
+      0.6229166388511658,
+      0.5958333611488342,
+      0.5687500238418579,
+      0.5416666269302368,
+      0.5145833492279053,
+      0.48750001192092896,
+      0.46041664481163025,
+      0.4333333373069763,
+      0.40625,
+      0.3791666626930237,
+      0.35208335518836975,
+      0.32499998807907104,
+      0.2979166805744171,
+      0.2708333134651184,
+      0.24375000596046448,
+      0.21666666865348816,
+      0.18958333134651184,
+      0.16249999403953552,
+      0.1354166567325592,
+      0.10833333432674408,
+      0.08124999701976776,
+      0.05416666716337204,
+      0.02708333358168602,
+      0.0
+    ],
+    "canonical_full_noise_sigmas": [
+      1.0,
+      0.9583333134651184,
+      0.9166666865348816,
+      0.875,
+      0.8333333134651184,
+      0.7916666865348816,
+      0.75,
+      0.7083333134651184,
+      0.6666666865348816,
+      0.625,
+      0.5833333134651184,
+      0.5416666865348816,
+      0.5,
+      0.4583333432674408,
+      0.4166666567325592,
+      0.375,
+      0.3333333432674408,
+      0.2916666567325592,
+      0.25,
+      0.2083333283662796,
+      0.1666666716337204,
+      0.125,
+      0.0833333358168602,
+      0.0416666679084301,
+      0.0
+    ],
+    "mu": 0.5161290322580645,
+    "updates": 24,
+    "dynamic_shift_applied_once": true,
+    "explicit_consumer_config": {
+      "num_train_timesteps": 1000,
+      "shift": 1.0,
+      "use_dynamic_shifting": false,
+      "base_shift": 0.5,
+      "max_shift": 0.9,
+      "base_image_seq_len": 256,
+      "max_image_seq_len": 8192,
+      "invert_sigmas": false,
+      "shift_terminal": null,
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "time_shift_type": "exponential",
+      "stochastic_sampling": false,
+      "_class_name": "FlowMatchEulerDiscreteScheduler",
+      "_diffusers_version": "0.37.0.dev0"
+    }
+  },
+  "projection_trace": [
+    {
+      "step": 0,
+      "sigma": 0.6229166388511658,
+      "strength": 0.1,
+      "food_strength": 0.18,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 1,
+      "sigma": 0.5958333611488342,
+      "strength": 0.0737358223062382,
+      "food_strength": 0.1760869565217391,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 2,
+      "sigma": 0.5687500238418579,
+      "strength": 0.051465028355387535,
+      "food_strength": 0.17217391304347826,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 3,
+      "sigma": 0.5416666269302368,
+      "strength": 0.033187618147448,
+      "food_strength": 0.16826086956521738,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 4,
+      "sigma": 0.5145833492279053,
+      "strength": 0.018903591682419663,
+      "food_strength": 0.16434782608695653,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 5,
+      "sigma": 0.48750001192092896,
+      "strength": 0.008612948960302463,
+      "food_strength": 0.16043478260869565,
+      "shape_strength": 0.0,
+      "rgb_layout_step": true
+    },
+    {
+      "step": 6,
+      "sigma": 0.46041664481163025,
+      "strength": 0.002315689981096405,
+      "food_strength": 0.15652173913043477,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 7,
+      "sigma": 0.4333333373069763,
+      "strength": 1.181474480151215e-05,
+      "food_strength": 0.15260869565217391,
+      "shape_strength": 0.0,
+      "rgb_layout_step": true
+    },
+    {
+      "step": 8,
+      "sigma": 0.40625,
+      "strength": 0.0,
+      "food_strength": 0.14869565217391303,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 9,
+      "sigma": 0.3791666626930237,
+      "strength": 0.0,
+      "food_strength": 0.14478260869565218,
+      "shape_strength": 0.0,
+      "rgb_layout_step": true
+    },
+    {
+      "step": 10,
+      "sigma": 0.35208335518836975,
+      "strength": 0.0,
+      "food_strength": 0.1408695652173913,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 11,
+      "sigma": 0.32499998807907104,
+      "strength": 0.0,
+      "food_strength": 0.13695652173913045,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 12,
+      "sigma": 0.2979166805744171,
+      "strength": 0.0,
+      "food_strength": 0.13304347826086954,
+      "shape_strength": 0.0,
+      "rgb_layout_step": true
+    },
+    {
+      "step": 13,
+      "sigma": 0.2708333134651184,
+      "strength": 0.0,
+      "food_strength": 0.1291304347826087,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 14,
+      "sigma": 0.24375000596046448,
+      "strength": 0.0,
+      "food_strength": 0.1252173913043478,
+      "shape_strength": 0.0,
+      "rgb_layout_step": true
+    },
+    {
+      "step": 15,
+      "sigma": 0.21666666865348816,
+      "strength": 0.0,
+      "food_strength": 0.12130434782608696,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 16,
+      "sigma": 0.18958333134651184,
+      "strength": 0.0,
+      "food_strength": 0.11739130434782609,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 17,
+      "sigma": 0.16249999403953552,
+      "strength": 0.0,
+      "food_strength": 0.11347826086956522,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 18,
+      "sigma": 0.1354166567325592,
+      "strength": 0.0,
+      "food_strength": 0.10956521739130436,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 19,
+      "sigma": 0.10833333432674408,
+      "strength": 0.0,
+      "food_strength": 0.10565217391304346,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 20,
+      "sigma": 0.08124999701976776,
+      "strength": 0.0,
+      "food_strength": 0.10173913043478262,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 21,
+      "sigma": 0.05416666716337204,
+      "strength": 0.0,
+      "food_strength": 0.09782608695652173,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 22,
+      "sigma": 0.02708333358168602,
+      "strength": 0.0,
+      "food_strength": 0.09391304347826088,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    },
+    {
+      "step": 23,
+      "sigma": 0.0,
+      "strength": 0.0,
+      "food_strength": 0.09,
+      "shape_strength": 0.0,
+      "rgb_layout_step": false
+    }
+  ],
+  "seconds": 38.0070810620673
+}

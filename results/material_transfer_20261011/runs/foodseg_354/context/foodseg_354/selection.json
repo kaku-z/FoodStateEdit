@@ -1,0 +1,71 @@
+{
+  "status": "selected",
+  "action": "whole_instance",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 1,
+    "component": 2,
+    "pixels": 1425,
+    "area_plate_fraction": 0.017954339280314483,
+    "length_plate_width": 0.15723270440251572,
+    "confidence": 0.8913413882255554,
+    "solidity": 0.9059122695486331,
+    "crowding": 0.04794520547945205,
+    "score": 2.5603345014811874,
+    "reasons": []
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 29977,
+      "area_plate_fraction": 0.3776963007761314,
+      "length_plate_width": 0.6666666666666666,
+      "confidence": 0.8929727077484131,
+      "solidity": 0.7619882817961134,
+      "crowding": 0.486228813559322,
+      "score": 0.6939686215632409,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped",
+        "outside plate"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 28118,
+      "area_plate_fraction": 0.3542737627255317,
+      "length_plate_width": 0.7578616352201258,
+      "confidence": 0.8913413882255554,
+      "solidity": 0.7329935741192112,
+      "crowding": 0.08844459505252457,
+      "score": 1.476485855943795,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped",
+        "outside plate"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 2,
+      "pixels": 1425,
+      "area_plate_fraction": 0.017954339280314483,
+      "length_plate_width": 0.15723270440251572,
+      "confidence": 0.8913413882255554,
+      "solidity": 0.9059122695486331,
+      "crowding": 0.04794520547945205,
+      "score": 2.5603345014811874,
+      "reasons": []
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_354",
+  "material": "compact_solid",
+  "food_name": "stuffed pork loin",
+  "input_only": true
+}

@@ -1,0 +1,79 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 3,
+    "component": null,
+    "pixels": 1897,
+    "area_plate_fraction": 0.014001239962210676,
+    "confidence": 0.8886550068855286,
+    "crowding": 0.10904255319148937,
+    "score": 1.053529342164809,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_normal": [
+      -0.4999999999999998,
+      0.8660254037844387
+    ],
+    "cut_threshold": 172.8385405833016,
+    "parent_pixels": 40851,
+    "new_surface": "Unobserved interior; inferred appearance, not recovered from the input"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 20461,
+      "area_plate_fraction": 0.15101706424185168,
+      "length_plate_width": 0.461839530332681,
+      "confidence": 0.4540294110774994,
+      "solidity": 0.8353474320241692,
+      "crowding": 0.3017241379310345,
+      "score": 0.5334598087870486,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 40792,
+      "area_plate_fraction": 0.30107463391591877,
+      "length_plate_width": 0.8414872798434442,
+      "confidence": 0.8495416641235352,
+      "solidity": 0.8325492637229189,
+      "crowding": 0.17784552845528456,
+      "score": 1.3624537609588396,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 40851,
+      "area_plate_fraction": 0.30151009683514407,
+      "length_plate_width": 0.8414872798434442,
+      "confidence": 0.8886550068855286,
+      "solidity": 0.8318265119120342,
+      "crowding": 0.16793893129770993,
+      "score": 1.459337293869783,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon",
+        "image clipped"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_434",
+  "material": "compact_solid",
+  "food_name": "breaded fish",
+  "input_only": true
+}

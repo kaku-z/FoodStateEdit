@@ -1,0 +1,32 @@
+[
+  {
+    "case": "foodseg_487",
+    "seed": 11,
+    "food_iou": 0.9405982187867585,
+    "food_area_ratio": 0.9570411794611083,
+    "centroid_shift_in_bite_widths": 0.01076901206449404,
+    "support_gap_pixels": 1.0,
+    "source_ingredient_occupancy": 0.0,
+    "ingredient_identity_observed": false,
+    "flags": [
+      "ingredient_identity_unconfirmed"
+    ],
+    "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+    "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+  },
+  {
+    "case": "foodseg_487",
+    "seed": 23,
+    "food_iou": 0.9195869307601151,
+    "food_area_ratio": 0.9215387222504661,
+    "centroid_shift_in_bite_widths": 0.01156793057835889,
+    "support_gap_pixels": 1.0,
+    "source_ingredient_occupancy": 0.0,
+    "ingredient_identity_observed": false,
+    "flags": [
+      "ingredient_identity_unconfirmed"
+    ],
+    "observation": "Full-frame and magnified target crop; source occupancy from full-frame only",
+    "interpretation": "SAM-derived image diagnostics; neither physical ground truth nor visual-quality pass"
+  }
+]

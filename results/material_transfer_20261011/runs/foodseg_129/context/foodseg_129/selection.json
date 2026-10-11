@@ -1,0 +1,94 @@
+{
+  "status": "selected",
+  "action": "edge_cut",
+  "confidence_floor": 0.45,
+  "weak_observation": false,
+  "chosen": {
+    "instance": 1,
+    "component": null,
+    "pixels": 6832,
+    "area_plate_fraction": 0.024085172389480363,
+    "confidence": 0.9690279960632324,
+    "crowding": 0.005545286506469501,
+    "score": 1.9506239683221853,
+    "reasons": [],
+    "action": "edge_cut",
+    "cut_geometry": "compact_sector",
+    "cut_center": [
+      203.0,
+      179.0
+    ],
+    "cut_direction": 4.71238898038469,
+    "cut_opening_degrees": 90,
+    "parent_aspect": 1.66478384761119,
+    "parent_pixels": 30497,
+    "new_surface": "Two inferred cut faces of a compact quarter portion; no observed interior ground truth"
+  },
+  "candidates": [
+    {
+      "instance": 0,
+      "component": 1,
+      "pixels": 32347,
+      "area_plate_fraction": 0.11403440738912783,
+      "length_plate_width": 0.4437400950871632,
+      "confidence": 0.4657493829727173,
+      "solidity": 0.8664800503596158,
+      "crowding": 0.06298310907529345,
+      "score": 1.1497822136029252,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 1,
+      "component": 1,
+      "pixels": 30497,
+      "area_plate_fraction": 0.1075125149827258,
+      "length_plate_width": 0.46909667194928684,
+      "confidence": 0.9690279960632324,
+      "solidity": 0.9126329807131207,
+      "crowding": 0.07696793002915452,
+      "score": 2.1921906170768004,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 2,
+      "component": 1,
+      "pixels": 38923,
+      "area_plate_fraction": 0.13721709088345202,
+      "length_plate_width": 0.46909667194928684,
+      "confidence": 0.967843234539032,
+      "solidity": 0.8657250889679715,
+      "crowding": 0.12278876170655567,
+      "score": 1.9780844337026013,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    },
+    {
+      "instance": 3,
+      "component": 1,
+      "pixels": 32284,
+      "area_plate_fraction": 0.11381231051258549,
+      "length_plate_width": 0.4437400950871632,
+      "confidence": 0.9679800271987915,
+      "solidity": 0.8671152115815909,
+      "crowding": 0.07822349570200574,
+      "score": 2.1249827488680193,
+      "reasons": [
+        "portion area",
+        "too long for shared spoon"
+      ]
+    }
+  ],
+  "selection": "SAM instances and connected components; size, completeness, isolation; no manual coordinates",
+  "case": "foodseg_129",
+  "material": "compact_solid",
+  "food_name": "dumpling",
+  "input_only": true
+}
