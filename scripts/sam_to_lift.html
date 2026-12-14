@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点中的这一块，离盘后还认得出来吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#183339;font:15px/1.58 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1320px;margin:auto;padding:22px 34px 60px}
+nav,.tools,.bar,.legend,header,.caption{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav,header,.legend,.caption{justify-content:space-between}
+nav{padding-bottom:14px;border-bottom:1px solid #ccd7cf;letter-spacing:1px;font-size:13px;color:#206b5c}
+a{color:#096651;text-underline-offset:.21em;font-weight:600}h1{font-size:clamp(22px,3.1vw,37px);margin:20px 0 3px;letter-spacing:-1px}h2{margin:26px 0 6px;font-size:22px}p{margin:4px 0 14px}small,.muted{font-size:13px;color:#4a6663}button,select{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #b9cbc4;background:#fffef9;padding:7px 14px;color:inherit}
+button.selected,#play{background:#115a50;color:white;border-color:#115a50}button:hover,a:hover{filter:brightness(.86)}
+button:disabled{opacity:.46;cursor:not-allowed}input[type=range]{accent-color:#166758;min-width:100px;flex:1}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0;position:relative}figcaption{font-weight:600;margin:8px 0;display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+img,canvas,video{width:100%;aspect-ratio:4/3;display:block;background:#e6ebe5;object-fit:contain;border-radius:9px}
+.bar{padding:12px 0 5px;font-size:14px}#clock{font:600 15px Consolas,monospace;white-space:nowrap}
+.legend{padding:5px 0 0;gap:6px}.tools{gap:6px}.legend button,.tools button{font-size:14px;padding:6px 12px}
+#info{border-top:1px solid #c4d1ca;margin-top:19px;padding:13px 0 0}
+#buttons{margin:11px 0 8px}.chosen img{outline:3px solid #17806e}
+.details{border-top:1px solid #c4d1ca;margin-top:20px}#context{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#issue{color:#af392d;font-weight:bold}#desc{background:#e4eee6;border-left:4px solid #26745c;padding:11px 14px;margin:13px 0 16px}
+details summary{cursor:pointer;font-weight:bold;margin:12px 0}
+@media(max-width:770px){main{padding:15px}.deck{grid-template-columns:1fr 1fr;gap:10px}#scene figure:first-child{grid-column:span 2;max-width:72%;width:100%;margin:auto}.bar input{order:4;flex-basis:100%}figure{font-size:13px}figcaption{display:block}figcaption small{display:block}button{padding:6px 10px}#context{grid-template-columns:1fr}h2{font-size:18px}}
+</style>
+<body><main>
+<nav><b>FOODSTATEEDIT ／ 单点选取</b><span><a href="compare.jpg">四例对照图</a>　<a href="runs.json">输入与视频摘要</a></span></nav>
+<header><h1>点中的这一块，离盘后还认得出来吗？</h1><b>6 张开发照片　·　11 段原片</b></header>
+<p>白点代表一次模拟点击，青线是 SAM3 选中的范围。左图保留原貌，中间和右边按同一帧、同一位置裁剪。</p>
+<div id="buttons" class="tools"></div>
+<div class="caption"><div id="tools" class="tools"></div><span id="status" class="muted"></span></div>
+<div id="scene" class="deck">
+<figure><figcaption>① 原图选区 <small id="place"></small></figcaption><img id="sample" alt="选中的食物区域"></figure>
+<figure><figcaption>② 三维运动控制 <small>输入给 LTX</small></figcaption><canvas id="layout"></canvas></figure>
+<figure><figcaption>③ 成片 <small>LTX-2.5　·　种子 11</small></figcaption><canvas id="output"></canvas></figure>
+</div>
+<div class="bar"><button id="play">播放</button><button id="prev" aria-label="前一帧">−1</button><button id="next" aria-label="后一帧">+1</button><input type="range" min="0" max="64" value="38" id="seek" aria-label="帧号"><span id="clock"></span><select id="speed" aria-label="播放速度"><option value="24">原速</option><option value="12" selected>半速</option><option value="6">1/4 速</option></select></div>
+<div class="legend"><div id="jumps" class="tools"></div><a id="raw">打开完整原片 ↗</a></div>
+<p id="desc"></p><p id="issue" role="alert"></p>
+<div class="caption"><h2>这张照片，分出了哪三个候选？</h2><a id="mask">选区黑白图 ↗</a></div>
+<p>三个候选都取包含点击的连通部分，面积需大于 150 像素且小于全图的 9%。绿框对应当时按 SAM3 分数选用的一块。分数是模型的预测值。</p>
+<div id="candidates" class="deck"></div>
+<p id="overlap"></p>
+<details id="info"><summary>看整张照片和完整视频</summary><div id="context"><img id="source" alt="原照片"><video id="video" controls muted playsinline loop preload="metadata"></video></div></details>
+<div class="details"><h2>从一个点到一条取食视频</h2>
+<p>单点实验只向分割模型提供照片和一个坐标。坐标取自旧选区最大内切圆中心，模拟比较理想的点击。SAM3 还分割盘面和食物，MoGe 估计深度与相机参数。规划器用选中的范围构建同一个食物网格，计算餐具接触、负载运动和原位露出。单点实验有 7 个请求未通过规划，未生成对应视频。</p>
+<p>对 11 个已生成的请求，最初三维食物标签与选区均逐像素一致。成片仍可能漏掉焦边、邻食重叠或在原位留下残块。滑块只切换已生成的帧，画面中没有再贴回原图。本页使用单点实验原始记录，与后续十项联合动作实验分开。</p>
+</div></main>
+<script src="runs.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const remarks={
+potato:'看浅色盘面上的斜尖和焦边。对比叉取与勺托，观察遮挡怎样影响辨认。',
+broccoli:'看左侧的梗何时离开盘面。抬起后与旁边一朵重叠，可展开原片确认两者位置。',
+pineapple:'看最靠左的小果块。抬起后，原来的棱角、颜色和长宽比是否还在？',
+roast:'选区漏了右上部分深色烤边。末帧可在原处看见一条窄边。下方的第三个候选更接近之前圈定的整块。',
+chicken:'酱色相近，容易把底层看成原鸡肉。请同时看负载的浅色斑点和原位置。',
+sausage:'注意外侧红皮和浅色切面。右边的黄色邻块不应被一并带走。'}
+let active,rec,sprite,frame=38,playing=false,token=0,then=0,step=0,ready=false
+function button(text,click,on=false){const e=document.createElement('button');e.textContent=text;e.onclick=click;e.classList.toggle('selected',on);return e}
+function stop(){playing=false;cancelAnimationFrame(token);$('play').textContent='播放'}
+function draw(f){
+ frame=f;$('seek').value=f;$('clock').textContent='f'+String(f).padStart(2,'0')+' / 64'
+ if(!ready)return
+ ;['layout','output'].forEach((id,j)=>{
+ const canvas=$(id);const w=rec.w,h=rec.h
+ canvas.getContext('2d').drawImage(sprite,(f%10)*w,(2*Math.floor(f/10)+j)*h,w,h,0,0,w,h)
+ })
+}
+function jump(f){stop();draw(Math.max(0,Math.min(64,f)))}
+function tick(t){if(!playing)return;draw((step+Math.floor((t-then)*Number($('speed').value)/1000))%65);token=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){stop();return}if(!ready)return;then=performance.now();step=frame;playing=true;$('play').textContent='暂停';token=requestAnimationFrame(tick)}
+$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1)
+$('seek').oninput=e=>jump(+e.target.value);$('speed').onchange=()=>{step=frame;then=performance.now()}
+$('info').ontoggle=()=>{if(!$('info').open)$('video').pause()}
+for(const [n,t] of [[0,'原图'],[21,'接近'],[30,'固定'],[38,'起步'],[46,'移动'],[64,'末帧']])$('jumps').append(button(t+' '+n,()=>jump(n)))
+function choose(p,r){
+ stop();ready=false;$('play').disabled=true;active=p;rec=r;$('issue').textContent=''
+ const path=p.id+'/'+r.kind
+ $('buttons').replaceChildren(...plates.map(a=>button(a.cn,()=>choose(a,a.runs[0]),a===p)))
+ $('tools').replaceChildren(...p.runs.map(a=>button(a.cn,()=>choose(p,a),a===r)))
+ $('status').textContent=p.failed.length?p.failed.join('、')+'未通过规划':'三种餐具都有视频'
+ $('place').textContent=p.cn+' · '+p.px[p.candidate]+' 像素'
+ $('sample').src=path+'_reference.png';$('raw').href=$('video').src=path+'.mp4'
+ $('mask').href=p.id+'/selected.png';$('source').src=p.id+'/photo.png'
+ $('desc').textContent=remarks[p.name]
+ $('candidates').replaceChildren(...p.score.map((s,i)=>{
+ const q=document.createElement('figure')
+ if(i===p.candidate)q.className='chosen'
+ q.innerHTML='<img alt="分割候选" src="'+p.id+'/c'+i+'.png"><figcaption>候选 '+(i+1)+(i===p.candidate?' · 已用':'')+'<small>预测 '+s.toFixed(3)+' · '+p.px[i]+' px'+(p.admissible[i]?'':' · 超出面积范围')+'</small></figcaption>'
+ return q}))
+ $('overlap').textContent='这个选区和原先指定范围的交并比为 '+p.iou.toFixed(3)+'。旧选区本身可能有误差，未用它改选候选。'
+ for(const id of ['layout','output']){$(id).width=r.w;$(id).height=r.h}
+ const current=new Image();sprite=current
+ current.onload=()=>{if(sprite!==current)return;ready=true;$('play').disabled=false;draw(frame)}
+ current.onerror=()=>{$('issue').textContent='无法读取本次裁剪图，请确认已完整解压。'}
+ current.src=path+'.png'
+ draw(frame)
+}
+choose(plates[0],plates[0].runs[0])
+</script></body></html>

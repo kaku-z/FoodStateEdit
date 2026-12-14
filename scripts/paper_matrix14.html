@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodStateEdit · Paired frames</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#182e34;font-family:system-ui,-apple-system,"Segoe UI","Microsoft Yahei",sans-serif;font-size:14px}
+header,main,footer{max-width:1720px;margin:auto;padding:0 clamp(14px,3.2vw,56px)}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{height:auto;padding-top:17px;padding-bottom:17px;justify-content:space-between;border-bottom:1px solid #cdd9d5}
+nav{gap:16px}a{color:#036b64;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fc993c;outline-offset:2px}
+.brand{text-transform:uppercase;font-size:12px;letter-spacing:.16em;font-weight:750}
+h1{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.025em;margin:0 0 5px;line-height:1.18}h2{font-size:19px;letter-spacing:-.01em;margin:0}h3{font-size:15px;line-height:1.3;margin:0;color:#274447}
+p,summary{line-height:1.55;margin:7px 0}p,.note,.tag{color:#50686a}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#036961}button,select{border:1px solid #bfcfca;background:white;padding:7px 11px;border-radius:6px;min-height:34px}
+button:hover{border-color:#31756c}button[aria-pressed="true"]{color:white;background:#065d56;border-color:#065d56}
+button[disabled]{cursor:wait;opacity:.58}.segment{display:flex;gap:2px;background:#eceee7;padding:2px;border-radius:8px}
+.segment button{padding:4px 10px;min-height:28px;border-width:0;background:transparent;font-size:13px}
+.segment button[aria-pressed="true"]{background:#162f35}
+.pick{display:grid;grid-template-columns:minmax(124px,174px) minmax(0,1fr);align-items:center;gap:24px;padding:18px 0}
+.canvasbox{position:relative;overflow:hidden;border-radius:5px;background:#ddd}canvas{display:block;width:100%}.pt{font-variant-numeric:tabular-nums}
+.action{margin-top:10px}select{font-weight:650;min-width:206px;max-width:100%}.caption{font-size:13px}
+.controls{display:flex;align-items:center;gap:13px;padding:10px 14px;margin-bottom:12px;color:#f8fbfa;background:#143439;border-radius:8px;flex-wrap:wrap}
+.controls button{color:white;background:#22494e;border:1px solid #477075;padding:3px 11px;min-height:30px}
+.controls button[aria-pressed="true"]{background:#f7cf77;color:#142f35;border-color:#f7cf77}.controls output{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.03em}
+input[type=range]{flex:1;min-width:95px;accent-color:#f7cf77}.controls [role=status]{font-size:12px;color:#bad4d0}
+.pairs{display:grid;grid-template-columns:repeat(var(--pictures),minmax(0,1fr));gap:clamp(8px,1vw,18px)}
+.pair{min-width:0}.topline,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.topline small{font-variant-numeric:tabular-nums;color:#577073}.topline{margin-bottom:9px}.pair>a{display:inline-block;font-size:13px;margin-top:9px}
+figure{margin:0;position:relative;display:block;border-radius:5px;overflow:hidden;background:#dfe5df}
+figure+figure{margin-top:7px}figcaption{display:flex;justify-content:space-between;align-items:center;background:#e7ece7;font-variant-numeric:tabular-nums;padding:5px 8px;font-size:12px;gap:2px;flex-wrap:wrap}
+figure:nth-of-type(2) figcaption{background:#cee6df;color:#0e514b}
+figcaption strong{font-size:12px;font-weight:680}figure video{width:100%;aspect-ratio:4/3;display:block;background:#dee4e0}
+figure a{display:block;text-decoration:none;color:inherit}figure a:hover figcaption{background:#ffd983;color:#122b31}
+details{border-top:1px solid #c8d5d0;margin-top:15px;padding:6px 0 11px}summary{color:#18695f;cursor:pointer}
+#copy{font-size:14px;color:#354f52;max-width:75em}#key{max-width:92ch}
+.over{margin-top:24px;padding-top:20px;border-top:1px solid #c7d4ce}#chart{display:grid;gap:3px;grid-template-columns:minmax(180px,1.2fr) repeat(var(--cols),minmax(80px,1fr));align-items:stretch}
+#chart>*{min-height:35px;padding:5px 9px;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.24}
+#chart .rowname{text-align:left;justify-content:flex-start}#chart strong{font-weight:640}
+#chart button{border-radius:3px;border:1px solid transparent;font-variant-numeric:tabular-nums}#chart button.current{border-color:#152c2c}
+#chart button:hover{box-shadow:inset 0 0 0 1.5px #152c2c}.lift{background:#c2e6db;color:#124b42}.lost{background:#ffd6b5;color:#753709}.stay{background:#edf0e8}.miss{background:#e6e1dd;color:#50433a}
+.legends span{padding:4px 8px;display:inline-block;margin:0 5px 5px 0;border-radius:4px;font-size:13px}.wide{overflow:auto;padding:4px 0 8px}#summary{font-variant-numeric:tabular-nums}
+footer{padding-top:20px;padding-bottom:28px}footer p{max-width:108ch}#summary{font-size:13px}
+dialog{border:1px solid #9fb1aa;max-width:96vw;width:min(750px,94vw);border-radius:8px;padding:12px}dialog::backdrop{background:#081721bb}dialog canvas{margin:10px auto;max-width:640px}.view{background:#ebeee9;display:block;padding:0;width:100%;margin:0;border:0;min-height:0}.view:hover{outline:2px solid #0f786b}
+@media(max-width:1120px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-bottom:12px}#incol{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#incol .topline{grid-column:1/-1;min-height:unset;display:flex;margin-bottom:0}#incol figure+figure{margin:0}#incol a{grid-column:1/-1;margin-top:0}.pair>a{margin-top:6px}.controls{gap:9px}}
+@media(max-width:670px){.pick{grid-template-columns:94px minmax(0,1fr);gap:11px}.pick h1{font-size:19px}.pick p{font-size:12px}select{min-width:0;width:100%}.pick .action{gap:6px}.caption{font-size:12px}
+.controls{display:grid;grid-template-columns:auto auto auto 1fr auto;gap:7px;padding:9px}#marks{grid-row:2;grid-column:1/-1}.controls [role=status]{grid-column:1/-1;grid-row:3}.topline h3{font-size:13px}
+#chart{grid-template-columns:minmax(100px,1.1fr) repeat(var(--cols),minmax(55px,1fr));min-width:325px}
+#chart>*{padding:6px 2px;font-size:11px;word-break:break-word}figcaption{font-size:10px;padding:4px}figcaption strong{font-size:11px}.topline{min-height:3.3em;display:block}.topline small{font-size:10px}
+.brand{font-size:10px}nav{gap:11px;font-size:12px}h2{font-size:17px}.pair>a{font-size:12px}#marks button{font-size:11px;padding:4px 7px}}
+@media print{nav,.controls,.pair>a,details,.segment{display:none}.pairs{grid-template-columns:repeat(var(--pictures),minmax(0,1fr))}.over{break-before:page}.pick{grid-template-columns:150px 1fr}.topline h3{font-size:11px}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<header><span class="brand">FoodStateEdit &nbsp; / &nbsp; Seed 11</span><nav><a id="back" href="guide.html"></a><a id="motion" href="models.html"></a><div class="segment" id="languages"><button lang="zh" data-l="zh">中文</button><button lang="en" data-l="en">EN</button><button lang="ja" data-l="ja">日本語</button></div></nav></header>
+<main>
+<section class="pick"><div class="canvasbox"><canvas id="input" width="640" height="480"></canvas></div><div>
+<h1 id="headline"></h1><p id="sub"></p>
+<div class="line action"><select id="select" aria-label="Scene"></select><span class="caption" id="selectnote"></span><a id="jump" href="#matrix"></a></div>
+</div></section>
+<section class="controls"><output id="position"></output><button id="prev" aria-label="Previous frame">−</button><button id="next" aria-label="Next frame">+</button><input id="range" type="range" min="0" max="64" step="1" aria-label="Position in clip"><span id="fraction" class="pt"></span><div class="line" id="marks"></div><span role="status" id="message"></span></section>
+<section class="pairs" id="pairs"></section>
+<p class="note caption" id="obs"></p>
+<details><summary id="prompt"></summary><p id="copy"></p></details>
+<section class="over" id="matrix"><div class="legend"><h2 id="overview"></h2><div class="segment"><button id="color">RGB</button><button id="dist"></button></div></div>
+<p id="key"></p><div class="legends" id="legends"></div>
+<div class="wide"><div id="chart"></div></div><p id="summary"></p>
+</section></main>
+<footer><p id="caveat"></p><a id="download" href="models/clips.csv"></a></footer>
+<dialog id="larger"><div class="topline"><h2 id="canvaslabel"></h2><button id="close" aria-label="Close">×</button></div><canvas width="640" height="480" id="magnified"></canvas></dialog>
+<script src="models/catalog.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),data=CATALOG, params=new URLSearchParams(location.hash.slice(1))
+const models=Object.keys(data.labels)
+document.documentElement.style.setProperty('--cols',models.length)
+document.documentElement.style.setProperty('--pictures',models.length+1)
+const labels={
+lower_left:['左下的西兰花','Lower-left floret','左下のブロッコリー'],
+upper:['上方的西兰花','Upper floret','上のブロッコリー'],
+lower_right:['右下的西兰花','Lower-right floret','右下のブロッコリー'],
+potato:['土豆角','Potato wedge','ポテト'],
+broccoli:['西兰花','Broccoli','ブロッコリー'],pineapple:['菠萝','Pineapple','パイナップル'],roast:['烤土豆','Roast potato','ローストポテト'],sausage:['香肠','Sausage','ソーセージ'],chicken:['鸡肉','Chicken','チキン'],
+spoon:['勺','Spoon','スプーン'],chopsticks:['筷','Chopsticks','箸'],fork:['叉','Fork','フォーク']}
+let lang=params.get('lang')||'zh', key=params.get('key')||'upper',t=+(params.get('f')||60), metric='d', generation=0,columns=[],seeking=false
+const $t=(...words)=>words[['zh','en','ja'].indexOf(lang)]
+function name(k){
+ if(data.keys.indexOf(k)<3)return $t(...labels[k])
+ const [dish,tool]=k.split('_')
+ return $t(...labels[tool])+' · '+$t(...labels[dish])
+}
+const item=(model,k)=>data.menu[model+'/'+k+'/11']
+function div(tag,cls,text){
+ let o=document.createElement(tag)
+ if(cls)o.className=cls
+ if(text!==undefined)o.textContent=text
+ return o
+}
+function set(id,...texts){$(id).textContent=$t(...texts)}
+function active(b,ok){b.setAttribute('aria-pressed',String(ok))}
+function getMargin(k,model,role,m){
+ const r=item(model,k), v=r.entries[role][m], i=r.target
+ return v[i]-Math.max(v[(i+1)%3],v[(i+2)%3])
+}
+function format(x){return (x>0?'+':'')+(Math.abs(x)<.05&&x!==0?x.toFixed(3):x.toFixed(1))}
+function draw(){
+ active($('color'),metric==='d');active($('dist'),metric==='m')
+ const stats={},el=$('chart'),u=metric==='d'?$t('RGB 级','levels','階調'):'px'
+ el.replaceChildren(div('strong','rowname',$t('动作 / seed 11','Action / seed 11','動作 / seed 11')))
+ for(const m of models){
+  el.append(div('strong','',data.labels[m]))
+  stats[m]=[0,0]
+ }
+ const pick=k=>{key=k;mount();window.scrollTo(0,0)}
+ const rows=data.keys.slice(3).sort((a,b)=>['fork','spoon','chopsticks'].indexOf(a.split('_')[1])-['fork','spoon','chopsticks'].indexOf(b.split('_')[1]))
+ for(const k of rows){
+  const left=div('button','rowname',name(k))
+  if(k===key)left.classList.add('current')
+  left.onclick=()=>pick(k);el.append(left)
+  for(const m of models){
+   const [a,b]=['photo','planned'].map(r=>getMargin(k,m,r,metric))
+   stats[m][0]+=+(a>0);stats[m][1]+=+(b>0)
+   const state=(a>0?(b>0?'stay':'lost'):(b>0?'lift':'miss'))
+   const text=format(a)+' → '+format(b)
+   const cell=div('button',state,text)
+   cell.title=data.labels[m]+'  /  '+name(k)+'  /  '+text+' '+u
+   cell.onclick=()=>pick(k);el.append(cell)
+   if(k===key)cell.classList.add('current')
+  }
+ }
+ el.append(div('strong','rowname',$t('目标居首 · 共 10 项','Ranked first / 10','対象が最大 / 全10件')))
+ for(const m of models)el.append(div('strong','',stats[m][0]+' → '+stats[m][1]))
+ set('key','数字是指定处减去另两处中较大值的差，左为图文，右为加规划。正数表示指定处排第一。点任意一行看对应原片。单位为 '+u+'。','Each value is the target minus the larger of two comparison sites, before and after adding the plan. A positive value ranks the target first. Open a row to see its clips. Unit in '+u+'.','指定箇所の値から、ほかの2か所のうち大きい方を引いた差です。左が画像と指示文だけ、右が計画を加えた場合です。正なら指定箇所が最大です。行を選ぶと動画を確認できます。単位は '+u+' です。')
+ set('summary','只统计 6 张照片的 10 项可行请求。前三个同盘点选单独看，不重复计入。表中用更强的邻物判断名次，论文里的 D 和 M 差值则用两处邻物平均。','Ten feasible requests on six photographs. The three selections on a single plate are separate. This table uses the stronger neighbor for rank, whereas D and M subtract the mean of both neighbors.','6枚の写真で実行可能な10動作を集計しました。同じ皿での3か所の指定は別に示しています。順位には大きい方の値を使い、本文の D と M は2か所の平均を引きます。')
+}
+let frames=null, displayed=-1
+const count=480*640
+function enlarge(i){
+ const p=i?'guideFrame':'photoFrame'
+ $('canvaslabel').textContent=$(p).parentElement.nextElementSibling.innerText
+ $('magnified').getContext('2d').drawImage($(p),0,0);$('larger').showModal()
+}
+$('close').onclick=()=>$('larger').close()
+function paint(){
+ if(!frames)return
+ const dest=$('guideFrame').getContext('2d'), frame=t
+ const raster=dest.createImageData(640,480), offset=frame*3*count
+ const px=frames.subarray(offset,offset+count*3), buf=raster.data
+ for(let i=0,j=0;i<buf.length;){buf[i++]=px[j++];buf[i++]=px[j++];buf[i++]=px[j++];buf[i++]=255}
+ dest.putImageData(raster,0,0)
+ $('sourceAt').textContent='f '+frame+' / 64'
+ displayed=frame
+ renderNotice()
+}
+async function inflate(data,g,k){
+ const buf=Uint8Array.from(atob(data.raw),c=>c.charCodeAt(0))
+ const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+ const all=new Uint8Array(await new Response(stream).arrayBuffer())
+ if(g!==generation)return
+ if(all.length!==128+65*3*count||data.key!==key||k!==key||all[0]!==147)throw Error(k+' conditioning')
+ const px=all.subarray(128),size=3*count
+ for(let f=1;f<65;f++){
+   const a=new Uint32Array(px.buffer,128+f*size,size/4), b=new Uint32Array(px.buffer,128+(f-1)*size,size/4)
+   for(let i=0;i<a.length;i++)a[i]^=b[i]
+ }
+ const digest=await crypto.subtle.digest('SHA-256',px.subarray(0,size))
+ if(g!==generation)return
+ if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==data.rgb[0])throw Error('input SHA')
+ frames=px
+ const ctx=$('photoFrame').getContext('2d'),im=ctx.createImageData(640,480)
+ for(let j=0,i=0;i<im.data.length;){im.data[i++]=px[j++];im.data[i++]=px[j++];im.data[i++]=px[j++];im.data[i++]=255}
+ ctx.putImageData(im,0,0)
+ $('photoFrame').parentElement.disabled=false;$('guideFrame').parentElement.disabled=false
+ paint()
+}
+function inputs(){
+ const g=generation,k=key
+ frames=null;displayed=-1
+ const col=div('div','pair'),head=div('div','topline'),fram=div('small','pt')
+ col.id='incol';fram.id='sourceAt'
+ head.append(div('h3','',$t('输入','Inputs','入力')),fram)
+ col.append(head)
+ for(let i=0;i<2;i++){
+  const fig=div('figure'),bt=div('button','view'),c=div('canvas'),cc=div('figcaption')
+  c.id=i?'guideFrame':'photoFrame';c.width=640;c.height=480
+  bt.disabled=true
+  bt.title=$t('放大输入','Inspect input','入力を拡大')
+  bt.onclick=()=>enlarge(i)
+  const lab=i?$t('三维控制图','3D motion plan','3D動作計画'):$t('原始照片','Input photograph','元の写真')
+  cc.append(div('strong','',lab),div('span','','640 × 480'))
+  bt.append(c);fig.append(bt,cc);col.append(fig)
+ }
+ const dl=div('a','',$t('控制帧摘要 ↗','Frame digests ↗','フレームのハッシュ ↗'))
+ dl.href='conditions/manifest.json';col.append(dl);$('pairs').append(col)
+ const s=div('script')
+ s.src='conditions/'+k+'.js'
+ s.onerror=()=>{throw Error('Missing '+k)}
+ s.onload=()=>{const a=s.plan;s.remove();s.plan=null;if(g===generation)inflate(a,g,k)}
+ document.head.append(s)
+}
+function renderNotice(){
+ if(displayed!==t){set('message','对齐中','Seeking','読み込み中');return}
+ set('message',seeking?'对齐中':'已对齐',seeking?'Seeking':'Aligned',seeking?'読み込み中':'表示完了')
+}
+function shoot(){
+ const thisGen=generation
+ $('range').value=t;$('position').value='f '+String(t).padStart(2,'0')+' / 64'
+ $('fraction').textContent=Math.round(t*100/64)+'%'
+ for(const b of $('marks').children)active(b,+b.dataset.at===t)
+ seeking=true;renderNotice();paint()
+ const f=t
+ for(const c of columns){
+  c.ht.textContent='f '+Math.round(t*(c.n-1)/64)+' / '+(c.n-1)
+  for(const v of c.vid){
+   const wanted=(Math.round(t*(c.n-1)/64)+.20)/24
+   v.onseeked=()=>{if(thisGen!==generation||t!==f)return
+    if(columns.every(p=>p.vid.every(v=>v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-(Math.round(t*(p.n-1)/64)+.20)/24)<.003))){seeking=false;renderNotice()}
+   }
+   if(v.readyState>=1)v.currentTime=wanted
+  }
+ }
+}
+function mount(){
+ generation++;const g=generation,r=item(models[0],key)
+ $('select').value=key;$('copy').textContent=r.prompt
+ set('selectnote',data.keys.indexOf(key)<3?'同一盘，换个位置':'十个动作',data.keys.indexOf(key)<3?'Same plate, another target':'Ten actions',data.keys.indexOf(key)<3?'同じ皿で位置を指定':'10種類の動作')
+ $('input').getContext('2d').clearRect(0,0,640,480)
+ const im=new Image()
+ im.onload=()=>{if(g!==generation)return
+  const ctx=$('input').getContext('2d')
+  ctx.drawImage(im,0,0)
+  const [x,y]=data.sites[r.dish][r.target]
+  ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.strokeStyle='#10282f';ctx.lineWidth=11;ctx.stroke()
+  ctx.lineWidth=6;ctx.strokeStyle='#ffdb65';ctx.stroke()
+ }
+ im.src='photos/'+r.dish+'.png'
+ for(const c of columns)for(const v of c.vid){v.onseeked=null;v.onloadedmetadata=null;v.onerror=null;v.removeAttribute('src');v.load()}
+ columns=[];$('pairs').replaceChildren();inputs()
+ for(const model of models){
+  const a=item(model,key)
+  if(a.prompt!==r.prompt||a.target!==r.target||a.dish!==r.dish)throw Error(model+' assignment')
+  const col=div('div','pair'),head=div('div','topline'),ht=div('small','pt')
+  head.append(div('h3','',data.labels[model]),ht)
+  col.append(head)
+  const vids=[]
+  for(const role of ['photo','planned']){
+   const rec=a.entries[role],fig=div('figure'),v=div('video'),caption=div('figcaption'),link=div('a')
+   const text=role==='photo'?$t('照片和文字','Photo + text','画像と指示文'):$t('加取食规划','With plan','計画を追加')
+   v.muted=true;v.playsInline=true;v.preload='auto'
+   v.onloadedmetadata=()=>{if(g===generation){
+     if(Math.abs(v.duration-rec.n/24)>.003)throw Error('Duration '+v.src)
+     v.currentTime=(Math.round(t*(rec.n-1)/64)+.2)/24
+   }}
+   v.onerror=()=>{if(g===generation)throw Error('Decode '+rec.path)}
+   link.href=rec.path;link.target='_blank';link.rel='noopener'
+   link.title=$t('打开原片','Open raw video','元動画を開く')
+   caption.append(div('strong','',text),div('span','pt',rec.n+' f'))
+   link.append(v,caption);fig.append(link);col.append(fig)
+   vids.push(v);v.src=rec.path
+  }
+  const link=div('a','',$t('双路原速播放 ↗','Play pair at 1× ↗','2本を等速で再生 ↗'))
+  link.href='models.html#model='+model+'&key='+key+'&seed=11&lang='+(lang==='zh'?'zh':'en')
+  col.append(link);$('pairs').append(col)
+  columns.push({ht,n:a.entries.photo.n,vid:vids})
+ }
+ draw();shoot()
+}
+function change(v){t=Math.max(0,Math.min(64,v));shoot()}
+function boot(){
+ if(!data.keys.includes(key)||!Number.isInteger(t)||t<0||t>64||!['zh','ja','en'].includes(lang))throw Error('Invalid comparison')
+ document.documentElement.lang=lang
+ set('back','总览','Guide','概要');set('motion','原速播放','Real time','等速再生')
+ $('back').hidden=!data.full
+ set('headline','同一口，换个视频模型','One target across video models','同じ一口を、別の動画モデルで')
+ set('sub','金色圆圈标出目标。各列内照片、提示词和种子都相同。只在下排加入运动规划。','Gold marks the target. Within each column the photograph, prompt and seed match. The lower row also gets the motion plan.','黄色の丸が対象です。各列で写真、指示文、シードをそろえ、下段だけに動作計画を加えました。')
+ set('jump','十项明细 ↓','All ten actions ↓','動作ごとの結果 ↓')
+ set('obs','输入栏显示各模型转换前的原图与控制图。其余各栏可点击打开原速视频。65 帧与 124 帧按相对进度对齐，动作阶段可能不同。','Inputs precede model-specific processing. Click any output frame for the raw video. The 65- and 124-frame clips align by relative time, which may differ from action phase.','入力欄はモデルごとの変換前の画像です。生成した動画を押すと等速で再生できます。65フレームと124フレームは再生時間の割合で並べており、動作の段階は必ずしも一致しません。')
+ set('prompt','查看共同英文提示词','Show the shared prompt','共通の英語の指示文')
+ set('overview','哪一处变化最大？','Where is the strongest response?','一番変化したのはどこか')
+ set('dist','位移','Displacement','移動量')
+ set('caveat','RGB 读数比较 f55–64 与各片的首帧。位移对每处九个点取同一时窗的均值，不可见的点记零。遮挡、相机移动或追踪丢失都会影响结果。单个种子只作样例，两个指标均不能证明拿对了同一块食物。','RGB compares f55–64 with each clip’s first frame. Displacement averages nine points per site over the same window, with invisible points contributing zero. Occlusion, camera motion and tracking loss affect the readings. One seed illustrates behavior. Neither measurement establishes instance identity.','RGBは各動画の先頭と終盤（f55〜64）を比較します。移動量は各位置の9点について同じ区間で平均し、不可視の点はゼロとして扱います。遮蔽やカメラ移動、追跡の誤りでも値は変わります。シードは1つで、元の食材と同じ一切れかどうかは判断できません。')
+ set('download','查看各片数值 CSV','Clip measurements · CSV','動画ごとの計測値 CSV')
+ for(const el of $('languages').children){active(el,el.dataset.l===lang);el.onclick=()=>{lang=el.dataset.l;boot()}}
+ $('select').replaceChildren()
+ for(const k of data.keys){const opt=div('option','',name(k));opt.value=k;$('select').add(opt)}
+ $('legends').replaceChildren()
+ for(const [cl,zh,en,ja] of [['lift','新居首','Gained first','新たに最大'],['stay','保持首位','Stayed first','最大のまま'],['lost','失去首位','Lost first','最大から低下'],['miss','均未居首','Neither first','どちらも最大でない']])$('legends').append(div('span',cl,$t(zh,en,ja)))
+ $('marks').replaceChildren()
+ for(const a of [0,19,28,35,48,60,64]){const b=div('button','',String(a));b.dataset.at=a;b.onclick=()=>change(a);$('marks').append(b)}
+ mount()
+}
+$('select').onchange=e=>{key=e.target.value;mount()}
+$('range').oninput=e=>change(+e.target.value)
+$('prev').onclick=()=>change(t-1);$('next').onclick=()=>change(t+1)
+$('color').onclick=()=>{metric='d';draw()};$('dist').onclick=()=>{metric='m';draw()}
+$('jump').onclick=e=>{e.preventDefault();$('matrix').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();change(t+(e.key==='ArrowLeft'?1:-1))}
+})
+boot()
+</script>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which bite moved? · FoodStateEdit</title>
+<style>
+:root{--bg:#f3f5f2;--ink:#142f3b;--accent:#006e65;--dim:#49616a;--rule:#cfdbd8;--paper:white;--signal:#ffcf7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1570px;padding:0 clamp(15px,3vw,49px) 25px;margin:auto}a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}header,nav,.flex,.switch,.player,.foot,.panelhead,figcaption,.menu{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{gap:8px}header,.foot,.panelhead,figcaption{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding:14px 0}.brand{font-size:13px;font-weight:750;letter-spacing:.1em}.logo{color:var(--accent);font-weight:800}.kicker{color:var(--dim);font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:650}button,select,.navlink{font:inherit;color:var(--ink);background:var(--paper);padding:7px 13px;cursor:pointer;border:1px solid #bccecb;border-radius:6px;white-space:nowrap;text-decoration:none}.navlink,header button{font-size:13px}button:hover,select:hover,.navlink:hover{background:#dceee8}button[aria-pressed=true],.solid{background:#124940;color:white;border-color:#124940}.solid:hover{background:#1c6359}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f8a541;outline-offset:2px}h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(28px,3.4vw,45px)}h2{font-size:clamp(24px,2.5vw,32px)}h3{font-size:18px}p,.muted{color:var(--dim)}.hero{padding:23px 0 16px}.hero p,.intro{margin:7px 0 0;max-width:1050px;font-size:16px}.switch{border-bottom:1px solid var(--rule);gap:22px;margin-bottom:15px}#models button{color:var(--dim);font-size:16px;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 0}#models button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:700}#models button:hover{color:var(--ink)}.menu{margin:10px 0;gap:9px}.menu select{max-width:100%}#case{font-weight:620;max-width:min(350px,90vw)}#pick{display:flex;flex-wrap:wrap;gap:7px}.spacer{flex:1}.share{color:var(--dim);font-size:13px}#casehint{font-size:14px;margin:9px 0 15px}.card{background:#fff;border-radius:9px;border:1px solid var(--rule);overflow:hidden}#views{display:grid;grid-template-columns:.81fr 1fr 1fr;gap:13px;align-items:start}#views.triple{grid-template-columns:.89fr 1fr 1fr 1fr}figure{margin:0;min-width:0}figcaption{padding:10px 13px;font-size:15px;font-weight:680;min-height:46px;gap:3px}figcaption a{font-weight:480;font-size:12px}figcaption strong{font-weight:650}.planned figcaption{color:white;background:var(--accent)}.planned a{color:white}video,canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e5e9e5}.media{position:relative}.media video{cursor:zoom-in}#ref{border-color:#bacbc8}.notes{padding:10px 13px}.notes p{font-size:13px}.notes .flex{gap:10px}.score{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;line-height:1.15;font-variant-numeric:tabular-nums}.score span{font-size:17px;font-weight:650}.score small{color:var(--dim);font-size:12px;font-weight:450}.score+.muted{margin-top:6px;font-size:12px}.pill{font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:600;border:1px solid var(--rule);border-radius:50px;padding:2px 11px;color:var(--dim)}.player{margin:15px 0 10px}.player input{min-width:105px;flex:1;accent-color:var(--accent);cursor:pointer}.player button,.player select{padding:6px 12px;font-size:14px}#counter{font-size:14px;min-width:105px;font-variant-numeric:tabular-nums}#jump{display:flex;gap:8px;flex-wrap:wrap}#jump button{font-size:13px;background:transparent;border:1px solid #c4d2cb;padding:4px 10px}#jump button:hover{background:#dfe8e3}.fine{font-size:13px;margin-top:10px;max-width:1130px}.stripe{margin:16px 0;background:#e4efeb;border-radius:5px;padding:13px 17px;border-left:4px solid var(--accent)}.stripe p{color:var(--ink)}details{border-top:1px solid var(--rule);padding:12px 0}details summary{cursor:pointer;font-weight:640}details p{margin:9px 0;max-width:1080px}.panel{border-top:1px solid var(--rule);margin-top:20px;padding:26px 0 10px}#proof{display:block;margin:13px 0 0;width:100%;height:auto;border:1px solid var(--rule);background:white}.panelhead{align-items:baseline;margin-bottom:9px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;margin-top:11px;background:white}th,td{padding:9px 12px;border-bottom:1px solid #d9e5df;text-align:right}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}th{font-weight:600;background:#e6eee9}tr.planned td{font-weight:640;color:var(--accent)}tr.active td:first-child{box-shadow:inset 4px 0 0 var(--accent)}.foot{font-size:13px;border-top:1px solid var(--rule);margin-top:20px;padding-top:15px}.gallery{display:grid;grid-template-columns:1fr 248px;gap:16px}#reel{aspect-ratio:16/9;background:#122f3c}#chapters button{font-size:13px;width:100%;margin:3px 0;text-align:left}#chapters h3{font-size:15px;padding:0 0 4px;margin:12px 0 0}#chapters h3:first-child{margin-top:0}dialog{border:0;padding:12px;background:#fff;border-radius:9px;max-width:95vw}dialog::backdrop{background:rgba(2,19,23,.8)}#zoom{width:min(1000px,91vw);max-height:77vh;background:#11242b}#err{color:#9a310a;font-weight:700}button:disabled{opacity:.5;cursor:default}
+@media(max-width:1050px){#views.triple,#views{grid-template-columns:repeat(2,1fr)}.switch{gap:12px}.gallery{grid-template-columns:1fr}#chapters button{width:auto;margin:3px}.menu .spacer{display:none}}
+@media(max-width:620px){#views.triple,#views{grid-template-columns:1fr}#ref{display:grid;grid-template-columns:43% 1fr;align-items:center}#ref figcaption{grid-column:1/-1}figcaption{min-height:38px}.switch{gap:6px 12px}#models button{font-size:14px;padding:6px 0}.hero p,#casehint,.intro{font-size:14px}.hero{padding:16px 0 9px}#pick button,.menu select{padding:6px 9px;font-size:14px}#case{width:100%}#jump button{font-size:12px}#views{gap:8px}.panel{margin-top:14px}.player{gap:7px}.player input{order:10;flex-basis:100%}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span class="logo">FOODSTATEEDIT</span> &nbsp; / &nbsp; <span id="brand"></span></div><nav id="nav"><a class="navlink" id="allSix" hidden></a><a class="navlink" id="ablate" hidden></a><a class="navlink" id="film" href="#playback"></a><a class="navlink" id="csv" href="models/clips.csv"></a><button id="language"></button></nav></header>
+<section class="hero"><h1 id="title"></h1><p id="subtitle"></p></section>
+<div class="switch" id="models" role="group" aria-label="Models"></div>
+<div class="menu"><div id="pick"></div><select aria-label="Photograph and pickup" id="case"></select><div class="spacer"></div><label class="kicker" for="seed">Seed</label><select id="seed"></select><button id="next"></button></div>
+<p id="casehint"></p>
+<div id="views"></div>
+<div class="player"><button id="play" class="solid"></button><button id="minus" aria-label="Previous frame">−1</button><button id="plus" aria-label="Next frame">+1</button><input id="at" type="range" min="0" max="64" value="0" aria-label="Frame"><span id="counter"></span><select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select><label><input type="checkbox" checked id="loop"><span id="lp"></span></label></div>
+<div id="jump"></div><p id="err" role="alert"></p>
+<div class="stripe"><p id="read"></p></div>
+<details><summary id="caption"></summary><p id="prompt" lang="en"></p><p id="settings"></p></details>
+<details><summary id="metrichead"></summary><p id="metrics"></p><div class="scroll"><table id="values"></table></div></details>
+<section class="panel" id="plate"><div class="panelhead"><h2 id="gridtitle"></h2><nav><a class="navlink" id="enlarge"></a><a class="navlink" id="pdf"></a></nav></div><p id="gridinfo"></p><img id="proof" alt="Three locations named in the request and the paired outputs next to measured site changes"></section>
+<section class="panel"><div class="panelhead"><h2 id="tabletitle"></h2><a class="navlink" href="models/summary.csv" id="summary"></a></div>
+<p id="scope"></p><div id="scopeopts" class="menu"></div><div class="scroll"><table id="all"></table></div><p class="fine" id="caution"></p></section>
+<section id="playback" class="panel"><div class="panelhead"><h2 id="reeltitle"></h2><a class="navlink" id="download" href="models/comparison.mp4" download></a></div>
+<div class="gallery"><video id="reel" controls preload="metadata" muted playsinline src="models/comparison.mp4"></video><div id="chapters"></div></div><p class="fine" id="playerNote"></p></section>
+<div class="foot"><span id="limits"></span><nav id="docs"></nav></div>
+</main>
+<dialog id="pop"><div class="panelhead"><h3 id="which"></h3><button id="close" aria-label="Close">×</button></div><video id="zoom" controls playsinline muted></video></dialog>
+<script src="models/catalog.js"></script>
+<script>
+'use strict';
+const $=x=>document.getElementById(x), desc=CATALOG, names=desc.labels, query=new URLSearchParams(location.hash.slice(1));
+const text=(k,v)=>$(k).textContent=v;
+let en=query.get('lang')!=='zh', model=query.get('model')||'ltx',k=query.get('key')||'lower_left',seed=+(query.get('seed')||11), part='choice',clip,vs=[],raf=0,playing=false,lastFrame=0,total=65,generation=0,ready=false;
+const L=(a,b)=>en?a:b, mk=(tag,value)=>{let q=document.createElement(tag);q.textContent=value;return q};
+const colors=['#00736A','#B1471B','#1C5FAB'];
+function label(key){let i=desc.keys.indexOf(key);return (i<3?'ABC'[i]+' · ':'')+L(
+['Lower left','Upper','Lower right','Potato · Spoon','Broccoli · Fork','Pineapple · Chopsticks','Potato · Fork','Pineapple · Fork','Roasted potato · Fork','Glazed chicken · Fork','Sausage · Fork','Broccoli · Chopsticks','Pineapple · Spoon'][i],
+['左下方','上方','右下方','土豆 · 勺托','西兰花 · 叉取','菠萝 · 筷夹','土豆 · 叉取','菠萝 · 叉取','烤土豆 · 叉取','鸡肉 · 叉取','香肠 · 叉取','西兰花 · 筷夹','菠萝 · 勺托'][i]);}
+function role(r){
+ if(r==='stock')return model==='ltx'?L('Native LTX · No LoRA','原生 LTX · 无 LoRA'):L('H3 · First frame','H3 · 首帧条件')
+ if(r==='planned')return L('Photo + text + 3D plan','照片、文字和三维规划')
+ if(model==='ltx')return L('Adapter · No layout','相同适配器 · 无布局')
+ if(model==='h3ref')return L('H3 · Photo reference','H3 · 照片参考')
+ return L('Photo + text','照片和文字')
+}
+function btn(parent,label,value,fn){const b=mk('button',label);b.setAttribute('aria-pressed',String(value));b.onclick=fn;$(parent).appendChild(b);return b}
+function alink(parent,t,path){let a=mk('a',t);a.className='navlink';a.href=path;$(parent).append(a);return a}
+function opts(name,keys,value,fn){$(name).replaceChildren();for(let u of keys){let o=mk('option',fn(u));o.value=u;$(name).add(o)}$(name).value=value;}
+function val(z,m,i){return z[m][i]-(z[m][(i+1)%3]+z[m][(i+2)%3])/2}
+function fmt(x){return (x>0?'+':'')+x.toFixed(1)}
+function trans(k,values){$(k).replaceChildren();for(let [i,row] of values.entries()){const t=mk('tr','');if(row.classes)t.className=row.classes;for(let v of row)t.append(mk(i?'td':'th',v));$(k).append(t)}}
+function page(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ text('brand',L('Model comparison','跨模型对照'));text('film',L('Comparison video','并排短片'));text('csv',L('Clip data','逐片数据'));text('language',L('中文','English'))
+ text('title',L('Which bite moved?','夹起来的是哪一块？'))
+ text('subtitle',L('Ask for a different floret on the same plate. Compare what the model picks up with and without the planned motion.','同一盘三朵西兰花，只换指定位置。看有无三维动作规划时，叉子分别拿起了哪一朵。'))
+ $('models').replaceChildren()
+ for(const [id,n] of Object.entries(names))btn('models',n,id===model,()=>{model=id;if(!desc.seeds[model].includes(seed))seed=11;page()})
+ $('pick').replaceChildren()
+ for(const id of desc.keys.slice(0,3))btn('pick',label(id),k===id,()=>{k=id;page()})
+ opts('case',desc.keys,k,u=>label(u))
+ opts('seed',desc.seeds[model],seed,String);$('seed').disabled=desc.seeds[model].length===1
+ text('next',L('Next case →','下个案例 →'))
+ text('lp',L('Loop','循环'));text('caption',L('Exact prompt and model settings','查看原始提示词与生成设置'));text('metrichead',L('How to read the measurements','测量方式与三处读数'))
+ text('gridtitle',L('One plate, three requests','同一盘，三次指定位置'));text('tabletitle',L('Matched results by model','各模型的配对结果'))
+ text('reeltitle',L('Watch the paired clips','观看并排短片'));text('download',L('Download MP4','下载 MP4'))
+ text('summary',L('Summary CSV','汇总 CSV'));text('pdf',L('Plate PDF','同盘 PDF'));text('enlarge',L('Open full image','查看大图'))
+ text('playerNote',L('Each column uses one prompt for both rows. All clips play at 24 fps, followed by a half-speed replay. The presentations add labels and pauses. The individual MP4 links above open the original decodes.','每列两组共用同一句提示词，先以 24 fps 播放，再半速回放。并排短片加了说明和停顿，上方每组的 MP4 链接可查看未经剪辑的模型原片。'))
+ text('limits',L('Six development photographs · No human identity scores · No independent test results','六张开发照片 · 暂无真人身份判断 · 未使用独立测试集'))
+ $('docs').replaceChildren();if(desc.full){
+ $('ablate').hidden=false;$('ablate').href='index.html#lang='+L('en','zh');text('ablate',L('Ablations','消融对照'))
+ $('allSix').hidden=false;$('allSix').href='switch.html#model='+model+'&seed='+seed+'&lang='+L('en','zh');text('allSix',L('One plate · six clips','同盘六片同步'))
+ alink('docs',L('Ablations and all seeds','消融与全部种子'),'index.html'+(en?'#lang=en':''))
+ alink('docs',L('Plane versus solid','平面与立体'),'geometry.html#lang='+L('en','zh')+'&model='+(model==='vace'?'vace':'ltx'))
+ alink('docs',L('Research draft','论文初稿'),'paper.pdf')
+ alink('docs',L('Native LTX comparison','原生 LTX 对比表'),'models/stock_summary.csv')}
+ $('chapters').replaceChildren();let prev=''
+ for(let a of desc.chapters){
+  if(prev!==a.keys[0]){$('chapters').append(mk('h3',a.keys[0]==='lower_left'?L('Switching targets','按位置取食'):L('Three utensils','三种餐具')));prev=a.keys[0]}
+  let b=mk('button',Math.floor(a.seconds/60)+':'+String(Math.floor(a.seconds%60)).padStart(2,'0')+'   '+names[a.model]);b.onclick=()=>{pause();$('reel').currentTime=a.seconds;$('reel').play()};$('chapters').append(b)
+ }
+ mount();table()
+}
+function mount(){
+ pause()
+ const g=++generation
+ for(const v of vs){v.removeAttribute('src');v.load()}
+ vs=[];ready=false;lastFrame=0
+ $('play').disabled=true;$('at').disabled=true;text('err','')
+ clip=desc.menu[[model,k,seed].join('/')];total=clip.entries.planned.n;$('at').max=total-1
+ const plate=desc.keys.indexOf(k)<3
+ part=plate?'choice':'paired'
+ const selected=label(k)
+ text('casehint',plate?L('The target is '+selected+'. The text names its position in every condition. The colored ring appears on the input display only.','目标为'+selected+'。各组提示词都指定了位置。彩圈仅标在展示的输入图上。'):L('The action is '+selected+'. The prompt names the food, utensil and approximate position. The plan specifies a region and its motion.','动作是'+selected+'。各组提示词指定食物、餐具和大致方位，三维规划额外给出选区和运动。'))
+ const th=$('views')
+ th.classList.toggle('triple','stock' in clip.entries)
+ th.replaceChildren()
+ const ref=mk('figure','');ref.id='ref';ref.className='card';let fc=mk('figcaption',L('Original photograph','输入照片'))
+ const orig='photos/'+clip.dish+'.png'
+ const a=mk('a',L('Open ↗','原图 ↗'));a.href=orig;a.target='_blank';fc.append(a);ref.append(fc)
+ const canvas=mk('canvas','');canvas.width=640;canvas.height=480;ref.append(canvas)
+ const note=mk('div','');note.className='notes'
+ note.append(mk('p',L('Marked site','标记位置')+' · '+selected))
+ ref.append(note);th.append(ref)
+ const im=new Image();im.onload=()=>{if(g!==generation)return;const ctx=canvas.getContext('2d');ctx.drawImage(im,0,0)
+ const [x,y]=desc.sites[clip.dish][clip.target];ctx.beginPath();ctx.arc(x,y,18,0,2*Math.PI);ctx.lineWidth=10;ctx.strokeStyle='white';ctx.stroke()
+ ctx.lineWidth=6;ctx.strokeStyle=colors[clip.target];ctx.stroke()};im.src=orig
+ const slots=Object.keys(clip.entries)
+ const stats=[[L('Input','条件'),'D1','D2','D3','M1','M2','M3',L('Target visible','目标点可见率'),L('First-frame error','首帧差')]]
+ for(const r of ['stock','photo','planned'].filter(t=>slots.includes(t))){
+  let z=clip.entries[r],fig=mk('figure','');fig.className='card '+r
+  const heading=mk('figcaption','');heading.append(mk('strong',role(r)))
+  const a=mk('a','MP4 ↗');a.target='_blank';a.href=z.path;heading.append(a);fig.append(heading)
+  let div=mk('div','');div.className='media'
+  let v=mk('video','');v.src=z.path;v.muted=true;v.playsInline=true;v.preload='auto'
+  v.onclick=()=>{pause();const z=$('zoom');text('which',role(r)+'  ·  '+selected);z.src=v.src;z.onloadedmetadata=()=>{z.currentTime=(lastFrame+.15)/24;z.playbackRate=+$('rate').value};$('pop').showModal()}
+  v.onerror=()=>{if(g===generation)text('err','MP4 · '+z.path)}
+  v.onloadeddata=()=>{if(g!==generation)return;if(vs.every(item=>item.readyState>=2)&&vs.length===slots.length){ready=true;$('play').disabled=false;$('at').disabled=false;showTime(0)}}
+  vs.push(v);div.append(v);fig.append(div)
+  const d=mk('div','');d.className='notes';const scores=mk('div','');scores.className='score'
+  for(let field of ['d','m']){
+    const t=mk('span',field.toUpperCase()+'  '+fmt(val(z,field,clip.target))+' ');t.append(mk('small',field==='d'?'RGB':'px'));scores.append(t)
+  }
+  d.append(scores);let p=mk('div',L('Target visibility ','目标点可见率 ')+Math.round(z.visible*100)+'%   ·   '+L('First-frame error ','首帧差 ')+z.first.toFixed(1));p.className='muted';d.append(p);fig.append(d);th.append(fig)
+  stats.push([role(r),...z.d.map(x=>x.toFixed(1)),...z.m.map(x=>x.toFixed(1)),Math.round(100*z.visible)+'%',z.first.toFixed(2)])
+ }
+ trans('values',stats)
+ text('prompt',clip.prompt)
+ text('read',model==='h3ref'?L('Compare the last two videos to isolate the extra reference. The first video uses a separate H3 model that anchors frame zero. Reference-only conditioning may change the composition, so inspect the first frames before reading the site measures.','后两段共用 H3 参考图分支，用来比较加不加动作参考。第一段使用另一套首帧约束权重。软参考有时会改变构图，请先对照首帧再看位置读数。'):model==='ltx'&&desc.full?L('The first video uses the stock distilled model. Compare the last two to isolate the layout input. They share the same Layout-to-Render adapter.','第一段使用不加载 LoRA 的原生蒸馏模型。后两段使用同一个 Layout-to-Render 适配器，只改变是否加入三维布局。'):L('Compare what disappears from the marked spot with what moves on the utensil. A larger change at the site can also result from a shadow or an occlusion.','先看圈出的位置少了什么，再看餐具带走了什么。原位变化大也可能是遮挡或阴影造成的。'))
+ const setting={ltx:'768 × 576 · 65 frames · 24 fps · 8 + 3 · FP8_CAST',vace:'640 × 480 · 65 frames · 24 fps · UniPC 20 · CFG 5',wan22:'640 × 480 · 65 frames · 24 fps · 20 steps · CFG 5 · TTM off',h3ref:'1024 × 768 · 124 frames · 24 fps · 11 evaluations · BF16'}
+ text('settings',names[model]+'  ·  '+setting[model]+'  ·  Seed '+seed)
+ text('metrics',L('D is the target’s mean absolute RGB change from its own decoded first frame minus the average at the other two sites. M is the same contrast for the apparent travel of nine tracked points per site. Invisible points contribute zero. Both are averaged over the last ten of 65 equally spaced phase samples. First-frame error is full-image mean absolute RGB difference from the photograph. Sites 1–3 are '+(plate?'lower left, upper and lower right.':'the requested target and two neighbors.')+' Neither readout verifies object identity.','D 为目标位置相对解码首帧的 RGB 绝对变化量减去另外两处的平均变化量。M 为三个位置各九个点的跟踪位移，按同样方式作差，不可见点贡献为零。共取 65 个等间隔进度点，取最后十个平均。首帧差是原照片与解码第一帧的全图 RGB 平均绝对差。位置 1–3 依次为'+(plate?'左下、上方、右下。':'目标和两个邻食。')+'这些读数不能确认拿起的是否为同一件食物。'))
+ const moments=[0,23,28,44,55,64]
+ $('jump').replaceChildren()
+ for(let [i,f] of moments.entries()){
+  let j=Math.round(f*(total-1)/64)
+  let b=mk('button',L(['Start','Approach','Contact','Lift','Late','End'][i],['起始','靠近','接触','抬起','末段','结束'][i])+'  ·  '+j)
+  b.onclick=()=>seek(j);$('jump').append(b)
+ }
+ const timing=mk('span',L('Planned timings','按规划时刻定位'));timing.className='muted';$('jump').append(timing)
+ text('gridinfo',L('Always seed 11. All three requests are shown, including any cases where both inputs selected the same item. Gold indicates the requested location. Darker cells indicate more pixel change.','固定种子 11，三处指令全部展示，包含两组取食位置相同的情形。金框是指定位置，颜色越深代表原位变化越大。'))
+ $('enlarge').href=$('proof').src='models/'+model+'.png';$('pdf').href='models/'+model+'.pdf'
+ showTime(0)
+}
+function table(){
+ $('scopeopts').replaceChildren()
+ for(const m of ['choice','paired'])btn('scopeopts',m==='choice'?L('Same plate','同盘选位'):L('Ten actions','十项动作'),part===m,()=>{part=m;table()})
+ text('scope',L('Seed 11 only. Compare rows within a model. The denominators count requests, not unique photos.','固定种子 11。每个模型只看自身前后变化，分母为请求数，多次请求可用同一张照片。'))
+ let a=[[L('Model','模型'),L('Input','条件'),'D (RGB)','M (px)',L('D largest','原位变化最大'),L('M largest','位移最大'),L('Target visibility','目标点可见率'),L('First-frame error','首帧差')]]
+ for(const s of desc.summary.filter(x=>x.part===part&&x.mode!=='delta')){
+  const record=[s.model==='h3fl'?'H3 FL2VA':names[s.model],s.model==='h3fl'?L('First frame','首帧约束'):s.mode==='planned'?L('+ 3D plan','加三维规划'):L('Photo + text','照片与文字'),fmt(+s.d),fmt(+s.m),s.d_first_count+'/'+s.n,s.m_first_count+'/'+s.n,(s.t_visible*100).toFixed(1)+'%',(+s.f0_l1).toFixed(1)]
+  record.classes=s.mode+(s.model===model?' active':'');a.push(record)
+ }
+ trans('all',a)
+ text('caution',L('D and M compare the requested site with two others. The count columns ask whether its value is strictly the largest of the three. The paired actions are averaged within photographs before giving each of six photographs equal weight. A high count alone cannot establish a correct pickup. The H3 reference model can reframe the scene. Do not rank models by these numbers.','D 和 M 分别是目标与两处邻食的原位变化差和跟踪位移差。次数列统计目标严格超过另外两处的请求。十项动作的均值先按照片内平均，再对六张照片等权。计数高不等于取对同一件。H3 软参考还可能改变构图，不能跨模型直接排名。'))
+}
+function showTime(f){lastFrame=f;$('at').value=f;text('counter','f '+f+' / '+(total-1)+' · '+(f/24).toFixed(2)+'s')}
+function pause(){playing=false;cancelAnimationFrame(raf);for(let v of vs)v.pause();text('play',L('▶ Play','▶ 播放'))}
+function seek(f){pause();if(!ready)return;f=Math.max(0,Math.min(total-1,f));for(let v of vs)v.currentTime=(f+.2)/24;showTime(f)}
+function tick(){
+ if(!playing)return
+ const a=vs[0]
+ if(a.ended){if($('loop').checked){seek(0);go()}else seek(total-1);return}
+ for(const v of vs.slice(1))if(!v.seeking&&Math.abs(v.currentTime-a.currentTime)>.06)v.currentTime=a.currentTime
+ showTime(Math.min(total-1,Math.floor(a.currentTime*24)));raf=requestAnimationFrame(tick)
+}
+function go(){
+ if(!ready)return
+ if(playing){seek(lastFrame);return}
+ if(lastFrame===total-1)seek(0)
+ $('reel').pause();playing=true;text('play',L('Pause','暂停'))
+ for(const v of vs){v.playbackRate=+$('rate').value;v.play()}
+ tick()
+}
+$('play').onclick=go;$('minus').onclick=()=>seek(lastFrame-1);$('plus').onclick=()=>seek(lastFrame+1);$('at').oninput=()=>seek(+$('at').value)
+$('case').onchange=e=>{k=e.target.value;page()};$('seed').onchange=e=>{seed=+e.target.value;page()}
+$('next').onclick=()=>{k=desc.keys[(desc.keys.indexOf(k)+1)%desc.keys.length];page()}
+$('rate').onchange=()=>{for(const v of vs)v.playbackRate=+$('rate').value}
+$('language').onclick=()=>{en=!en;page()}
+$('close').onclick=()=>$('pop').close()
+$('pop').onclose=()=>{$('zoom').pause();$('zoom').removeAttribute('src');$('zoom').load()}
+$('reel').onplay=pause
+document.addEventListener('keydown',e=>{if($('pop').open||e.target.matches('select,input,button,a,summary,video'))return;if(e.key==='ArrowLeft')seek(lastFrame-1);if(e.key==='ArrowRight')seek(lastFrame+1);if(e.key===' '){e.preventDefault();go()}})
+page()
+</script>
+</body></html>

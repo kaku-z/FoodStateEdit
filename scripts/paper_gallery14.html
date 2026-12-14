@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夹起的是哪一块？ · FoodStateEdit</title>
+<style>
+*{box-sizing:border-box}html{background:#f3f4ef;color:#142e3c;font:15px/1.58 'Segoe UI','Microsoft YaHei UI',sans-serif}
+body{margin:0}main{max-width:1600px;margin:auto;padding:0 clamp(14px,3vw,50px) 42px}a{color:#066959;text-decoration-thickness:1px;text-underline-offset:3px}button,select{font:inherit;cursor:pointer}button,select,.nav a{border:1px solid #becbc6;padding:7px 13px;color:#203d44;border-radius:6px;background:#fff;white-space:nowrap}button:hover,select:hover{background:#e6eeea}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed9540;outline-offset:1px}button[aria-pressed=true],.primary{background:#154b46;border-color:#154b46;color:white}.primary:hover{background:#206c61}header,.headerrow,.opts,.nav,.bar,figcaption,.des,.foot,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ccd6cf;height:auto;padding:15px 0}.brand{font-weight:700;letter-spacing:1.6px;font-size:13px}.nav{gap:8px}.nav a{font-size:12px;text-decoration:none;padding:4px 9px}h1{font-size:clamp(25px,2.75vw,44px);line-height:1.23;margin:0;letter-spacing:-1px}h2{font-size:18px;margin:0 0 6px}p{margin:0}.headerrow{margin:20px 0 16px;align-items:baseline;justify-content:space-between}.sub{font-size:13px;color:#506461}nav{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}nav button{font-weight:600}.opts{gap:12px;padding:0 0 11px}.opts label{display:flex;align-items:center;gap:6px;color:#526969;font-size:13px}.opts select{font-size:14px;color:#143633;font-weight:600;padding:6px 14px 6px 9px}select:disabled{opacity:1;border-style:dashed;background:#e6ebe7;cursor:auto}.opts input{accent-color:#0d544c;width:17px;height:17px}#logo{color:#117761}#explain{font-size:14px;margin-bottom:13px;color:#385053}#tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}figure{background:white;margin:0;min-width:0;border:1px solid #d1dbd4;border-radius:10px;overflow:hidden}figcaption{font-size:15px;font-weight:700;justify-content:space-between;padding:10px 11px;line-height:1.45}figcaption a{font-size:12px;font-weight:500}.visual{position:relative;background:#132d38;aspect-ratio:4/3}video,canvas,img{display:block;max-width:100%}.visual video,.visual canvas{position:absolute;top:0;left:0;width:100%;height:100%}.visual canvas{pointer-events:none}.visual video{cursor:zoom-in}.numbers{display:grid;grid-template-columns:repeat(3,1fr);padding:9px 11px;line-height:1.25;gap:4px}.numbers small{font-size:11.5px;color:#536663}.numbers strong{display:block;font-size:clamp(15px,1.4vw,21px);font-variant-numeric:tabular-nums;letter-spacing:-.4px}.numbers .long{grid-column:1/-1;color:#667679;font-size:13px;align-self:center}.bar{margin:13px 0 0;gap:8px;background:white;border-radius:9px;padding:11px 12px;border:1px solid #d1dbd4}#play{min-width:84px}.mono{font-family:Consolas,monospace;letter-spacing:.5px;font-size:14px;white-space:nowrap}#seek{flex:1;min-width:100px;cursor:ew-resize;accent-color:#18594f}#speed{padding:7px 4px}.bar button{font-size:14px;padding:7px 12px}.legend{gap:14px;justify-content:space-between;padding:10px 1px 13px;font-size:13px}.legend aside{display:flex;gap:12px;flex-wrap:wrap}.legend i{display:inline-block;height:10px;width:10px;border-radius:50%;margin-right:4px}.red{background:#c31567}.blue{background:#0874ae}.des{align-items:flex-start;gap:20px;margin:12px 0 21px}.summary{flex:1;min-width:260px}#frame{width:198px;background:none;border-radius:5px;border:0}#frame canvas{width:100%;height:auto}#frame figcaption{font-size:12px;font-weight:500;padding:5px 0}#notice{font-size:14px;color:#31494b;max-width:85ch}details{margin:13px 0 5px;background:#fff;border:1px solid #d1dbd4;border-radius:8px;padding:12px 16px}details summary{cursor:pointer;font-weight:650}details p{margin:10px 0 3px;font-size:14px}#error{color:#a32811;font-weight:bold}#full{background:#f3f4ef;padding:12px;border:0;border-radius:7px;max-width:96vw}#full::backdrop{background:#0b1a22b8}#full video{max-width:min(95vw,118vh);max-height:80vh;background:#102d33}#full p{display:flex;justify-content:space-between;align-items:center;padding:3px 0 9px}.foot{border-top:1px solid #d1dbd4;margin-top:18px;padding-top:14px;justify-content:space-between;font-size:12px;color:#4e6365}#plinks{font-size:13px}.note{padding:8px 11px;background:#e5ede8;color:#234842;border-radius:6px;font-size:13px;margin-top:10px}#plot{width:100%;height:118px;background:#fff;border-radius:8px}#summarylinks{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;font-size:13px}#lineids{font-size:13px;margin:9px 0 6px;display:flex;flex-wrap:wrap;gap:13px}#lineids i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle}.pairbtn{padding:4px 9px;font-size:13px;margin:0 3px}.hide{display:none!important}#stamp{min-width:67px;text-align:center}
+@media(max-width:1050px){#tiles[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.des{gap:12px}.headerrow{margin:14px 0}figcaption{font-size:14px}}
+@media(max-width:740px){body{font-size:14px}#tiles[data-n]{grid-template-columns:1fr 1fr;gap:8px}.numbers,.bar{padding:7px}.bar{position:sticky;bottom:4px;z-index:2;box-shadow:0 2px 5px #0001}.numbers small{font-size:10px}.numbers strong{font-size:14px}figcaption{font-size:13px;gap:0;padding:7px}figcaption a{font-size:10px}.bar button{font-size:13px;padding:6px 8px}#jump{width:100%;display:flex;gap:5px}#seek{min-width:55px}.des{display:block}#frame{width:190px;margin:0 0 4px}.opts{gap:8px}.legend{gap:5px}#tiles[data-n="3"] figure:nth-child(3){grid-column:1/-1;width:calc(50% - 4px)}}
+@media(max-width:440px){#tiles[data-n]{grid-template-columns:1fr}#tiles[data-n="3"] figure:nth-child(3){width:auto}.bar{gap:4px}}
+</style></head>
+<body><main>
+<header><span class="brand"><span id="logo">FOODSTATEEDIT</span> &nbsp;/ &nbsp; 01 – 06</span><div class="nav"><a id="summaryEntry"></a><a id="compareBackends"></a><a id="shapeLink"></a><a href="paper.pdf">论文初稿 PDF</a><a href="statistics/estimates.csv">配对统计</a><a href="statistics/movies.csv">逐片数据</a><button class="pairbtn" id="language">English</button></div></header>
+<div class="headerrow"><h1>夹起的是哪一块？</h1><div class="sub" id="scope">6 张开发照片 · 10 个可行动作 · 2 个模型 · 262 段原片 + 40 段补充</div></div>
+<nav id="tests" aria-label="Experiments"></nav>
+<section class="opts"><label><span>模型</span><select id="model"></select></label><label><span>条件</span><select id="case"></select></label><label><span>种子</span><select id="seed"></select></label><label><input type="checkbox" id="points"><span>显示跟踪点</span></label><label><input type="checkbox" id="cycle" checked><span>循环</span></label></section>
+<p id="explain"></p><div id="tiles"></div><div id="error" role="alert"></div>
+<div class="bar"><button id="play" class="primary"></button><button id="prev" title="-1">−1</button><button id="next" title="+1">+1</button><input type="range" id="seek" min="0" max="64" step="1" value="0" aria-label="Frame"><span id="stamp" class="mono"></span><select id="speed" aria-label="Rate"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select><span id="jump"></span></div>
+<div class="legend"><aside id="marks"></aside><span class="sub" id="hint"></span></div>
+<div class="des"><figure id="frame"><canvas width="640" height="480" id="origin"></canvas><figcaption></figcaption></figure>
+<div class="summary"><h2 id="heading"></h2><p id="notice"></p><div id="lineids"></div><canvas id="plot"></canvas></div></div>
+<p class="note" id="bottom"></p>
+<details><summary></summary><p id="pmt"></p></details><details><summary></summary><p id="interpret"></p><div id="summarylinks"><a href="statistics/choice_matrix.csv">Choice matrix</a> <a href="statistics/estimates_photos.csv">Per photograph</a> <a href="statistics/estimates_actions.csv">Per action</a> <a href="statistics/mobile.csv">Appearance</a> <a href="statistics/plane_ltx.csv">3D / plane (LTX)</a> <a href="statistics/plane_vace.csv">3D / plane (VACE)</a> <a href="statistics/source.csv">Source</a> <a href="statistics/factors.csv">Wrist / time</a> <a href="statistics/calibration.csv">Tracking reference</a> <a href="statistics/inputs.csv">VACE inputs</a> <a href="statistics/input_clips.csv">VACE input clips</a></div></details>
+<div class="foot"><span id="credit"></span><span>FoodStateEdit &nbsp; · &nbsp; 2026-12-14</span></div>
+</main><dialog id="full"><p><strong></strong><button id="close">✕</button></p><video controls playsinline muted></video></dialog>
+<script src="study.js"></script><script>
+
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)], vp=$('full').querySelector('video')
+const plate=STUDY.kind==='plate', start=new URLSearchParams(location.hash.slice(1))
+const media=path=>plate?STUDY.media[path]:path
+if(plate){
+  all('.nav a').forEach(x=>x.remove());$('summarylinks').remove()
+  document.querySelector('.brand').innerHTML='<span id="logo">FOODSTATEEDIT</span> &nbsp;/ &nbsp; A · B · C'
+}
+let en=false, mode=start.get('mode')||(plate?'choice':'main'), f=Number(start.get('f')||0), active=[], videos=[], playing=false, generation=0
+const T=(zh,eng)=>en?eng:zh
+const names={potato:['土豆角','Potato wedge'],broccoli:['西兰花','Broccoli'],pineapple:['菠萝','Pineapple'],roast:['烤土豆','Roast potato'],chicken:['酱汁鸡肉','Glazed chicken'],sausage:['香肠','Sausage'],fork:['叉取','Fork'],chopsticks:['筷夹','Chopsticks'],spoon:['勺托','Spoon'],lower_left:['左下','Lower left'],upper:['上方','Upper'],lower_right:['右下','Lower right'],
+formats:['VACE 输入','VACE inputs'],outline:['运动轮廓','Contours'],gray:['灰度画面','Grayscale'],main:['主对照','Main comparison'],choice:['位置指令','Location text'],switch:['同盘切换','Switch target'],wrist:['转腕与时序','Angle and timing'],support:['原位补全','Exposed surface'],
+neutral:['未指定位置','Unassigned'],locate:['位置文字','Location text'],locate3d:['同句加三维','Text + 3D'],click:['无位置词加三维','3D only'],turn:['联合调整','Joint changes'],image:['原图与文字','Image and text'],flat:['平面搬运','Plane'],full:['完整三维','Solid'],a0t0:['原转角和时序','Nominal'],a1t0:['只调转角','Angle only'],a0t1:['只调时序','Timing only'],no_ambient:['旧底面估计','Prior support'],keep_photo:['故障对照 · 原物留在输入','Deliberate residue']}
+const name=k=>names[k][+en], label=k=>names[k]?name(k):k.split('_').map(name).join(' · ')
+const siteColors=['#f21b74','#1281ee','#1281ee'],lineColors=['#07574b','#b85020','#3653a9','#96538c']
+const modes=plate?['choice','switch']:['main','choice','switch','wrist','support','formats'],keys=STUDY.actions,positions=STUDY.choices
+function opt(el,values,map,pref){
+  let v=pref||el.value;el.replaceChildren(...values.map(k=>new Option(map(k),k)))
+  if(values.map(String).includes(v))el.value=v
+  el.disabled=values.length==1
+}
+function wording(){
+  document.documentElement.lang=T('zh-CN','en');const h=document.querySelector('h1')
+  h.textContent=T('夹起的是哪一块？','Which bite moved?');$('language').textContent=T('English','中文')
+  $('scope').textContent=plate?T('1 张开发照片 · 3 处目标 · 3 个种子 · 30 段原片','1 development photo · 3 targets · 3 seeds · 30 clips'):T('6 张开发照片 · 10 个可行动作 · 2 个模型 · 262 段原片 + 40 段补充','6 development photos · 10 feasible actions · 2 models · 262 main + 40 additional clips')
+  all('.nav a').forEach((x,i)=>x.textContent=T(['结果导读','跨模型对照','平面与立体','论文初稿 PDF','配对统计','逐片数据'][i],['Study guide','Across models','Plane vs. solid','Draft paper','Paired estimates','Per-video data'][i]))
+  if(!plate){$('summaryEntry').href='guide.html#lang='+T('zh','en');$('compareBackends').href='models.html#lang='+T('zh','en');$('shapeLink').href='geometry.html#lang='+T('zh','en')}
+  all('.opts span').forEach((x,i)=>x.textContent=T(['模型','动作','种子','跟踪点','循环'][i],['Model','Task','Seed','Tracks','Loop'][i]))
+  $('tests').replaceChildren(...modes.map(m=>{let b=document.createElement('button');b.textContent=name(m);b.setAttribute('aria-pressed',m===mode);b.onclick=()=>{mode=m;init(true)};return b}))
+  $('hint').textContent=T('点击视频放大 · 空格播放或暂停 · 方向键逐帧','Click a video to enlarge · Space to play · Arrow keys to step')
+  $('marks').innerHTML='<span><i class="red"></i>'+T('指定位置','Selected')+'</span><span><i class="blue"></i>'+T('同图参照','Other sites')+'</span>'
+  $('heading').textContent=T('指定位置相对另外两处的跟踪位移','Tracked displacement at the target relative to the others')
+  $('notice').textContent=T('曲线按原片每一帧计算。零线以上代表目标点的可见位移更大。跟踪会丢失，也可能跟到餐具或背景。','Curves use each decoded frame. Above zero means greater visible motion at the target. Points may disappear or follow utensils or background.')
+  $('bottom').textContent=T('数值取末段第 55 至 64 帧。餐具遮挡也能改变原处颜色。即使位移很大，仍可能拿错、复制或变形，不能由此计算真实取食成功率。','Readouts use frames 55 to 64. Occlusion can change a source pixel. Large displacements can coexist with a wrong, duplicated or deformed bite. These numbers are diagnostics.')
+  all('details summary').forEach((s,i)=>s.textContent=T(['展开提示词','计算方法和数据'][i],['Prompts','Definitions and data'][i]))
+  $('interpret').textContent=T(' D 是目标处相对首帧的颜色绝对差，减去两个邻物位置对应变化的均值，单位为 8 位 RGB。M 是目标处九个跟踪点的平均可见位移，减去两个参照处的均值，单位为 640 × 480 工作网格的像素。不可见点贡献零。可见率只统计选定目标。实验按同一模型、图片、餐具和种子配对。','D is the change from the first decoded frame in 8-bit RGB, averaged in the selected disk minus the mean change in two neighboring disks. M uses displacement of nine tracked points per disk, in pixels at 640 × 480. Invisible samples contribute zero. Visibility refers to the selected site. Conditions are paired within model, photo, utensil and seed.')
+  $('credit').textContent=T('原始解码视频 · 可选轨迹只在本页显示 · 开发集结果','Original decodes · Tracks are optional browser overlays · Development results')
+  $('jump').innerHTML=''
+  for(const j of [0,28,40,55,64]){let b=document.createElement('button');b.textContent='f'+j;b.onclick=()=>seek(j);$('jump').append(b)}
+}
+function init(reselect=false,initial=false){
+ stop();generation++;wording()
+ if(!modes.includes(mode))throw Error('Unknown comparison')
+ opt($('model'),plate||mode==='support'?['ltx']:mode==='formats'?['vace']:['ltx','vace'],m=>m==='ltx'?'LTX-2.5':'Wan VACE',initial&&start.get('model'))
+ const mo=$('model').value
+ const choice=mode==='choice'||mode==='switch'
+ opt($('case'),mode==='switch'?['broccoli']:choice?positions:keys,label,initial&&start.get('task'))
+ opt($('seed'),mode==='support'||mode==='wrist'||(choice&&mo==='vace')?[11]:mo==='ltx'?[11,23,47]:[11,23],String,initial&&start.get('seed'))
+ const key=$('case').value,s=Number($('seed').value)
+ const cond={formats:['image','outline','gray','full'],main:['image','flat','full'],choice:plate?['locate','locate3d','click']:['locate','locate3d','click','turn'],switch:['neutral','click','click','click'],wrist:mo==='ltx'?['a0t0','a1t0','a0t1','full']:['a0t0','full'],support:['keep_photo','no_ambient','full']}[mode]
+ active=cond.map((arm,i)=>{
+  const k=mode==='switch'?(i?positions[i-1]:'unassigned'):key
+  const id=[mo,choice?'choice':'paired',arm,k,s].join('_')
+  const rec=STUDY.clips[id]
+  if(!rec)throw Error('Missing '+id)
+  let title=mode==='switch'&&i?name(k):name(arm)
+  if(mode==='wrist'&&arm==='full')title=T('转角与时序同时调整','Angle + timing')
+  return {...rec,id,title,arm}
+ })
+ $('explain').textContent={
+  main:T('同一张照片、提示词和种子。平面组沿用完整动作，夹稳后将食物换成一张照片平面。三维组保留网格厚度。','Same input photo, prompt and seed. Plane keeps the motion and replaces the moving solid with a single photograph plane after attachment.'),
+  choice:plate?T('第一段用文字指定位置，第二段在相同提示词下加入三维动作，第三段保留动作并删去位置词。三段共用同一张照片和同一个种子。','The first video specifies a location in words. The second adds 3D motion to the same prompt. The third keeps the motion and omits the location words. Same input and seed.'):T('前两段都有同一句明确位置指令。后两段删去位置描述，联合组还改变了转角、节奏和底面。','The first two videos specify the same location in words. The last two omit location words. Joint changes also alter orientation, timing and the exposed surface.'),
+  switch:T('四段共用完全相同的无位置提示词。左起第一段没有指明目标，其余三段点选不同的西兰花，分别求解动作。','All four prompts are identical. The first clip has no assigned target. The other three differ in which floret is selected and the resulting plan.'),
+  formats:T('三组动态条件共用一条三维轨迹。先给可见物体的轮廓，再改用整幅灰度图，最后用彩色画面。第一段只给原图和文字。此组额外生成 40 段，原图和彩色组复用主实验。','The last three arms use the same 3D motion as outlines, grayscale or color. Image and text alone appears first. The 40 new videos use VACE. Image and color also appear in the main comparison.'),
+  wrist:T('原时序为 f30–60，新时序为 f28–64。转角只改变附加腕部补偿。VACE 只跑两项一起开、关。','Nominal timing spans f30–60. New timing spans f28–64. Angle refers to an extra wrist correction. VACE compares both off with both on.'),
+  support:T('仅改生成前的底面。第一段故意保留原物，检验成片会不会出现复制。第二段使用上一版补全。','Only the input support surface changes. The first input deliberately retains the food. The second uses the earlier surface estimate.')
+ }[mode]
+ if(reselect)f=0
+ build()
+}
+
+function overlay(color,ctx,x,y,r){
+ ctx.beginPath();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.fillStyle=color;ctx.fill()
+}
+function build(){
+ const gen=generation,g=$('tiles')
+ g.style.setProperty('--n',active.length);g.dataset.n=active.length;g.innerHTML='';$('error').textContent=''
+ const item=active[0], target=mode==='switch'?null:item.slot
+ let pic=new Image();pic.onload=()=>{if(gen!==generation)return;let ctx=$('origin').getContext('2d')
+ ctx.drawImage(pic,0,0,640,480)
+ STUDY.sites[item.dish].forEach(([x,y],j)=>{
+  overlay(target===null?lineColors[j+1]:j===target?siteColors[0]:siteColors[1],ctx,x,y,10)
+  if(target===null){ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText('ABC'[j],x,y+5)}
+ })};pic.src=media('photos/'+item.origin+'.png')
+ $('frame').querySelector('figcaption').textContent=target===null?T('A 左下 · B 上方 · C 右下','A Lower left · B Upper · C Right'):T('原图与观测位置','Input with probes')
+ $('marks').classList.toggle('hide',target===null)
+ $('lineids').replaceChildren()
+ const signed=n=>(n>0?'+':'')+n.toFixed(1)
+ videos=active.map((a,i)=>{
+   let el=document.createElement('figure'),path=media('streams/'+a.id+'.mp4')
+   let badge=a.slot===null?'<span class="long">'+T('无指定位置，仅供参照','No assigned target')+'</span>':
+   [['D · RGB',signed(a.d)],['M · px',signed(a.m)],[T('可见率','Visible'),Math.round(100*a.vis)+'%']].map(([s,x])=>'<div><small>'+s+'</small><strong>'+x+'</strong></div>').join('')
+   el.innerHTML='<figcaption>'+a.title+'<a href="'+path+'" target="_blank">MP4 ↗</a></figcaption><div class="visual"><video playsinline muted preload="auto"></video><canvas width="640" height="480"></canvas></div><div class="numbers">'+badge+'</div>'
+   let v=el.querySelector('video')
+   v.muted=true;v.src=path
+   v.onloadedmetadata=()=>{if(gen!==generation)return;v.currentTime=(f+.25)/24;v.playbackRate=+$('speed').value}
+   v.onerror=()=>{if(gen===generation)$('error').textContent=T('无法打开原片，请先完整解压文件夹。','Cannot open video. Extract the complete folder first. ')+path}
+   v.onclick=()=>{stop();vp.src=path;vp.onloadedmetadata=()=>{vp.currentTime=(f+.25)/24;vp.playbackRate=+$('speed').value}
+    $('full').querySelector('strong').textContent=a.title;$('full').showModal()}
+   g.append(el)
+   if(a.slot!==null){const b=document.createElement('span');b.innerHTML='<i style="background:'+lineColors[i]+'"></i>'+a.title;$('lineids').append(b)}
+   return v
+ })
+ $('pmt').style.whiteSpace='pre-line'
+ $('pmt').textContent=active.map(a=>a.title+'  —  '+STUDY.prompts[a.prompt]).join('\n\n')
+ seek(f)
+}
+function chart(){
+ if(!active.length)return
+ const plot=$('plot'),w=Math.max(210,plot.clientWidth),h=118,ctx=plot.getContext('2d')
+ plot.width=w*2;plot.height=2*h;ctx.scale(2,2)
+ let arr=active.filter(x=>x.slot!==null).flatMap(x=>x.trace)
+ let hi=20*Math.ceil(Math.max(...arr,5)/20),lo=20*Math.floor(Math.min(...arr,-5)/20)
+ const X=x=>42+(w-61)*x/64,Y=v=>10+(hi-v)*87/(hi-lo)
+ ctx.fillStyle='#ecf4ee';ctx.fillRect(X(55),4,X(64)-X(55),97)
+ ctx.font='11px Segoe UI, sans-serif';ctx.fillStyle='#455964';ctx.textAlign='right'
+ for(const y of [hi,0,lo]){ctx.strokeStyle='#d2dedc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(0),Y(y));ctx.lineTo(X(64),Y(y));ctx.stroke();if(Math.abs(Y(y)-Y(0))>10||y===0)ctx.fillText(y,35,Y(y)+3)}
+ ctx.textAlign='center';for(const j of [0,16,32,48,64])ctx.fillText('f'+j,X(j),112)
+ active.forEach((a,i)=>{
+  if(a.slot===null)return
+  ctx.strokeStyle=lineColors[i];ctx.lineWidth=2;ctx.beginPath()
+  a.trace.forEach((y,t)=>t?ctx.lineTo(X(t),Y(y)):ctx.moveTo(X(t),Y(y)));ctx.stroke()
+ })
+ ctx.strokeStyle='#202e39';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(f),3);ctx.lineTo(X(f),101);ctx.stroke()
+}
+function frame(){
+ $('stamp').textContent='f'+String(f).padStart(2,'0')+' / 64';$('seek').value=f
+ all('.visual canvas').forEach((cv,i)=>{
+  const ctx=cv.getContext('2d');ctx.clearRect(0,0,640,480)
+  if(!$('points').checked)return
+  let r=active[i]
+  r.tracks[f].forEach((pair,j)=>{if(pair)overlay(r.slot===null?lineColors[Math.floor(j/9)+1]:Math.floor(j/9)===r.slot?siteColors[0]:siteColors[1],ctx,pair[0],pair[1],3.3)})
+ })
+ chart()
+}
+function stop(){
+ playing=false;videos.forEach(v=>v.pause());$('play').textContent=T('播放','Play')
+}
+function seek(n){
+ stop();f=Math.max(0,Math.min(n,64));videos.forEach(v=>{if(v.readyState>0)v.currentTime=(f+.25)/24});frame()
+}
+
+let raf
+function tick(){
+ if(!playing)return
+ let v0=videos[0]
+ if(v0.ended){if($('cycle').checked){seek(0);play()}else seek(64);return}
+ let tc=v0.currentTime
+ for(let v of videos.slice(1)){
+  if(Math.abs(v.currentTime-tc)>.055&&!v.seeking&&v.readyState>=2)v.currentTime=tc
+  if(v.ended&&tc<2.55)v.play()
+ }
+ const n=Math.min(64,Math.floor(tc*24))
+ if(f!==n){f=n;frame()}
+ raf=requestAnimationFrame(tick)
+}
+function play(){
+ if(playing){seek(f);return}
+ if(f===64)seek(0)
+ playing=true
+ $('play').textContent=T('暂停','Pause')
+ for(let v of videos){v.playbackRate=+$('speed').value;v.play()}
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)
+}
+$('play').onclick=play
+$('prev').onclick=()=>seek(f-1);$('next').onclick=()=>seek(f+1);$('seek').oninput=()=>seek(+$('seek').value)
+$('speed').onchange=()=>videos.forEach(v=>v.playbackRate=+$('speed').value)
+$('language').onclick=()=>{en=!en;init()}
+$('close').onclick=()=>$('full').close();$('full').onclose=()=>{vp.pause();vp.removeAttribute('src');vp.load()}
+$('points').onchange=frame
+for(const id of ['model','case','seed'])$(id).onchange=()=>init()
+$('frame').title='Input'
+window.onresize=chart
+window.onkeydown=e=>{
+ if($('full').open||e.target.matches('input,select,button,a,summary'))return
+ if(e.code==='Space'){e.preventDefault();play()}
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();seek(f+(e.code==='ArrowLeft'?-1:1))}
+}
+if(new URLSearchParams(location.search).get('lang')==='en'|| start.get('lang')==='en')en=true
+init(false,true)
+</script></body></html>

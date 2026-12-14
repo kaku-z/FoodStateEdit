@@ -1,6 +1,15 @@
 # FoodStateEdit paper release workspace
 
-## Latest update — 2026-10-11 · Material transfer v7 + Web Demo
+## 2026-12-14 · 从单张照片生成取食视频
+
+指定盘里的一块食物，规划餐具进入、接触、带走食物和原位置露出的过程，再将运动条件交给视频模型。当前实验覆盖叉取、筷夹和勺托固体食物。
+
+- [开发集实测与可复算数据](results/pickup_motion_20261214/README.md) · [三维规划](docs/GEOMETRIC_PICKUP_20261214.md) · [主实验与消融](docs/PICKUP_ABLATION_PLAN_20261214.md)
+- [跨模型对照](docs/PICKUP_OTHER_BACKENDS_20261214.md) · [首尾帧、纯二维、移动框及双时钟对照](docs/PICKUP_MOTION_COMPARATORS_20261214.md)
+
+当前公开读数来自 6 张开发照片。它们衡量指定位置和运动对输入条件的响应。食物身份和动作自然度仍待独立验证。新增 91 条补充视频已排队，下面的网页 Demo 仍用于单图编辑。
+
+## 2026-10-11 · Material transfer v7 + Web Demo
 
 输入一张真实食物照片，输出两张“第一口被斜勺托起”的候选图。当前默认流程为 **material-transfer-v7**：GLM 材质/取法规划 → SAM3 定位 → MoGe2 与取口几何 → 源区补全 → Qwen 分阶段生成与融合。v7 共享场景外观并按阶段分配采样预算，保留完整采样选项。
 

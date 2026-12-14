@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻转多少，才能认出这一口？ · FoodStateEdit</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">FOODSTATEEDIT &nbsp; / &nbsp; 取食动作研究 &nbsp;·&nbsp; 开发集</div>
+<h1>转动手腕，保留食物原来那一面</h1>
+<p>固定接触点、质心路径和抬升时间。只改变夹稳后的转向，检验原来那一块是否更好辨认。</p></div>
+<nav><a href="#numbers">看 11 组数据 ↓</a><a href="motion.md">公式与方法 ↗</a></nav>
+</header>
+<section id="player">
+<div class="topline">
+<div class="selectline"><button id="prev" title="上一个" aria-label="上一个">‹</button><select id="scene" aria-label="选择动作"></select><button id="next" title="下一个" aria-label="下一个">›</button></div>
+<div id="modes"></div>
+</div>
+<div class="frames">
+<div class="tile"><div class="cap"><b>原轨迹</b><a id="file0" target="_blank">原文件 ↗</a></div><div class="viewport"><video id="left" preload="auto" playsinline muted></video></div></div>
+<div class="tile"><div class="cap"><b>优化转向</b><a id="file1" target="_blank">原文件 ↗</a></div><div class="viewport"><video id="right" preload="auto" playsinline muted></video></div></div>
+</div>
+<div class="playline"><button id="play">播放</button><button id="back" title="上一帧">−1</button><button id="ahead" title="下一帧">+1</button>
+<input id="time" type="range" min="0" max="64" step="1" value="0" aria-label="当前帧">
+<output id="frame"></output><select id="speed" aria-label="速度"><option value=".25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option></select>
+<button id="zoom" aria-pressed="false">局部放大</button></div>
+<div id="events"></div>
+<div id="status" role="status"></div>
+<details class="diag">
+<summary>沿着同一批食物表面点，查看逐帧明暗变化</summary>
+<div class="plotHead"><span id="support"></span><span id="values"></span></div>
+<svg id="trend" viewBox="0 0 1040 146" role="img" aria-label="夹稳后逐帧的纹理明暗顺序，灰色为原轨迹，绿色为优化转向"></svg>
+<p class="minor">点折线可跳到对应帧。灰色为原轨迹，绿色为优化转向。只取第 30–64 帧在两条轨迹下一直可见的点对。下表末帧允许更多点对，所以数值可能不同。</p>
+</details>
+<div class="observation"><img id="photo" alt="原图指定食物局部"><div><small>原图局部 &nbsp;·&nbsp; AI 画面观察</small><p id="caption"></p></div><div class="aside"><span id="angle"></span><span id="grip"></span></div></div>
+<p class="minor">0–30 帧两组控制相同，生成视频可能在更早处已经不同。放大框从两组规划的食物位置共同计算。看全景判断误夹、残留和出画。</p>
+</section>
+<section class="lower" id="numbers">
+<div class="kicker">06 &nbsp; 张开发照片 &nbsp; / &nbsp; 11 &nbsp; 组动作 &nbsp; / &nbsp; 同种子 11</div>
+<h2>控制里看得见，生成后还认得出吗？</h2>
+<p>表中均由左到右读。前三列衡量几何，后面的明暗顺序只看两条轨迹中都可见的同一批原图细节。点击任一食物回到播放器。</p>
+<div id="totals"></div>
+<div class="tablebox"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+<div class="info"><div><h3>为什么转动手腕</h3><p>照片里的一点沿相机视线可能对应多种深度。抬起时，同一条视线的前后端会投到不同的像素。这个距离越大，就越需要猜测食物原来背对相机的一面。求解器在保留握姿和抬升路径的条件下，寻找能减小这个距离的转角。</p></div>
+<div><h3>如何读数</h3><p>射线偏差是 640×480 下的像素值，越小越稳。原面占比是末帧中来自原可见面的面积比例。持续边缘是从夹稳到结束一直看得见的原图内部边缘权重。明暗顺序在 −1 到 1 之间，越高表示选中像素对的相对明暗越接近原图，偏移一像素也会影响它。</p></div>
+<div><h3>哪些问题仍在</h3><p id="limits"></p></div></div>
+<div class="links"><a href="table.csv">下载数据表</a><a href="protocol.json">配对条件与哈希</a><a href="geometry.jpg">控制全图</a><a href="ltx.jpg">LTX 抽帧</a><a href="separation.md">几何测量</a><a href="contrast.md">纹理测量</a><a href="contact.md">接触假设</a></div>
+</section>
+<footer>FoodStateEdit &nbsp;·&nbsp; 24 fps &nbsp;·&nbsp; 65 帧 &nbsp;·&nbsp; 两种转向的模型视频直接复制原始解码文件，未贴回背景、餐具或食物。</footer>
+</main><script src="records.js"></script><script src="lab.js"></script>
+</body></html>

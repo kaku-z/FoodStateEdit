@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodStateEdit / 夹起的是哪一块？</title>
+<style>
+:root{--navy:#142e3c;--sea:#03685f;--grey:#45616b;--rule:#d5dedb;--orange:#a9491d;--wash:#eef4f2}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);font:16px/1.68 Inter,system-ui,"Microsoft YaHei","PingFang SC",sans-serif;background:#fafbf8}
+header{background:var(--navy);color:white}nav,main{max-width:1160px;margin:auto;padding:0 clamp(18px,4vw,46px)}nav,.links{display:flex;align-items:center;gap:10px 23px;flex-wrap:wrap}nav{min-height:64px;padding-block:13px;font-size:14px}
+a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}nav a{color:white}nav strong{letter-spacing:.07em;margin-right:auto}button{background:none;border:1px solid #94b0b0;border-radius:4px;color:white;padding:5px 12px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #edac56;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.5vw,57px);line-height:1.15;letter-spacing:-.04em;margin-bottom:18px}
+h2{font-size:clamp(24px,3.1vw,33px);line-height:1.24;letter-spacing:-.025em}h3{font-size:19px}
+p{margin-top:.8em;max-width:75ch}section{padding:38px 0;border-bottom:1px solid var(--rule)}.eyebrow{display:block;font-weight:700;color:var(--sea);font-size:13px;letter-spacing:.11em;margin:0 0 11px;text-transform:uppercase}.note,figcaption{color:var(--grey);font-size:14px}figcaption{margin-top:9px}
+.hero,.pair{display:grid;gap:clamp(20px,4vw,54px);align-items:center;grid-template-columns:1.28fr 1fr}
+.pair{grid-template-columns:.88fr 1.2fr}.hero p{font-size:18px;max-width:52ch}img{width:100%;display:block}.hero figure{max-width:420px;margin:auto}
+.links{margin-top:18px;font-size:15px;font-weight:600}.cta{background:var(--sea);color:white;text-decoration:none;border-radius:5px;padding:10px 18px}.cta:hover{background:var(--navy)}
+.tbl{overflow:auto;margin:22px 0 11px;border-block:1px solid var(--rule)}table{border-collapse:collapse;width:100%;text-align:right;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;background:white}thead{color:white;background:var(--navy)}th,td{padding:9px 14px}th:first-child,th:nth-child(2),td:first-child,td:nth-child(2){text-align:left}
+tr+tr{border-top:1px solid var(--rule)}tr.group{border-top:1.5px solid #849995}tr.solid{background:var(--wash)}tr.ref{color:var(--grey)}td:nth-child(3),td:nth-child(4){font-weight:bold}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0 0}.accent{border-left:3px solid var(--orange);padding-left:15px}.accept{border-left:3px solid var(--sea);padding-left:15px}strong{font-weight:680}
+@media(max-width:820px){.hero,.pair,.key{grid-template-columns:1fr}section{padding:28px 0}.links,nav{gap:10px 16px}.hero p{font-size:16px}.hero figure{width:85vw}th,td{padding:6px 10px;font-size:14px}}
+:lang(en) .z,html[lang=zh-CN] .e{display:none}
+</style></head><body>
+<header><nav><strong>FOODSTATEEDIT</strong>
+<a href="index.html"><span class="z">消融实验</span><span class="e">Ablations</span></a>
+<a href="models.html"><span class="z">跨模型</span><span class="e">Model comparison</span></a>
+<a href="paper.pdf"><span class="z">英文初稿</span><span class="e">Paper draft</span> PDF</a>
+<button id="change">English</button>
+</nav></header>
+<main>
+<section class="hero"><div>
+<div class="eyebrow"><span class="z">六张开发照片　/　十个取食动作</span><span class="e">Six development photos &nbsp; / &nbsp; Ten actions</span></div>
+<h1 class="z">夹起的是哪一块？</h1><h1 class="e">Which bite moved?</h1>
+<p class="z">同一盘西兰花，同一句提示词，同一个随机种子。只换选中的那朵，再根据它的位置规划叉子的动作。看第 60 帧，盘中腾出的位置也跟着换了。</p>
+<p class="e">Same photograph, same text, same seed. Choose a different floret and plan the fork motion around that choice. By frame 60 the place left open on the plate changes with the selection.</p>
+<p class="z">最清楚的证据是能让指定位置发生变化。抬起来的那块有没有保住原来的形状和纹理，还要看近景。</p>
+<p class="e">The clearest evidence concerns where the change happens. A closer view is needed to tell how much of the chosen piece survives the lift.</p>
+<div class="links"><a class="cta" href="index.html#mode=switch&model=ltx&seed=11"><span class="z">播放同盘换目标</span><span class="e">Play the three selections</span></a><a href="switch.html"><span class="z">有位置词的对照</span><span class="e">With location prompts</span></a></div>
+</div><figure><a href="index.html#mode=switch&model=ltx&seed=11&f=60"><img src="guide/selection.png" alt="One input and three LTX outputs at frame 60"></a><figcaption>LTX-2.5 · Seed 11. <span class="z">字母只标在原图上，成片为原始解码裁剪。</span><span class="e">Markers are on the input only. Crops are taken directly from the decodes.</span></figcaption></figure></section>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; <span class="z">同条件比较</span><span class="e">Matched comparisons</span></div>
+<h2 class="z">原图和提示词都相同时，增加动作规划能改变什么？</h2><h2 class="e">What changes when the model receives a motion plan?</h2>
+<p class="z">提示词已经说清食物、餐具和大致方位。规划器让同一件食物同时决定负载、餐具动作和盘里露出的位置。平面组也沿同一条三维路径移动，只把立体负载换成平面照片。</p>
+<p class="e">The prompt already names the food, utensil and approximate position. The selected piece determines the moving load, the contact with the utensil and the area uncovered. Plane uses the same 3D motion with a flat photographic surface.</p>
+<div class="tbl"><table><thead><tr><th>Model</th><th><span class="z">条件</span><span class="e">Input</span></th><th><span class="z">颜色变化第一</span><span class="e">RGB max.</span></th><th><span class="z">可见位移第一</span><span class="e">Motion max.</span></th><th>D</th><th>M (px)</th><th><span class="z">目标点可见</span><span class="e">Visible</span></th></tr></thead>
+<tbody>__MAIN__</tbody></table></div>
+<p class="note z">每条原片比较目标与两个预先选好的位置。前两列分别计数。D 和 M 为目标减另两处平均，分别以 8 位 RGB 通道值和像素为单位，先在同一动作上平均种子，再让每张照片等权。不可见点位移记零。主表有 150 段，照片重复使用，表中没有真人成功率。</p>
+<p class="note e">Each count asks whether the selected site exceeds both comparison sites, measured separately for RGB change and visible displacement. D and M subtract the mean at the other two sites. Means weight each photo equally after averaging seeds and actions. Invisible points contribute zero motion. The 150 clips reuse the same six images. There are no human success labels.</p>
+<div class="links"><a href="index.html#mode=main&model=ltx&task=roast_fork&seed=11&f=60"><span class="z">烤土豆侧面</span><span class="e">Roast potato side</span></a><a href="index.html#mode=main&model=ltx&task=potato_spoon&seed=11&f=55"><span class="z">勺子遮挡邻物</span><span class="e">Spoon occlusion</span></a><a href="geometry.html"><span class="z">逐帧检查轮廓与纹理</span><span class="e">Surface evidence</span></a><a href="guide/response_ltx.pdf"><span class="z">LTX 逐动作</span><span class="e">LTX actions</span></a><a href="guide/response_vace.pdf"><span class="z">Wan2.1 逐动作</span><span class="e">Wan2.1 actions</span></a><a href="guide/matched_effects.csv"><span class="z">全量配对统计</span><span class="e">Paired effects</span></a></div>
+<div class="key"><div class="accept"><h3 class="z">规划有用，平面也很强</h3><h3 class="e">The plane is a strong control</h3><p class="z">LTX 的平面组和立体组都在 30 条里有 30 条目标位移排第一。换成立体以后，投影确实会变。两边在共同可见区域保住原来明暗顺序的能力却很接近。</p><p class="e">In LTX both planned arms place the motion maximum at the target in 30/30 clips. Thickness changes the projection, with little change in luminance ordering on the common visible interior.</p></div>
+<div class="accent"><h3 class="z">何时开始抬起？</h3><h3 class="e">Earlier motion still needs interpretation</h3><p class="z">同一颗种子下，时间映射让十项动作平均早约 107 毫秒启动。计划夹稳五帧后的移动进度仍低于用于设计动作的五段实拍。实拍没有单独拿来验证。</p><p class="e">At a fixed seed the timing change advances onset by about 107 ms. Progress five frames after planned attachment still trails the five real clips used to set the timing. Those clips are calibration data.</p><div class="links"><a href="index.html#mode=wrist&model=ltx&task=broccoli_fork&seed=11&f=33"><span class="z">打开转角与时序对照</span><span class="e">Turn and timing</span></a></div></div></div>
+</section>
+<section class="pair"><div><div class="eyebrow">02 &nbsp; / &nbsp; <span class="z">局限</span><span class="e">Failure case</span></div>
+<h2 class="z">叉子遮住表面，跟踪点会先丢</h2><h2 class="e">A floret can move after its tracks are lost</h2>
+<p class="z">左下这朵到第 23 帧，三颗种子的跟踪点都变成了零。看上排控制图，第 24 帧几何上还有 7 个点可见，跟踪器已经找不到它们。第 60 帧下排仍能看到叉子和西兰花。</p>
+<p class="e">All three LTX seeds lose all nine tracks on the lower-left floret by frame 23. At frame 24, seven planned points are still geometrically visible in the control, yet the tracker reports none. The fork and floret remain visible at frame 60.</p>
+<div class="links"><a href="index.html#mode=choice&model=ltx&task=lower_left&seed=11&f=23"><span class="z">从第 23 帧看</span><span class="e">Start at frame 23</span></a><a href="guide/visibility.csv"><span class="z">逐帧点数</span><span class="e">Point counts</span></a></div></div>
+<figure><a href="guide/observer.pdf"><img src="guide/observer.png" alt="Control and generated frames with the visibility curves"></a></figure></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; <span class="z">跨模型</span><span class="e">Transfer</span></div>
+<h2 class="z">同一组动作，换四个模型接口</h2><h2 class="e">One set of actions across four interfaces</h2>
+<p class="z">这里统一用种子 11。看每个接口内，加上规划前后的差异。H3 的 FL2VA 和 LTX 无适配器是额外参照，条件入口或模型权重另有变化。各模型分辨率、帧数和参考图的作用不同。</p>
+<p class="e">Read the change within each interface at seed 11. H3 FL2VA and LTX without the adapter are separate references. They also change the pipeline or weights. Resolution, duration and image conditioning differ across models.</p>
+<div class="tbl"><table><thead><tr><th>Model</th><th><span class="z">输入</span><span class="e">Input</span></th><th><span class="z">颜色变化第一</span><span class="e">RGB max.</span></th><th><span class="z">可见位移第一</span><span class="e">Motion max.</span></th><th><span class="z">路径一致性</span><span class="e">Path agreement</span></th><th><span class="z">首帧局部误差</span><span class="e">First-frame error</span></th></tr></thead>
+<tbody>__CROSS__</tbody></table></div>
+<p class="note z">路径一致性读第 30–54 个进度点，衡量预测运动与指定路径有多接近。只给照片和文字时，模型没有看到指定路径。首帧为目标附近的 RGB 平均绝对误差。此表与第一表复用了部分视频。</p>
+<p class="note e">Path agreement compares tracked motion to the specified path at positions 30–54. Photo-only inputs do not specify that path. First-frame error is the local mean absolute RGB error against the photograph. Some clips also appear in the main table.</p>
+<div class="links"><a class="cta" href="compare.html"><span class="z">四个模型同步看</span><span class="e">Four models in sync</span></a><a href="models.html"><span class="z">成对播放</span><span class="e">Paired videos</span></a><a href="models/comparison.mp4"><span class="z">六例合集 MP4</span><span class="e">Six-example reel</span></a><a href="index.html#mode=formats&model=vace&task=broccoli_fork&seed=11"><span class="z">线稿、灰度和彩色</span><span class="e">Outline, grayscale and color</span></a></div>
+</section>
+<section class="pair"><div><div class="eyebrow">04 &nbsp; / &nbsp; <span class="z">负例</span><span class="e">A second failure mode</span></div>
+<h2 class="z">原处变化最大，仍有可能剩下一块</h2><h2 class="e">A changed site can still hold a remnant</h2>
+<p class="z">香肠在计划中第 49 帧已经离开原位置。种子 11 的原片在盘里留下了褐色块，换成种子 23 才看到较干净的红盘面。两个版本的颜色变化都是目标排第一。</p>
+<p class="e">The plan exposes the sausage site by frame 49. The seed-11 output retains a brown patch where seed 23 shows the red plate more clearly. Both rank the selected site first by RGB change.</p>
+<div class="links"><a href="source.html"><span class="z">查看十项源区消融</span><span class="e">Source interventions</span></a><a href="index.html#mode=support&model=ltx&task=sausage_fork&seed=11&f=55"><span class="z">看原片</span><span class="e">Open the clips</span></a></div></div>
+<figure><a href="guide/residue.png"><img src="guide/residue.png" alt="Same sausage plan with different outcomes"></a></figure></section>
+<section><h2 class="z">从原片复算</h2><h2 class="e">Recompute from the clips</h2>
+<p class="z">共有 406 段不同请求的原始视频，涵盖六张开发照片。还没有测试独立照片。复算脚本使用离线跟踪数组，不需要模型和 GPU。</p>
+<p class="e">All 406 requested outputs use six development photographs. There is no independent test here. The supplied script uses archived tracks and needs no model or GPU.</p>
+<div class="links"><a href="paper.pdf"><span class="z">完整研究初稿</span><span class="e">Research draft</span></a><a href="reproduce/README.md"><span class="z">复算说明</span><span class="e">Instructions</span></a><a href="reproduce/manifest.csv"><span class="z">原片索引与提示词</span><span class="e">Manifest and prompts</span></a><a href="guide/primary_clips.csv"><span class="z">主实验数据</span><span class="e">Primary data</span></a><a href="guide/contact.pdf"><span class="z">轮廓对照</span><span class="e">Contour plot</span></a><a href="guide/transfer.pdf"><span class="z">同盘对照表</span><span class="e">Location matrix</span></a><a href="guide/surface_pairs.csv"><span class="z">内部纹理配对</span><span class="e">Interior pairs</span></a><a href="guide/multi.csv"><span class="z">跨模型统计</span><span class="e">Transfer data</span></a></div></section>
+</main><script>
+const base=Array.from(document.links).map(a=>[a,a.getAttribute('href')]);
+function apply(en){
+ document.documentElement.lang=en?'en':'zh-CN';document.title=en?'FoodStateEdit / Which bite moved?':'FoodStateEdit / 夹起的是哪一块？'
+ document.querySelector('#change').textContent=en?'中文':'English';
+ for(let [a,d] of base)if(/^(?:index|models|geometry|switch)\.html/.test(d))a.setAttribute('href', d+(d.includes('#')?'&':'#')+'lang='+(en?'en':'zh'));
+}
+document.querySelector('#change').onclick=()=>{const en=document.documentElement.lang!=='en';location.hash='lang='+(en?'en':'zh');apply(en)}
+window.onhashchange=()=>apply(new URLSearchParams(location.hash.slice(1)).get('lang')==='en')
+apply(new URLSearchParams(location.hash.slice(1)).get('lang')==='en')
+</script></body></html>

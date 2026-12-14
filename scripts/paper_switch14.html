@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which floret moves? · FoodStateEdit</title>
+<style>
+:root{--navy:#122c3b;--teal:#006e65;--ash:#526673;--muted:#e0e7e8;--white:#fff;--base:#f6f7f6;--active:#eef7f5;--gold:#f5bf60;--c0:#007268;--c1:#a84324;--c2:#1b60ac}
+*{box-sizing:border-box}html{color:var(--navy);background:var(--base);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0 auto;padding:0 clamp(12px,2.25vw,46px) 30px;max-width:1680px}
+a,button,select,input{font:inherit}a{color:var(--teal);text-underline-offset:3px}button,select{padding:.48em .82em;white-space:nowrap;background:var(--white);color:var(--navy);border:1px solid #bdcacc;border-radius:6px;cursor:pointer;font-size:14px;min-height:2.34em}
+button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #3887bf;outline-offset:3px}
+button:disabled{color:#9bafb7;cursor:progress}button.on,.play{background:var(--navy);color:#fff;border-color:var(--navy)}
+header,nav,.bar,.switches,.line,footer,.timeline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #d4dedc;padding:12px 0;font-size:13px;justify-content:space-between}
+.wordmark{letter-spacing:.115em;font-size:12px;font-weight:800;color:var(--teal)}
+.kicker{margin-left:10px;color:var(--ash)}nav{gap:15px}.caption{color:var(--ash);font-size:14px;line-height:1.52}
+h1{font-size:clamp(25px,2.55vw,42px);margin:16px 0 3px;line-height:1.14;letter-spacing:-.03em}
+h2{font-size:18px;line-height:1.28;margin:0}p{margin:0}.lede{color:var(--ash);font-size:16px;line-height:1.48}
+.bar{margin:16px 0 13px;gap:8px}.bar label{display:flex;align-items:center;gap:8px;color:var(--ash);font-size:13px}.grow{flex:1}
+main{background:white;border:1px solid var(--muted);border-radius:11px;padding:15px 16px 12px}
+.grid{display:grid;grid-template-columns:minmax(170px,20fr) minmax(0,61fr) minmax(181px,19fr);gap:clamp(12px,1.25vw,21px)}
+.ref{min-width:0}.photo,video{aspect-ratio:4/3;width:100%;background:#edf1f0;display:block;border-radius:3px}
+.photo{position:relative;border:1px solid #e2e9e8}.photo img{width:100%;display:block}
+.dot{position:absolute;width:7.3%;aspect-ratio:1;border:2px solid white;box-shadow:0 0 0 1.8px var(--marker);border-radius:50%;transform:translate(-50%,-50%)}
+.dot span{position:absolute;top:-8px;display:flex;width:23px;height:23px;border-radius:50%;align-items:center;justify-content:center;font-weight:750;font-size:13px;background:var(--marker);color:white;border:1px solid white}
+.head{font-size:clamp(13px,1.02vw,16px);font-weight:700;min-height:28px;display:flex;align-items:center;gap:5px;justify-content:space-between}
+.tiny{font-size:12px;line-height:1.5;color:var(--ash);font-weight:500}
+.call{margin-top:14px}.call h2{font-size:16px}.call p{margin-top:5px;font-size:14px}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.triplet>div{min-width:0}
+video{cursor:zoom-in;object-fit:contain;background:#16303e}
+.separator{height:34px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:700}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:white;font-weight:750;border-radius:50%;width:20px;height:20px}
+.get{font-size:12px;font-weight:500;color:var(--ash);text-decoration:none}.get:hover{text-decoration:underline}
+.c1,.c0,.c2{display:flex;align-items:center;gap:6px}
+.cond{font-weight:650;font-size:13px;line-height:1.3}.before{color:#30485a}.after{color:var(--teal)}
+.cond b{font-size:17px}.side{display:grid;grid-template-rows:28px 1fr 34px 1fr;min-width:0}
+.result{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:min(.50vw,9px)}
+.heat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;text-align:center;font-size:clamp(11px,1vw,17px)}
+.heat th{font-size:12px;font-weight:750}.heat th:first-child{width:16%}.heat td{height:clamp(25px,2.62vw,43px);border-radius:2px;position:relative}
+.heat td.chosen:after{content:"";position:absolute;inset:1.7px;box-shadow:inset 0 0 0 2px var(--line);border-radius:1px}
+.heat td.picked{font-weight:750}.numbers{display:flex;align-items:center;justify-content:space-between;font-size:13px}.numbers strong{font-weight:720;font-size:19px}
+.timeline{width:100%;border-top:1px solid var(--muted);margin-top:12px;padding-top:12px;gap:7px}.timeline input{flex:1 1 150px;min-width:90px;accent-color:var(--teal)}
+#frame{font-size:13px;min-width:107px;text-align:center}.play{min-width:100px}#problem{color:#9a2f1b}#hint{margin-top:9px}
+.details{margin-top:18px;display:grid;gap:14px;grid-template-columns:1.05fr 1.45fr}
+.details>article{background:white;border:1px solid var(--muted);border-radius:10px;padding:18px;min-width:0}.details p{margin:8px 0}
+#sitePick button.on{background:var(--tint);border-color:var(--tint)}
+#sitePick{margin:12px 0;display:flex;gap:6px;flex-wrap:wrap}.chart{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chart svg{display:block;width:100%}.chart .cond{margin:4px 0}.key{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0;font-size:12px}
+#matrixExplain{font-size:13px;line-height:1.44}.links{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px}
+footer{margin:16px 2px;font-size:13px;justify-content:space-between;color:var(--ash)}details{font-size:14px;margin-top:10px}
+summary{color:var(--teal);cursor:pointer;font-weight:600}#prompts p{font-size:13px;line-height:1.5}
+dialog{max-width:min(90vw,1060px);padding:12px 16px 16px;border:0;border-radius:9px;color:var(--navy)}dialog::backdrop{background:#071921cd}
+dialog video{width:min(990px,78vw,97vh);cursor:auto}dialog .line{justify-content:space-between;margin-bottom:9px}
+@media(max-width:1160px){.cond{font-size:12px}.call p{font-size:13px}.bar .grow{display:none}.details{grid-template-columns:1fr 1.25fr}.heat td{height:25px}.head{font-size:13px}.side .numbers{font-size:12px}.side .numbers strong{font-size:16px}#matrixExplain{font-size:12px}}
+@media(max-width:990px){.grid{grid-template-columns:1fr}.ref{display:grid;grid-template-columns:minmax(105px,23%) 1fr;column-gap:20px}.ref .head{display:none}.call{margin-top:0}.side{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:6px 14px}.side>.head{grid-column:1/-1}.side .separator{display:none}.heat td{height:29px;font-size:14px}.cond,.head{font-size:14px}.details{grid-template-columns:1fr}.get{font-size:11px}.timeline{position:sticky;bottom:0;background:white;padding:10px 0;z-index:2}.tiny{font-size:12px}.result{gap:5px}.side .numbers{font-size:14px}}
+@media(max-width:620px){body{padding:0 10px 19px}.kicker{display:none}.lede{font-size:14px}.triplet{gap:4px}button,select{font-size:12px;padding:.45em .65em}.bar{margin-top:11px}nav{gap:8px}.timeline input{order:-1;flex-basis:100%}#frame{min-width:70px;font-size:11px}.timeline .play{min-width:70px}.timeline .skip{display:none}.grid{gap:8px}.separator{font-size:12px;min-height:35px;height:auto}.separator .tiny{display:none}main{padding:9px}.ref{grid-template-columns:36% 1fr;column-gap:12px}.ref .call h2{font-size:14px}.call p{font-size:12px}.dot{border-width:1px}.dot span{width:18px;height:18px;top:-6px;font-size:11px}.get{display:none}.head{font-size:12px}.triplet .pill{height:16px;width:16px;font-size:11px}.head span{gap:3px}.side .cond{font-size:11px}.side .numbers{font-size:11px}.ref #matrixExplain{display:none}#separate{display:block!important}h1{font-size:23px}.chart{grid-template-columns:auto}#hint{font-size:12px}.details>article{padding:12px}.bar .switches{gap:5px}#navCsv{display:none}.heat{border-spacing:1px}.heat td{font-size:12px}.bar label{font-size:12px}.numbers strong{font-size:15px}.bar{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="wordmark">FOODSTATEEDIT <span class="kicker" id="subbrand"></span></div><nav><a id="models" hidden></a><a id="navCsv"></a><button id="lang"></button></nav></header>
+<h1 id="title"></h1><p id="summary" class="lede"></p>
+<div class="bar"><div class="switches" id="backend"></div><div class="grow"></div><label id="leftlabel"><span id="reference"></span><select id="arm"></select></label><label>Seed<select id="seed"></select></label><label><span id="readout"></span><select id="metric"></select></label></div>
+<main>
+<div class="grid">
+<div class="ref"><div class="head" id="input"></div><div class="photo"><img alt="Input with three measured locations" id="origin"></div>
+<div class="call"><h2 id="look"></h2><p class="caption" id="watch"></p><p class="caption" id="matrixExplain"></p></div></div>
+<div>
+<div id="top" class="triplet"></div>
+<div class="separator"><span class="before" id="above"></span><span class="tiny" id="zoomTip"></span><span class="after" id="below"></span></div>
+<div id="bottom" class="triplet"></div>
+</div>
+<div class="side"><div class="head" id="late"></div><div class="result" id="fig1"></div><div class="separator"></div><div class="result" id="fig2"></div></div>
+</div>
+<div id="separate" class="caption" style="display:none"></div>
+<div class="timeline"><button id="play" class="play" disabled></button><button id="minus">−1</button><button id="plus">+1</button><input id="at" type="range" min="0" max="64" value="0" aria-label="Video frame"><span id="frame"></span><select id="speed" aria-label="Playback rate"><option value="1">1×</option><option selected value="0.5">0.5×</option><option value="0.25">0.25×</option></select><button id="start" class="skip"></button><button id="pick" class="skip"></button><button id="end" class="skip"></button></div>
+<p id="problem" role="alert"></p><p id="hint" class="caption"></p>
+</main>
+<section class="details">
+<article><h2 id="two"></h2><p class="caption" id="check"></p><div id="tests"></div><p id="caveat" class="caption"></p><details><summary id="protocol"></summary><div id="prompts"></div></details></article>
+<article><h2 id="plot"></h2><div id="sitePick"></div><p id="plotinfo" class="caption"></p><div class="chart" id="charts"></div><div class="key" id="key"></div><div class="links"><a id="fullCsv"></a><a id="directionCsv"></a></div></article>
+</section>
+<footer><span id="size"></span><span id="note"></span></footer>
+<dialog id="modal"><div class="line"><b id="source"></b><a id="save"></a><button id="dismiss" aria-label="Close">×</button></div><video id="large" playsinline muted controls></video></dialog>
+<script>
+'use strict'
+const S=/*DATA*/null
+const $=id=>document.getElementById(id), tx=(id,value)=>$(id).textContent=value
+const dom=(tag,s,c)=>{const x=document.createElement(tag);if(c)x.className=c;if(s!=null)x.textContent=s;return x}
+const colors=['#007268','#aa4625','#1a5fac'], letters='ABC', hash=new URLSearchParams(location.hash.slice(1))
+const names={ltx:'LTX-2.5',vace:'Wan2.1-VACE',wan22:'Wan2.2-VACE',h3ref:'MiniMax-H3'}
+let en=hash.get('lang')!=='zh', model=hash.get('model')||'ltx', seed=+(hash.get('seed')||11), ref='photo', metric='d', chosen=1
+let vs=[],active=false,loaded=false,f=0,token=0,gen=0,opt=null,roles=[],playback=0
+const L=(a,b)=>en?a:b, labels=()=>L(['Lower left','Upper','Lower right'],['左下','上方','右下'])
+const caption=r=>r==='native'?(model==='ltx'?L('Original LTX · no LoRA','原生 LTX · 未加载 LoRA'):'H3 FL2VA'):(r==='planned'?L('Photo, text + plan','图文＋三维规划'):L('Photo + text','照片＋位置文字'))
+function select(id,vals,val,label){const sel=$(id);sel.replaceChildren();for(let key of vals)sel.add(new Option(label(key),key));sel.value=String(val)}
+function tag(j){let s=dom('span',letters[j],'pill');s.style.background=colors[j];return s}
+function textbtn(name,clicked,fun){let b=dom('button',name,clicked?'on':'');b.setAttribute('aria-pressed',String(clicked));b.onclick=fun;return b}
+function csv(id,key,t){const a=$(id);a.download=key+'.csv';a.textContent=t;a.href='data:text/csv;charset=utf-8;base64,'+S.csv[key]}
+function init(){
+ $('origin').src='data:image/png;base64,'+S.photo
+ for(const [i,pt] of S.sites.entries()){
+   let pin=dom('div',null,'dot')
+   pin.style.setProperty('--marker',colors[i]);pin.style.left=100*pt[0]/640+'%';pin.style.top=100*pt[1]/480+'%'
+   let ch=dom('span',letters[i]);ch.style[i?'left':'right']='148%';pin.append(ch);$('origin').parentElement.append(pin)
+ }
+}
+function display(){
+ stop()
+ const langs=L('en','zh')
+ document.documentElement.lang=L('en','zh-CN')
+ const keys=Object.keys(S.menu)
+ const choices=keys.filter(k=>k.startsWith(model+'/')).map(k=>+k.split('/')[1])
+ if(!choices.includes(seed))seed=11
+ opt=S.menu[model+'/'+seed]
+ if(!opt)throw Error('Model and seed are absent from the clip index.')
+ if(!(ref in opt.arms))ref='photo'
+ roles=[ref,'planned']
+ $('backend').replaceChildren()
+ for(let b of Object.keys(names))if(keys.includes(b+'/11'))
+   $('backend').append(textbtn(names[b],b===model,()=>{model=b;ref='photo';display()}))
+ $('models').hidden=S.embedded
+ $('models').href='models.html#model='+model+'&seed='+seed+'&lang='+langs
+ tx('models',L('Other dishes','其他菜品'))
+ tx('subbrand',L('  /   ONE PLATE','  /   同盘换目标'));tx('lang',L('中文','English'))
+ tx('title',L('When the request changes, does the fork follow?','换一朵西兰花，叉子会跟着换吗？'))
+ tx('summary',L('Each column asks for a different floret on one photograph. Read down a column to compare the same words and seed.', '同一张照片，三列分别点名不同的一朵。上下对照使用相同的提示词和种子。'))
+ tx('reference',L('Top row','上排'))
+ tx('readout',L('Measure','测量'))
+ $('leftlabel').hidden=!opt.arms.native
+ $('leftlabel').style.display=opt.arms.native?'flex':'none'
+ select('arm',Object.keys(opt.arms).filter(k=>k!=='planned'),ref,caption)
+ select('seed',choices,seed,String);$('seed').disabled=choices.length===1
+ select('metric',['d','m'],metric,k=>k==='d'?L('RGB change','原位颜色变化'):L('Point travel','可见位移'))
+ tx('input',L('Input photograph','输入照片'));tx('look',L('Follow one floret','只看同一朵'))
+ tx('watch',L('Watch B, the upper floret. When the fork takes A or C, does B stay? When you ask for B, does its spot clear?', '先盯住上方的 B。要求取 A 或 C 时，B 还在吗？指定 B 时，它原先的位置空出来了吗？'))
+ tx('matrixExplain',L('Each grid row names the request. Each column measures one location. The outlined cells are the intended matches. Bold values are the largest in their row.', '表格每行是一条指令，每列是照片的一个位置。方框是指令点名处，粗体是该行最大值。'))
+ tx('separate',$('matrixExplain').textContent)
+ tx('above','↑ '+caption(ref));tx('below','↓ '+caption('planned'))
+ tx('zoomTip',L('Select a clip to enlarge','点原片放大'))
+ tx('late',L('Final ten samples','末段十个采样点'))
+ tx('play',L('▶ Play','▶ 播放'));tx('start',L('Start','开始'));tx('pick',L('Lift','抬起'));tx('end',L('Late','末段'))
+ tx('two',L('Two ways to check the request','从两个方向核对目标'))
+ tx('check',L('Across a row, is the requested site the one that changes most? Down a column, does the same site change most when named? Both comparisons require a strict maximum.', '横看，点名处在这段视频中变化最大吗？竖看，同一处是否在被点名时变化最大？两次比较均要求严格大于另外两项。'))
+ tx('protocol',L('Exact instructions and inputs','原始提示词和输入设置'))
+ tx('caveat',metric==='d'?L('RGB change includes shadows, camera motion and anything blocking the view. A large response does not identify the lifted food.', '遮挡、阴影和运镜都会改变像素。数值大不代表抬起的就是原来那一件。'):L('CoTracker3 can lose points on a rotating floret or track the utensil instead. Invisible points contribute zero, so low values do not prove that the food stayed.', 'CoTracker3 会漏跟翻转的花球，也可能跟到餐具上。不可见点按零计，数值低不能证明食物没动。'))
+ tx('plot',L('Hold the observation site fixed','固定位置，看三次请求'))
+ tx('size',L('One development photograph · No identity or naturalness ratings','一张开发照片 · 未对食物身份或自然度评分'))
+ tx('note',L('Measurements on unedited decodes · 24 fps','在未剪辑的解码成片上测量 · 24 fps'))
+ let extra=ref==='native'?L(' The pipelines differ. Only comparisons within one pipeline isolate the added plan.', ' 上排更换了管线，这组比较包含模型入口差异。'):''
+ let method={ltx:L('LTX-2.5, 768 × 576. For the matched comparison both rows load Layout-to-Render. Only the lower row receives a layout.', 'LTX-2.5，768 × 576。配对组两边都加载 Layout-to-Render，只有下排收到动态控制。'),
+ vace:L('Wan2.1-VACE-1.3B, 640 × 480. Both rows use the same first image and masks. The top row uses neutral RGB after the photo.', 'Wan2.1-VACE-1.3B，640 × 480。两排首图和掩码相同，上排后续输入为中性灰。'),
+ wan22:L('Wan2.2-VACE-Fun-A14B, 640 × 480. The top row uses RGB 128 after the photo. Both rows use the same masks and reference.', 'Wan2.2-VACE-Fun-A14B，640 × 480。上排后续输入为灰色 128，两排掩码和参考图相同。'),
+ h3ref:L('MiniMax-H3, 1024 × 768. Ref2VA uses a soft image reference. The first frame can shift relative to the marked sites. The separate FL2VA arm fixes the initial image.', 'MiniMax-H3，1024 × 768。Ref2VA 是软图像参考，首帧可能偏离图中标记。另列 FL2VA 约束首帧。')}[model]
+ if(ref==='native'&&model==='ltx')method=L('LTX-2.5, 768 × 576. The top row uses the original distilled pipeline. The lower row adds Layout-to-Render and a 3D plan.', 'LTX-2.5，768 × 576。上排为原生蒸馏管线，下排同时加入 Layout-to-Render 和三维控制。')
+ tx('hint',method+extra)
+ $('prompts').replaceChildren()
+ for(let [j,s] of opt.prompts.entries())$('prompts').append(dom('p',letters[j]+'    '+s))
+ $('prompts').append(dom('p',L('The diagram marks are only on the displayed input. The generator never sees them. The lower row receives a rendered motion video.','字母只标在展示用输入图上，不会送进模型。下排另外接收三维动作控制视频。')))
+ csv('navCsv','counts',L('All seeds CSV','全种子表'))
+ csv('fullCsv','series',L('Time series CSV','逐时刻 CSV'));csv('directionCsv','directions',L('Margins CSV','逐位置差值 CSV'))
+ matrices();plots();mount()
+}
+function matrices(){
+ $('tests').replaceChildren()
+ let mx=0
+ for(let r of roles){
+   let series=opt.arms[r][metric].series
+   for(let clip of series) for(let t of clip.slice(55))mx=Math.max(mx,...t)
+ }
+ const lim=Math.max(metric==='d'?140:200,mx)
+ for(let [n,r] of roles.entries()){
+   const entry=opt.arms[r][metric]
+   let div=$('fig'+(n+1));div.replaceChildren()
+   div.append(dom('div',caption(r),'cond '+(n?'after':'before')))
+   let t=dom('table',null,'heat');t.setAttribute('aria-label',caption(r));let hd=t.insertRow()
+   for(let i=-1;i<3;i++){let cell=dom('th',i<0?'':letters[i]);cell.style.color=colors[i];hd.append(cell)}
+   for(let i=0;i<3;i++){
+     let tr=t.insertRow(),h=dom('th',letters[i]);h.style.color=colors[i];tr.append(h)
+     let cells=[0,1,2].map(k=>entry.series[i].slice(55).reduce((s,v)=>s+v[k],0)/10)
+     for(let j=0;j<3;j++){
+       let value=cells[j],f=Math.min(1,value/lim)
+       let cell=tr.insertCell()
+       cell.textContent=value.toFixed(1)
+       cell.title=letters[i]+' → '+letters[j]+'    '+value.toFixed(3)
+       if(value>Math.max(...cells.filter((_,x)=>x!==j)))cell.classList.add('picked')
+       cell.style.backgroundColor='rgb('+[Math.round(238-238*f),Math.round(246-162*f),Math.round(244-166*f)].join(',')+')'
+       if(f>.60)cell.style.color='white'
+       if(i===j){cell.classList.add('chosen');cell.style.setProperty('--line',f>.54?'#ffcd70':'#996415')}
+     }
+   }
+   div.append(t)
+   let a=entry.tests
+   const sums=['largest_in_clip','largest_when_requested','both'].map(k=>a.reduce((s,v)=>s+v[k],0))
+   let stats=dom('div',null,'numbers')
+   stats.append(dom('span',L('Both checks','横竖均最大')),dom('strong',sums[2]+' / 3'))
+   div.append(stats)
+   let row=dom('p',null,'caption')
+   row.append(dom('strong',caption(r)+'    '),document.createTextNode(L('row ','横向 ')+sums[0]+'/3 · '+L('column ','纵向 ')+sums[1]+'/3 · '+L('both ','同时 ')+sums[2]+'/3'))
+   $('tests').append(row)
+ }
+}
+function plots(){
+ $('charts').replaceChildren();$('sitePick').replaceChildren();$('key').replaceChildren()
+ const xy=S.sites[chosen]
+ let meaning=metric==='d'?L('RGB change relative to the first decoded frame, averaged over a disk of radius 10 pixels.', '相对解码首帧，半径 10 像素内 RGB 的平均绝对变化。'):L('Mean visible displacement for nine tracked points, in pixels. Invisible points count as zero.', '九个跟踪点的平均可见位移，单位为像素。不可见点记零。')
+ tx('plotinfo',L('Location ','位置 ')+letters[chosen]+'  ('+xy.join(', ')+')  ·  640 × 480. '+meaning+L(' Shading marks the last ten samples.', ' 浅色带为最后十个采样点。'))
+ for(let i=0;i<3;i++){
+    let b=textbtn(letters[i]+'  '+labels()[i],chosen===i,()=>{chosen=i;plots()})
+    b.style.setProperty('--tint',colors[i])
+    $('sitePick').append(b)
+    let k=dom('span',L('Ask for ','指定 ')+letters[i]);k.style.color=colors[i];k.style.fontWeight=700
+    $('key').append(k)
+ }
+ let lim=1
+ for(let r of roles) for(let a of opt.arms[r][metric].series)for(let t of a)lim=Math.max(lim,t[chosen])
+ lim=Math.ceil(lim/20)*20
+ for(let [i,r] of roles.entries()){
+    let d=dom('div');d.append(dom('div',caption(r),'cond '+(i?'after':'before')))
+    const series=opt.arms[r][metric].series
+    const xx=k=>34+opt.frames[k]*255/(opt.n-1),yy=v=>145-v*129/lim
+    let s='<svg viewBox="0 0 302 169" role="img" xmlns="http://www.w3.org/2000/svg"><rect fill="#e2eeeb" x="'+xx(55)+'" y="16" width="'+(289-xx(55))+'" height="129"/>'
+    for(let q of [0,lim/2,lim]){
+      let y=yy(q)
+      s+='<line x1="34" x2="289" y1="'+y+'" y2="'+y+'" stroke="#dfebeb"/><text x="27" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#546875">'+q+'</text>'
+    }
+    for(let k of [0,16,32,48,64])s+='<text x="'+xx(k)+'" y="162" text-anchor="middle" font-size="11" fill="#536978">'+opt.frames[k]+'</text>'
+    for(let j=0;j<3;j++){
+       let pts=series[j].map((p,k)=>xx(k)+','+yy(p[chosen])).join(' ')
+       s+='<polyline fill="none" points="'+pts+'" stroke-linejoin="round" stroke-linecap="round" stroke="'+colors[j]+'" stroke-width="2.3"/>'
+    }
+    s+='<path class="cursor" d="M0 11V145" stroke="#172E3C" stroke-width="1.3" stroke-dasharray="4 3"/></svg>'
+    d.insertAdjacentHTML('beforeend',s);$('charts').append(d)
+ }
+ mark(f)
+}
+function mark(frame){
+ f=frame
+ $('frame').textContent='f '+f+' / '+(opt.n-1)+' · '+(f/24).toFixed(2)+'s'
+ $('at').value=f
+ for(let el of document.querySelectorAll('.cursor'))el.setAttribute('transform','translate('+(34+255*f/(opt.n-1))+',0)')
+}
+function stop(){
+ active=false;cancelAnimationFrame(token)
+ for(let v of vs)v.pause()
+ tx('play',L('▶ Play','▶ 播放'))
+}
+function seek(x){
+ stop();if(!loaded)return
+ x=Math.max(0,Math.min(opt.n-1,x))
+ for(let v of vs)v.currentTime=(x+.27)/24
+ mark(x)
+}
+function tick(){
+ if(!active)return
+ let t=vs[0].currentTime
+ if(vs.some(v=>v.ended)||t>=(opt.n-1)/24){seek(opt.n-1);return}
+ for(let v of vs.slice(1))if(!v.seeking&&Math.abs(v.currentTime-t)>.061)v.currentTime=t
+ mark(Math.floor(t*24));token=requestAnimationFrame(tick)
+}
+function play(){
+ if(!loaded)return
+ if(active){seek(f);return}
+ if(f===opt.frames[60]||f>=opt.n-1)seek(0)
+ for(let v of vs){v.playbackRate=+$('speed').value;v.play()}
+ active=true
+ tx('play',L('Ⅱ Pause','Ⅱ 暂停'));token=requestAnimationFrame(tick)
+}
+function mount(){
+ const job=++gen
+ loaded=false;vs=[];tx('problem','')
+ for(let id of ['play','at','minus','plus','start','pick','end'])$(id).disabled=true
+ $('at').max=opt.n-1
+ const start=opt.frames[60]
+ mark(start)
+ let count=0
+ for(let [row,role] of roles.entries()){
+   let group=$(row?'bottom':'top')
+   group.replaceChildren()
+   for(let [pos,id] of opt.arms[role].files.entries()){
+     const file=S.files[id],url=S.embedded?'data:video/mp4;base64,'+file.content:'streams/'+id+'.mp4'
+     const tagText=caption(role)+'   /   '+letters[pos]+'  '+labels()[pos]
+     let wrap=dom('div')
+     if(!row){
+       let head=dom('div',null,'head'),name=dom('span',null,'c'+pos)
+       name.style.color=colors[pos];name.append(tag(pos),document.createTextNode(labels()[pos]))
+       head.append(name);wrap.append(head)
+     }
+     let v=dom('video')
+     v.muted=true;v.playsInline=true;v.preload='auto';v.tabIndex=0;v.setAttribute('aria-label',tagText)
+     v.onerror=()=>{if(job===gen){stop();tx('problem',L('Cannot decode ','无法解码 ')+id+'.mp4')}}
+     v.addEventListener('loadedmetadata',()=>{if(gen===job)v.currentTime=(start+.27)/24},{once:true})
+     v.addEventListener('seeked',()=>{
+       if(gen!==job)return
+       if(v.videoWidth<=0||Math.abs(v.duration*24-opt.n)>.15)throw Error('Unexpected MP4 duration or dimensions for '+id)
+       if(++count===6){
+         loaded=true
+         for(let x of ['play','at','minus','plus','start','pick','end'])$(x).disabled=false
+       }
+     },{once:true})
+     v.onclick=()=>{
+       seek(f);$('large').src=url;$('large').currentTime=(f+.27)/24;$('large').playbackRate=+$('speed').value
+       $('source').textContent=tagText; $('save').download=id+'.mp4';$('save').href=url;tx('save',L('Download original','下载原片'))
+       $('modal').showModal()
+     }
+     v.onkeydown=e=>{if(e.key==='Enter')v.click()}
+     vs.push(v);wrap.append(v);group.append(wrap)
+     v.src=url
+   }
+ }
+}
+$('play').onclick=play;$('dismiss').onclick=()=>$('modal').close()
+$('modal').onclose=()=>{$('large').pause();$('large').removeAttribute('src');$('large').load()}
+$('at').oninput=()=>seek(+$('at').value)
+$('minus').onclick=()=>seek(f-1);$('plus').onclick=()=>seek(f+1)
+$('start').onclick=()=>seek(0);$('pick').onclick=()=>seek(opt.frames[39]);$('end').onclick=()=>seek(opt.frames[60])
+$('lang').onclick=()=>{en=!en;display()};$('seed').onchange=()=>{seed=+$('seed').value;display()}
+$('metric').onchange=()=>{metric=$('metric').value;matrices();plots();tx('caveat',metric==='d'?L('Shadows and camera motion can change a site. This does not establish which food was lifted.', '光照和镜头变化也会改变位置读数，不能据此确认食物身份。'):L('A tracked point can land on the fork. An invisible point contributes zero. The tracker can lose sight of moving food.', '点可能跟到叉子上，不可见点按零计。跟踪器也可能漏掉真实移动的食物。'))}
+$('speed').onchange=()=>{for(let v of vs)v.playbackRate=+$('speed').value}
+$('arm').onchange=()=>{ref=$('arm').value;display()}
+document.addEventListener('keydown',e=>{
+  if($('modal').open||['SELECT','BUTTON','INPUT','VIDEO','A'].includes(e.target.tagName))return
+  if(e.key==='ArrowRight'){e.preventDefault();seek(f+1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();seek(f-1)}
+  if(e.code==='Space'){e.preventDefault();play()}
+})
+init();display()
+</script>
+</body></html>

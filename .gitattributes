@@ -73,3 +73,15 @@ scripts/run_mld4_fresh_batch.py -text
 scripts/run_mld4_from_image.py -text
 scripts/run_mld4_pipeline.py -text
 scripts/run_mld4_reconstruction.py -text
+
+# Pickup experiments: fixed protocol/worker hashes must survive Windows checkouts.
+scripts/paper_*14* -text
+scripts/paper_*15* -text
+scripts/pickup_space0.sh -text
+scripts/ltx_space0.sh -text
+scripts/click_space0.sh -text
+scripts/gp36_cool.sh -text
+scripts/paired_v15.py -text
+scripts/run_icip_paired_vace.py -text
+docs/PICKUP_*_20261214.md -text
+results/pickup_motion_20261214/**/*.csv -text

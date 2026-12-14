@@ -1,0 +1,158 @@
+{
+  "sha256": {
+    "paper_ltx14.py": "2d3d98a1c5722f236d102402e1ff08ca3f49a071683b628858ab3e3e12bf2da3",
+    "p14a/protocol.json": "19f4753a13b826a8b6c641c71e9ae57cccee4f3818b5b8010b12c03a61c9fa94",
+    "p14r/protocol.json": "68eb41d06c0606d01d38bda92aa14e324bf628c22a015f5053e7bd5bf9bcabc6",
+    "paper_vace14.py": "7908b6d6add06a9944333083afe7e317a8e01f0b4165fc833d87ea3e26af47ff",
+    "p14v/protocol.json": "3fc97b8bbd8b6d330ec5cd4e911e13daede1dba517c01701a82de13c729d8e93",
+    "p14w/protocol.json": "b93a5c93796c15dc1add015b9d994e201a7703d2f9665154a870c2e9578d0c7b",
+    "paper_formats_vace14.py": "e34355901808e2a2cde3853c7688aa04f518d811030f342e7035372b019cf1a7",
+    "p14x/protocol.json": "788fb433028afa007997112e9a1f481e46a8024d5018de564b52b879c38f78b7",
+    "paper_native_ltx14.py": "f70880b82b12d6a72be588b59b626f53e44cd07c40cb513eec81c8123390b7b9",
+    "paper_addons14.py": "9bea8bd3ad9e7c8f8c773a8d8c0b28beb42b9aa26950768838d3a5eb9245b21a",
+    "paper_h3_14.py": "42aec1e13de595bcca5e1f5280c34692a9533193acebfc97070b54bc5ff3c7ac",
+    "paper_h3_14.sh": "600a7cdea3ec76d028a8ab051aa6c16ac5865289bbb814a45678709c8bfd22f3",
+    "paper_crossframes14.py": "90389deab792759be57b993499bd02a9f4c95c203e5b89ba09e1bf8aa5145fa8",
+    "paper_extra_tracker14.py": "de39e20103fac230217205d7b8b8742318ecad3768dc9ea1c34079f14ceead79",
+    "paper_tracker14.py": "0d3c42f52e10f4c5826397461a852961bf7ba36265f8c0a7e807b834a3cf11fa",
+    "pickup_space0.sh": "d198f067eabdfa8b5329982943025361bf43ee85b344c1dcb555415f4d9e5e56",
+    "ltx_space0.sh": "9af7e450daedcf8b1f393423030f22c78f92719342816bf5f748cf1b254de629",
+    "gp36_cool.sh": "1d2650d5d570ca9954921180fb909af52abe2e066b6c480856490c87649cf431",
+    "click_space0.sh": "f1307e49ff4129d171072d387892b6fa3a8865c4eda5044d45373f2dc0ee0a8c",
+    "paper_formats_tracker14.py": "376ddca8023d2dfca7816e74a02361c3bea0e470d8b88965ded0d014c0b13f29",
+    "paper_native_tracker14.py": "5aa80903907ab6488cfd46c729a942e16fef7c5a7f7b7ac5876e2df2f9a9afec"
+  },
+  "calls": {
+    "p14a": [
+      "ltx_space0.sh",
+      "paper_ltx14.py",
+      "p14a",
+      "p14a_out",
+      "19f4753a13b826a8b6c641c71e9ae57cccee4f3818b5b8010b12c03a61c9fa94"
+    ],
+    "p14r": [
+      "ltx_space0.sh",
+      "paper_ltx14.py",
+      "p14r",
+      "p14r_out",
+      "68eb41d06c0606d01d38bda92aa14e324bf628c22a015f5053e7bd5bf9bcabc6"
+    ],
+    "p14v": [
+      "gp36_cool.sh",
+      "paper_vace14.py",
+      "p14v",
+      "p14v_out",
+      "3fc97b8bbd8b6d330ec5cd4e911e13daede1dba517c01701a82de13c729d8e93"
+    ],
+    "p14w": [
+      "gp36_cool.sh",
+      "paper_vace14.py",
+      "p14w",
+      "p14w_out",
+      "b93a5c93796c15dc1add015b9d994e201a7703d2f9665154a870c2e9578d0c7b"
+    ],
+    "p14x": [
+      "gp36_cool.sh",
+      "paper_formats_vace14.py",
+      "p14x",
+      "p14x_out",
+      "788fb433028afa007997112e9a1f481e46a8024d5018de564b52b879c38f78b7"
+    ],
+    "p14n": [
+      "ltx_space0.sh",
+      "paper_native_ltx14.py",
+      "p14n",
+      "p14n_out",
+      "30c0329176c3940e4cce1225a5389020c50d6ba16133f6841533895a54ab6fa4"
+    ],
+    "p14h": [
+      "paper_h3_14.sh",
+      "p14h",
+      "p14h_out"
+    ],
+    "p14i": [
+      "paper_h3_14.sh",
+      "p14i",
+      "p14i_out"
+    ],
+    "ct14l": [
+      "click_space0.sh",
+      "paper_tracker14.py",
+      "ct14l",
+      "p14m",
+      "p14f",
+      "p14a",
+      "p14r"
+    ],
+    "ct14n": [
+      "click_space0.sh",
+      "paper_native_tracker14.py",
+      "ct14n",
+      "p14n"
+    ],
+    "ct14v": [
+      "click_space0.sh",
+      "paper_tracker14.py",
+      "ct14v",
+      "p14v",
+      "p14w"
+    ],
+    "ct14x": [
+      "click_space0.sh",
+      "paper_formats_tracker14.py",
+      "ct14x",
+      "p14x"
+    ],
+    "ct14z": [
+      "click_space0.sh",
+      "paper_extra_tracker14.py",
+      "ct14z",
+      "p14z"
+    ],
+    "ct14h": [
+      "click_space0.sh",
+      "paper_extra_tracker14.py",
+      "ct14h",
+      "p14h",
+      "p14i"
+    ]
+  },
+  "count": {
+    "p14f": 30,
+    "p14a": 30,
+    "p14r": 20,
+    "p14v": 43,
+    "p14w": 30,
+    "p14x": 40,
+    "p14n": 39,
+    "p14z": 26,
+    "p14h": 26,
+    "p14i": 13,
+    "ct14l": 129,
+    "ct14n": 39,
+    "ct14v": 73,
+    "ct14x": 40,
+    "ct14z": 26,
+    "ct14h": 39
+  },
+  "main": [
+    "p14f",
+    "p14a",
+    "p14r",
+    "ct14l",
+    "p14n",
+    "ct14n",
+    "p14v",
+    "p14w",
+    "ct14v",
+    "p14x",
+    "ct14x",
+    "ct14z",
+    "ct14h"
+  ],
+  "second": [
+    "p14z",
+    "p14h",
+    "p14i"
+  ]
+}

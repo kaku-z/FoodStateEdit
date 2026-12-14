@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一张照片，换三种餐具 · FoodStateEdit</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132f30;--green:#046952;--line:#d6ddda;--dim:#526561;--fail:#964d19}
+body{margin:0;color:var(--ink);background:#f5f6f2;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1560px,96%);margin:auto;padding:21px 8px 42px}
+h1,h2,p{margin:0}header,.top,.line,.switch,.ctrl,.foot,.tabs,nav{display:flex;align-items:center;gap:10px}
+header,.line,.foot{justify-content:space-between}
+header{align-items:end;margin-bottom:18px;flex-wrap:wrap}
+b,h1,h2{font-weight:650}h1{font-size:clamp(23px,2.2vw,33px);letter-spacing:-.04em;margin:3px 0}h2{font-size:20px}
+.sub,.quiet,small,.badge,summary{font-size:13px;color:var(--dim)}.above{font-size:12px;letter-spacing:.13em;font-weight:650;color:var(--green)}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:13px}.badge{padding:6px 11px;border-radius:6px;background:#e2ede7;color:#18543c}
+.work{display:grid;grid-template-columns:300px minmax(0,1fr);gap:19px;align-items:start}
+aside,.main,details{padding:16px;background:white;border-radius:13px;border:1px solid var(--line)}
+aside{padding:13px}.main{padding:16px 18px;box-shadow:0 3px 12px #0b302407}
+#grid{display:grid;grid-template-columns:minmax(69px,1.18fr) repeat(3,1fr);gap:6px;align-items:stretch}
+#grid .name{font-size:13px;display:grid;gap:2px;padding:3px 0;justify-items:start}
+.name img{width:54px;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.name span{font-weight:600;line-height:1.32}
+.heading{text-align:center;color:var(--dim);font-size:13px;padding:2px 0 6px}
+.group{font-size:12px;grid-column:1/-1;border-top:1px solid var(--line);padding:10px 0 1px;letter-spacing:.025em;color:var(--dim)}
+button,select{font:inherit;cursor:pointer;background:white;color:var(--ink);border-radius:7px;border:1px solid var(--line);padding:6px 12px}
+button:hover,select:hover{background:#eff3f0;border-color:#8fa9a2}
+button:focus-visible,select:focus-visible{outline:3px solid #efa731}button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+button:disabled{color:#788680;opacity:.5;cursor:default}
+button.cell{font-size:13px;border:0;background:#e6f1eb;color:#16644f;padding:2px 0;line-height:1.38;position:relative;min-height:62px}
+button.cell span{display:block;font-size:16px;line-height:1.4;font-weight:bold}
+button.cell.off{background:#faf0e6;color:var(--fail)}
+button.cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:bold}
+button.cell:hover{box-shadow:inset 0 0 0 1px currentColor}
+.foot{margin-top:11px;align-items:baseline}.foot nav{gap:18px}
+.info{border-top:1px solid var(--line);margin-top:10px;padding-top:11px}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{min-width:0}.top{justify-content:space-between;min-height:38px;flex-wrap:wrap}.top label,.top b{font-size:14px}
+.media{width:100%;aspect-ratio:4/3;position:relative;background:#162623;border-radius:8px;overflow:hidden}
+video,.media img{width:100%;height:100%;object-fit:contain}.media img{display:block} .media [hidden],[hidden]{display:none!important}
+.media small{position:absolute;bottom:9px;left:10px;display:inline-block;padding:3px 9px;border-radius:4px;background:#122925cd;color:white}
+.top a{margin-left:auto}.tabs{flex-wrap:wrap;gap:5px}.tabs button{padding:4px 11px;font-size:13px}.line{min-height:33px;flex-wrap:wrap}
+.ctrl{margin-top:13px;font-size:14px;gap:7px}.ctrl button,.ctrl select{padding:5px 9px}.ctrl input{flex:1;min-width:44px;accent-color:var(--green);cursor:pointer}#time{font:12px Consolas,monospace;min-width:74px;text-align:center}
+#play{min-width:62px}#events{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}#events button{padding:4px 10px;font-size:12px}
+.observation{padding:10px 13px;display:flex;gap:13px;background:#f3f7f5;border-left:3px solid var(--green);margin-top:14px;font-size:14px}
+.observation strong{white-space:nowrap;font-size:13px;padding-top:1px}
+#block{padding:9px 13px;background:#fff2e7;color:#814114;font-size:14px;overflow-wrap:anywhere;margin-top:10px}
+summary{font-weight:bold;cursor:pointer}details{margin-top:14px;padding:12px 16px}details p{margin-top:9px;font-size:14px}#prompt{font-size:13px;color:var(--dim)}
+#note{color:#973409;font-size:14px}.brief{max-width:900px}.legend{font-size:13px;margin-top:12px;color:var(--dim)}
+@media(max-width:1100px){.work{grid-template-columns:255px minmax(0,1fr);gap:12px}.main{padding:12px}aside{padding:9px}.screens{gap:8px}.line{gap:4px}button.cell{font-size:12px}.name img{width:48px}.top a{font-size:12px}.tabs button{padding:3px 7px}#grid{gap:4px}.ctrl{flex-wrap:wrap}}
+@media(max-width:880px){.work{grid-template-columns:minmax(0,1fr)}aside{order:2}.name img{width:64px}.heading,button.cell{font-size:14px}.ctrl{font-size:12px}main{padding:15px 4px}.ctrl input{order:-1;flex-basis:100%}.tabs{margin-bottom:4px}#grid{gap:6px}.foot{flex-wrap:wrap}}
+@media(max-width:570px){.top{min-height:53px;align-content:center;gap:0}.top label,.top b{font-size:12px}.top a{flex-basis:100%}.line{display:block}.line h2{margin-bottom:5px}.observation{display:block}.ctrl{gap:5px}.ctrl button,.ctrl select{padding:5px}.main{padding:9px}.media small{font-size:10px;bottom:4px;left:4px}.screens{gap:6px}header{margin-bottom:10px}}
+</style>
+<main>
+<header><div class="brief"><div class="above">FOODSTATEEDIT　 /　 换图与换餐具实验</div>
+<h1>同一张照片，换三种餐具</h1>
+<p class="sub">点击组合，比较同一模型有没有收到取食轨迹。切换左图可以核对原目标和三维规划。</p></div>
+<span class="badge" id="count"></span></header>
+<div class="work">
+<aside><div id="grid"></div>
+<div class="info quiet">“有对照”表示两段视频都已生成。规划中止时保留失败原因和无布局视频。这里没有真人通过率。</div>
+</aside>
+<div>
+<section class="main">
+<div class="line"><h2 id="title"></h2><div class="tabs" id="tabs"><button data-mode="image_only">无布局视频</button><button data-mode="target">原图标记</button><button data-mode="plan">三维控制</button></div></div>
+<div class="screens">
+<article><div class="top"><b id="leftTitle"></b><a id="a" target="_blank" rel="noopener">打开原片 ↗</a></div>
+<div class="media"><video id="lhs" muted playsinline preload="auto"></video><img alt="照片中指定的整件食物" id="marked" hidden><small id="tag" hidden></small></div></article>
+<article><div class="top"><b id="rightTitle"></b><a id="b" target="_blank" rel="noopener">打开原片 ↗</a></div>
+<div class="media"><video id="rhs" muted playsinline preload="auto"></video><img alt="规划中止时显示的指定目标" id="blockedImage" hidden><small id="noClip" hidden>仅显示输入标记</small></div></article>
+</div>
+<div class="ctrl"><button id="play" aria-label="播放或暂停">播放</button><button id="back" title="上一帧">−1 帧</button><button id="next" title="下一帧">+1 帧</button><input type="range" min="0" max="64" id="pos" value="0" aria-label="选择帧"><span id="time">00 / 64</span><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></div>
+<div id="events"><button data-f="0">原图</button><button data-f="18">接近 · f18</button><button data-f="26">接触 · f26</button><button data-f="30">结合 · f30</button><button data-f="44">离盘 · f44</button><button data-f="64">抬升后 · f64</button></div>
+<p id="note" aria-live="polite"></p><div id="block" hidden></div>
+<div class="observation"><strong>AI 观察</strong><p id="obs"></p></div>
+<div class="foot"><small>画面按同一帧号对齐。事件名表示计划时间，成片可能不同步。</small><a id="photo" target="_blank" rel="noopener">未标记照片 ↗</a></div>
+</section>
+<details><summary>输入、限制与复现信息</summary>
+<p>6 张历史开发照片，18 个任务。每张照片先有目标轮廓、盘面、深度和相机估计，然后选择餐具。三张较早使用的照片还补标了可见盘面和盘宽。没有打开独立测试集。</p>
+<p>两侧均为 LTX-2.5 22B 蒸馏版和同一个 Layout IC-LoRA，种子 11，8+3 步，65 帧，24 fps，768×576。左右共用首帧与提示词。无布局组不给参考视频，有布局组额外提供一段三维规划渲染。没有把餐具、食物或背景贴回成片。左侧的三维控制预览仅为浏览器播放转码。</p>
+<p>“原图标记”里的青色轮廓仅用于指认目标。无布局组通过文字得到食物种类和大致方位，有布局组通过控制视频额外得知具体目标、动作和外观。两者之差涵盖全部这些信息。此页不能分离每一模块贡献，也不能验证新场景的成功概率。</p>
+<p id="prompt"></p><p id="metric"></p>
+</details>
+</div></div>
+<div class="foot"><small>离线查看 · 解压后打开 index.html，保留 media 文件夹</small><nav><a href="matrix.csv">组合表 CSV</a><a href="matrix.json">记录 JSON</a><a href="sha256.json">文件校验值</a></nav></div>
+</main>
+<script>
+"use strict";
+const cfg=@@RECORDS@@;
+const el=i=>document.getElementById(i);
+let active, leftMode="image_only", movie=[], index=0, generation=0, playing=false;
+const cellTags=[], grid=el("grid"), videos=[el("lhs"),el("rhs")];
+const add=(text,cls)=>{const a=document.createElement("div");a.textContent=text;a.className=cls;grid.append(a);return a};
+["开发照片",...Object.values(cfg.tools)].forEach(s=>add(s,"heading"));
+el("count").textContent="6 张照片　·　"+cfg.n+" / 18 组有双臂对照";
+for(const [i,q] of cfg.rows.entries()){
+ if(i===0||i===9)add(i?"11 月用过的照片":"原有三张开发照片","group");
+ if(i%3===0){
+  const box=add("","name"),photo=document.createElement("img"),label=document.createElement("span");
+  photo.src="media/"+q.id+"/photo.png";photo.alt="";label.textContent=cfg.photos[q.scene];
+  box.append(photo,label);
+ }
+ const c=document.createElement("button");
+ c.className=q.ok?"cell":"cell off"; c.innerHTML=q.ok?"<span>▶</span>有对照":"<span>—</span>中止";
+ c.title=[cfg.photos[q.scene],cfg.tools[q.tool],q.reason].join(" ");
+ c.setAttribute("aria-label",c.title+" "+(q.ok?"有对照":"规划中止"));
+ c.onclick=()=>choose(i);
+ grid.append(c);cellTags.push(c);
+}
+function stop(){
+ playing=false;videos.forEach(v=>v.pause());el("play").textContent="播放";
+}
+function showTime(n){
+ index=Math.min(64,Math.max(n,0));
+ el("pos").value=index;el("time").textContent=("0"+index).slice(-2)+" / 64";
+}
+function seek(n){
+ stop();showTime(n);
+ for(const v of movie) v.currentTime=(index+.2)/24;
+}
+async function play(){
+ if(playing){stop();return}
+ const stamp=generation;
+ if(index>=64)seek(0);
+ for(const v of movie)v.playbackRate=Number(el("rate").value);
+ playing=true; el("play").textContent="暂停";
+ try{ await Promise.all(movie.map(v=>v.play())) }
+ catch(error){
+  if(stamp===generation&&playing){
+   stop();el("note").textContent="当前浏览器播放失败，请打开原片查看。"+error.message
+  }
+ }
+}
+function tick(){
+ if(playing&&movie.length){
+  const main=movie[movie.length-1];
+  const now=main.currentTime;
+  showTime(Math.floor(24*now));
+  for(const v of movie)if(v!==main&&!v.seeking&&Math.abs(v.currentTime-now)>.062)v.currentTime=now;
+  if(main.ended||now>=64.95/24){seek(0);play()}
+ }
+ requestAnimationFrame(tick);
+}
+function mount(v,url){
+ v.hidden=!url;
+ if(!url){v.removeAttribute("src");v.load();return}
+ movie.push(v);
+ v.src=url;v.load();v.playbackRate=Number(el("rate").value);
+}
+function link(id,url,text){
+ const a=el(id);a.hidden=!url;
+ if(url){a.href=url;a.textContent=text+" ↗"}
+}
+function choose(i,mode="image_only",f=0,run=true){
+ const stamp=++generation;stop();movie=[];
+ active=i;leftMode=mode;
+ const q=cfg.rows[i],dir="media/"+q.id+"/",target=dir+"target.png";
+ cellTags.forEach((cell,j)=>cell.setAttribute("aria-pressed",String(j===i)));
+ document.querySelectorAll("#tabs button").forEach(b=>{
+    b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+    b.disabled=(b.dataset.mode==="plan"&&!q.ok)||(b.dataset.mode==="target"&&!q.ok)
+ });
+ el("note").textContent="";
+ el("title").textContent=cfg.photos[q.scene]+" · "+cfg.tools[q.tool];
+ el("leftTitle").textContent={target:"原图中的目标",image_only:"无动态布局",plan:"送入模型的控制序列"}[mode];
+ el("rightTitle").textContent=q.ok?"加入三维取食布局":q.reason;
+ el("marked").hidden=mode!=="target";el("marked").src=target;
+ el("tag").hidden=mode==="image_only";el("tag").textContent=mode==="plan"?"控制预览":"青线仅用于指认目标";
+ el("blockedImage").hidden=q.ok;el("blockedImage").src=target;
+ el("noClip").hidden=q.ok;
+ el("block").hidden=q.ok;el("block").textContent="该组合在生成规划视频前中止。"+q.note;
+ el("obs").textContent=q.observation;el("photo").href=dir+"photo.png";
+ el("prompt").textContent="两组共用的提示词　"+q.prompt;
+ el("metric").textContent=q.ok?"控制几何记录　抬升高度为估计盘宽的 "+(q.geometry.height*100).toFixed(1)+"%，重投影的末帧负载可见面积比例为 "+(q.geometry.visible*100).toFixed(1)+"%。这两个量只描述控制，不给成片打分。":"此组合未生成完整控制序列。";
+ mount(videos[0],mode==="target"?null:q.files[mode]);mount(videos[1],q.ok?q.files.planned:null);
+ link("a",mode==="target"?target:q.files[mode],mode==="target"?"打开标记图":mode==="plan"?"打开预览":"打开原片");
+ link("b",q.ok?q.files.planned:null,"打开原片");
+ seek(f);
+ if(run&&stamp===generation)play();
+}
+videos.forEach(v=>v.addEventListener("error",()=>{
+ if(v.hasAttribute("src")){stop();el("note").textContent="视频无法打开，请先完整解压。"+v.getAttribute("src")}
+}));
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>choose(active,b.dataset.mode,index,playing));
+document.querySelectorAll("#events button").forEach(b=>b.onclick=()=>seek(Number(b.dataset.f)));
+el("play").onclick=play;el("back").onclick=()=>seek(index-1);el("next").onclick=()=>seek(index+1);
+el("pos").oninput=e=>seek(Number(e.target.value));el("rate").onchange=e=>movie.forEach(v=>v.playbackRate=Number(e.target.value));
+document.addEventListener("keydown",e=>{
+ if(["BUTTON","INPUT","SELECT","A","SUMMARY"].includes(e.target.tagName))return;
+ if(e.key===" "){e.preventDefault();play()}
+ if(e.key==="ArrowRight")seek(index+1);
+ if(e.key==="ArrowLeft")seek(index-1);
+});
+choose(cfg.rows.findIndex((q,i)=>q.ok&&i>=9));tick();
+</script></html>

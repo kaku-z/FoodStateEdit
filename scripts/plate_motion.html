@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叉子怎样带走一朵西兰花</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#163532;background:#f6f6f1}body{max-width:1500px;margin:auto;padding:clamp(16px,3.1vw,46px)}
+small{color:#18675e;letter-spacing:.12em;font-weight:700}h1{margin:.3rem 0 .8rem;font-size:clamp(1.45rem,2.8vw,2.6rem);line-height:1.26}p{margin:.5rem 0 1rem}header,nav,.legend,.bar,footer,.methods,.readout{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}a{color:#0b6256;text-underline-offset:3px}button{cursor:pointer;background:#fff;color:#193735;border:1px solid #bacac3;font:inherit;font-size:.93rem;padding:.41rem .82rem;border-radius:6px}button.active,button:hover,#play{background:#135d54;color:white;border-color:#135d54}nav{margin-bottom:.85rem}nav span{margin-left:auto;font-size:.91rem;color:#53645f}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}figure{margin:0}figcaption{margin:0 0 .35rem;font-weight:650}canvas{width:100%;display:block;background:#e2e7df}.legend{font-size:.87rem;gap:.6rem 1.25rem;margin:.65rem 0}i{background:var(--c);display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:2px}
+.bar{padding:.85rem 0 .9rem;border-top:1px solid #ced8d0}#scrub{flex:1;min-width:150px;accent-color:#105d55;cursor:pointer}#t{font-variant-numeric:tabular-nums;min-width:7rem}#state{font-weight:bold}.readout{gap:.55rem 2.2rem;justify-content:space-between;padding:.95rem 1.2rem;background:#e6eee4;border-radius:9px}
+.readout b{display:block;font:650 1.3rem/1.45 system-ui;font-variant-numeric:tabular-nums;color:#19473f}.readout span{color:#55635e;font-size:.87rem}
+#curve{margin-top:.8rem;width:100%;height:auto;display:block;cursor:pointer}
+section{border-top:1px solid #ced8d0;margin-top:1.3rem}h2{font-size:1.35rem;margin:1rem 0 .55rem}h3{font-size:1.04rem;color:#11544c;margin:.8rem 0 .3rem}
+.methods{align-items:flex-start;gap:1.6rem}.methods>div{flex:1;min-width:220px}code{font:1rem/1.8 Consolas,monospace;word-break:break-word;color:#7b4530}
+footer{border-top:1px solid #ced8d0;margin-top:1.4rem;padding:1rem 0}input[type=checkbox]{accent-color:#15574f}#story{min-height:1.6em}#fail{color:#a12318}
+@media(max-width:750px){.stage{gap:.35rem}.stage figcaption{font-size:.78rem}nav span{margin-left:0;width:100%}.bar button{padding:.34rem .52rem}#scrub{order:6;width:100%;flex-basis:100%}.readout{display:grid;grid-template-columns:1fr 1fr;padding:.55rem .75rem;gap:.5rem}.readout b{font-size:1.08rem}body{padding:10px}.methods{gap:0}#story{font-size:.9rem}.legend{gap:.2rem .7rem}.stage.full{grid-template-columns:1fr}.stage.full canvas{max-width:490px}}
+</style></head>
+<body><header><small>FOODSTATEEDIT　/　几何动作</small><a href="../index.html">看三路完整原片 ↗</a></header>
+<h1>同一盘菜，叉子怎样带走指定的那一朵？</h1>
+<nav id="cases"><button data-id="0">左下</button><button data-id="1">上方</button><button data-id="2">右下</button>
+<label><input type="checkbox" id="zoom" checked> 跟随放大</label><span id="source"></span></nav>
+<div class="stage" id="views">
+<figure><figcaption>① 网格与遮挡</figcaption><canvas width="640" height="480"></canvas></figure>
+<figure><figcaption>② 送入模型的动作</figcaption><canvas width="640" height="480"></canvas></figure>
+<figure><figcaption>③ 模型生成画面</figcaption><canvas width="640" height="480"></canvas></figure>
+</div>
+<div class="legend"><span><i style="--c:#18ae99"></i>来自原照片的面</span><span><i style="--c:#f49342"></i>推算的侧面和底面</span><span><i style="--c:#7880b7"></i>叉子</span><span><i style="--c:#93caec"></i>原位置已露出</span><span>黄点为三维质心的投影</span></div>
+<div class="bar"><button id="play">慢放</button><button id="back" aria-label="后退一帧">−1</button><input aria-label="选择帧" type="range" min="0" max="64" id="scrub" value="38"><button id="next" aria-label="前进一帧">+1</button><span id="t"></span><span id="state"></span></div>
+<nav><button data-at="0">原图</button><button id="touch">接触</button><button data-at="30">绑定</button><button data-at="38">刚抬起</button><button id="clear">原位全露出</button><button data-at="64">末帧</button></nav>
+<div class="readout"><div><span>质心高度变化 / 盘宽</span><b id="height"></b></div><div><span>绑定后转角</span><b id="angle"></b></div><div><span>原位露出</span><b id="revealed"></b></div><div><span>推算面占可见负载</span><b id="unseen"></b></div><div><span>可见负载外接框</span><b id="size"></b></div></div>
+<p id="story"></p><p id="fail"></p>
+<section><h2>三维算法怎样算出这条路径</h2>
+<div class="methods"><div><h3>1　把一张照片变成一件物体</h3><code>X = z K⁻¹ [u, v, 1]ᵀ</code><p id="build"></p></div>
+<div><h3>2　先找到能刺入的姿态</h3><code>至少两齿进入 0.015 W</code><p id="contact"></p></div>
+<div><h3>3　把食物固定在叉子上</h3><code>M(t) = P(t) P(30)⁻¹ M(30)</code><p>第 30 帧保存食物相对叉子的位姿。P 表示叉子，M 表示食物。之后只要知道叉子怎么走，就能算出食物网格的新位置。这个约束只保证控制序列中的绑定。</p></div></div>
+<div class="methods"><div><h3>4　同时选高度、终点和角度</h3><p id="ending"></p></div>
+<div><h3>5　抬起、撤回和转动分开计时</h3><code>s(u) = 10u³ − 15u⁴ + 6u⁵</code><p>第 30–60 帧各有一条平滑进度曲线。在基础曲线上加分段五次曲线，让上抬先于横移。比较每条可行曲线的手腕、质心与转角三阶变化，尽量减少突然加速和急停。</p></div>
+<div><h3>6　原位什么时候才露出来</h3><p>每帧比较网格与叉子的深度。原来被食物挡住的位置只在两者都移开时显露。模型只收到原图、同一句话和控制视频。最左侧的标记图仅作解释。</p></div></div>
+</section><section><h2>为什么有时看起来太薄？</h2>
+<p>看左下这朵。原片中的控制动作把它转了 37.6°，末帧在画面上只剩 54 像素宽。我们又计算了一条少转一些的路径，转到 29.4° 时宽度变为 67 像素。相机看不见的那一面也露得少了，但正面纹理的立体变化也随之减弱。</p>
+<p><a href="compare.jpg">看三朵菜改变转角前后的控制图</a>　<a href="projection.json">查看计算数据</a>　仅 CPU 试算，未用于上面的三段生成视频。</p></section>
+<footer>3 个 AI 指定点击，同一张开发照片，LTX-2.5，种子 11，65 帧，24 fps。<a href="data.json">每帧数据</a></footer>
+<script src="measures.js"></script>
+<script>
+const el=id=>document.getElementById(id), canv=[...document.querySelectorAll('canvas')];
+let scene=0,at=38,playing=false,timer,token=0,ready=false;
+const pct=v=>(100*v).toFixed(1)+'%';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function stop(){playing=false;el('play').textContent='慢放';clearTimeout(timer)}
+function setFrame(k){
+ const s=cases[scene],a=clamp(k,0,64),r=s.t[a],key=++token,im=new Image();
+ at=a;ready=false;el('scrub').value=a;
+ im.onerror=()=>{el('fail').textContent='读取本地帧失败，请确认已解压整个文件夹';stop();throw Error(im.src)};
+ im.onload=()=>{
+ if(key!==token)return;
+ const [u,v]=s.centroid[a],zoom=el('zoom').checked,w=zoom?284:640,h=w*.75;
+ const x=clamp(Math.round(u-w/2),0,640-w),y=clamp(Math.round(v-h/2),0,480-h);
+ canv.forEach((c,j)=>c.getContext('2d').drawImage(im,x+j*640,y,w,h,0,0,640,480));
+ el('views').classList.toggle('full',!zoom);
+ el('height').textContent=pct(r.height);el('angle').textContent=r.angle.toFixed(1)+'°';
+ el('revealed').textContent=pct(1-r.unrevealed/s.pixels);el('size').textContent=r.size.join(' × ')+' px';
+ el('unseen').textContent=pct(r.new/(r.new+r.front));
+ el('t').textContent='f'+a+' · '+(a/24).toFixed(2)+' s';
+ el('state').textContent=a===0?'原图':a<s.approach?'接近':a<28?'刺入':a<30?'稳住':a===30?'绑定':a<60?'运送':'停留';
+ el('story').textContent=a<30?'食物轮廓来自 SAM3。叉齿进入时，食物沿盘面法线最多压缩 5%，横向相应扩张，以保持网格体积。':a===30?'食物已附着。此时原位仍几乎完全被挡住，所以不能立刻把原位画成空盘。':r.unrevealed>0?'蓝色是这一帧已经露出的部分。移动的是同一份网格，橙色表示原照片没有直接拍到的面。':'原位已经完全露出。橙色区域依赖形状估计，原照片无法告诉模型背面究竟长什么样。';
+ ready=true;
+ if(playing){if(a===64){stop()}else timer=setTimeout(()=>setFrame(a+1),88)}
+ };
+ im.src=s.id+'/'+a+'.jpg'
+}
+function pick(i){
+ stop();scene=i;
+ const s=cases[i],n=s.t.findIndex(it=>it.unrevealed===0);
+ document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===i));
+ el('source').textContent='点击 ('+s.xy.join(', ')+')　·　原选区 '+s.pixels.toLocaleString()+' 像素';
+ el('build').textContent='用 SAM3 找边界，MoGe v2 给出深度 z 和相机内参 K。轮廓内反投影成顶面，向支撑平面闭合。本次有 '+s.vertices+' 个顶点，'+s.triangles+' 个三角形。';
+ el('contact').textContent='W 表示估计盘宽。约第 '+s.approach.toFixed(1)+' 帧开始接触，四齿进入的深度分别约为盘宽的 '+s.depth.map(pct).join('、')+'。这是几何条件，未验证真实食物是否会滑落。';
+ el('ending').textContent='采样 65,536 个终点和方向组合。要求叉柄向右、工作端留在画面中、终点不挡原位。再按三维抬升与画面代价选出弧线。这一例的质心抬高了盘宽的 '+pct(s.t[64].height)+'，转动了 '+s.t[64].angle.toFixed(1)+'°。';
+ el('touch').onclick=()=>go(Math.ceil(s.approach));el('clear').onclick=()=>go(n);
+ setFrame(at)
+}
+function go(f){stop();setFrame(f)}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>pick(Number(b.dataset.id)));
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>go(Number(b.dataset.at)));
+el('back').onclick=()=>go(at-1);el('next').onclick=()=>go(at+1);el('zoom').onchange=()=>go(at);
+el('scrub').oninput=e=>go(+e.target.value);
+el('play').onclick=()=>{if(playing){stop();return}playing=true;el('play').textContent='暂停';setFrame(at===64?0:at)};
+document.addEventListener('keydown',e=>{if(e.target===el('scrub'))return;if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+pick(0)
+</script></body></html>

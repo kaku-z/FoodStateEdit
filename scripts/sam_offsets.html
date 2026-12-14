@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点击哪里，会选出同一块吗？ · SAM3</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#12332e;font:16px/1.6 "Microsoft YaHei UI",system-ui,sans-serif;margin:0}main{max-width:1330px;padding:34px 4vw 60px;margin:auto}
+small,.meta{color:#516959}h1{font-size:clamp(23px,3.8vw,41px);line-height:1.28;margin:.25em 0}p{margin:9px 0 15px}h2{font-size:22px;margin:26px 0 7px}.k{letter-spacing:2px;font-weight:bold;color:#14645a;font-size:13px}
+nav,.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:14px auto}
+button{font:inherit;color:inherit;cursor:pointer;padding:.37em .88em;background:#fff;border:1px solid #aabfb6;border-radius:7px}
+button.on,button:hover{background:#105952;color:white;border-color:#105952}button:focus-visible,input:focus-visible{outline:3px solid #c34e1d;outline-offset:3px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}input{accent-color:#105952;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+article{background:white;border:1px solid #d6e0da;padding:10px;border-radius:10px}h3{margin:0 0 9px;font-size:16px}
+.view{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:5px;background:#dce4e0}
+.view img{position:absolute;max-width:none;pointer-events:none}.view .pred{filter:drop-shadow(0px 1px 1px #002f29)}
+.view .ref{filter:drop-shadow(0px 1px 1px #402305)}.view .dot{position:absolute;border-radius:50%;height:clamp(7px,1vw,12px);width:clamp(7px,1vw,12px);padding:0;transform:translate(-50%,-50%);background:white;border:1px solid #152c2f;outline:1px solid #ffffffe0}
+.view .dot.on,.view .dot:hover{background:#ef492d;border-color:white;z-index:2;outline:2px solid #471a04}
+#pos{color:#1b5249;font-variant-numeric:tabular-nums;margin-right:auto}
+.stat{font-size:14px;margin-top:9px;min-height:3.4em;line-height:1.7}.stat b{font-variant-numeric:tabular-nums;font-weight:700}
+.summary{padding:14px 18px;background:#e2ece4;border-left:4px solid #216255;margin:10px 0}
+.scroll{overflow:auto}table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #ccd8ce}td:first-child,th:first-child{text-align:left}thead{background:#e2ece4}tr.active{background:white}
+a{color:#0d6352;text-underline-offset:4px}label{cursor:pointer}button.slim{padding:.25em .72em}
+@media(max-width:860px){main{padding:18px}.grid{grid-template-columns:1fr 1fr}.grid article:first-child{grid-column:1/-1}.grid article:first-child .view{max-width:440px;margin:auto}.stat{min-height:0}article{padding:7px}.grid{gap:7px}h3{font-size:14px}nav{gap:5px}button{font-size:14px}.toolbar{margin:8px auto}#pos{width:100%}}
+</style>
+<main><div class="k">FOODSTATEEDIT　/　SAM3　/　开发照片</div><h1>点偏一点，还能选出同一块吗？</h1>
+<p>选一张照片，再点左图的白点。两种方法共用 SAM3 给出的三个候选。第二种还检查选区与通用词 <b>food</b> 分割出的区域是否一致。</p>
+<nav id="tabs"></nav>
+<div class="toolbar"><span id="pos" aria-live="polite"></span><button id="prev" class="slim">上一点</button><button id="zero" class="slim">回到中心</button><button id="next" class="slim">下一点</button>
+<label><input type="checkbox" id="ref" checked>黄色参考线</label><label><input type="checkbox" id="full">整张照片</label></div>
+<div class="grid" id="views"></div>
+<p class="meta" id="line"></p>
+<small>青色表示 SAM3 选中的轮廓，黄色是过去开发时指定的区域。两线重合时会被青线盖住。原图上的红点表示本次点击。这里读取已跑好的 17 个位置，无法对任意新点即时分割。</small>
+<h2>每张照片另外点 16 次</h2>
+<div id="avg" class="summary"></div>
+<div class="scroll"><table><thead><tr><th>照片</th><th>有结果</th><th>轮廓变化</th><th>只用点击</th><th>加 food</th><th>更接近参考</th><th>更远</th><th>与自身中心的重合率</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="meta">表内重合率均为交并比（IoU）。在原来中心点击的 SAM3 选区内，以中心到轮廓的最近距离为半径，沿八个方向各取 0.5、0.8 倍半径。中心来自历史开发轮廓，统计不把中心本身重复算进去。未得到候选时计入请求，不计入重合率均值。参考轮廓也可能选错，未做人工真值标注。</p>
+<a href="summary.json">逐点数据与计算记录</a> · <a href="choices.json">读取历史轮廓前的候选选择</a>
+</main><script>
+const d=/*DATA*/, el=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%', f=v=>v.toFixed(3);
+let id=d.photos.findIndex(s=>s.kind==='roast'), pt=0;
+el('tabs').innerHTML=d.photos.map((s,i)=>'<button type="button" onclick="choose('+i+')">'+s.cn+'</button>').join('');
+el('rows').innerHTML=d.photos.map(s=>{let g=s.stats;return '<tr>'+[s.cn,g.answered+'/16',g.changed,f(g.point.iou),f(g.agreement.iou),g.higher,g.lower,f(g.point.self_iou)+' → '+f(g.agreement.self_iou)].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('');
+const a=d.pooled;
+el('avg').textContent='96 个偏移点中，'+a.answered+' 个得到配对结果。对六张照片等权平均，轮廓与参考的 IoU 从 '+f(d.equal_photo.point.iou)+' 到 '+f(d.equal_photo.agreement.iou)+'。其中 '+a.higher+' 次更接近参考，'+a.equal+' 次不变，'+a.lower+' 次偏差增大。';
+const tags=['photo','point','agreement'], titles=['01　照片与可选点击位置','02　按点击分数选择','03　点击与食物区域共同选择'];
+el('views').innerHTML=tags.map((m,j)=>'<article><h3>'+titles[j]+'</h3><div class="view" id="v'+j+'"></div><div class="stat" id="q'+j+'"></div></article>').join('');
+function choose(i){id=i;pt=0;show()}
+function setPoint(i){pt=(i+17)%17;show()}
+function show(){
+const p=d.photos[id],r=p.points[pt],b=p.box, path=p.name+'/';
+Array.from(el('tabs').children).forEach((c,i)=>{c.classList.toggle('on',id===i);c.setAttribute('aria-pressed',id===i)});
+Array.from(el('rows').children).forEach((c,i)=>c.classList.toggle('active',id===i));
+const w=el('full').checked?640:Math.min(640,Math.max(105,2.05*(b[2]-b[0]),2.3*(b[3]-b[1]))), h=.75*w,
+ x=Math.max(0,Math.min(640-w,(b[0]+b[2]-w)/2)),y=Math.max(0,Math.min(480-h,(b[1]+b[3]-h)/2));
+const at=(u,v)=>'left:'+pct((u-x)/w)+';top:'+pct((v-y)/h);
+const img=(src,c)=>'<img alt="" class="'+c+'" src="'+path+src+'.png" style="'+at(0,0)+';width:'+pct(640/w)+';height:'+pct(480/h)+'">';
+el('pos').textContent=p.cn+'　'+(pt===0?'中心点':'第 '+pt+' 个偏移点 · '+r.ring+' 倍半径')+'　('+r.xy.join(', ')+')';
+tags.forEach((m,j)=>{
+let html=img('image','photo')+(el('ref').checked?img('reference','ref'):'');
+if(!j){
+   for(let i=0;i<17;i++){let z=p.points[i];html+='<button type="button" class="dot '+(pt===i?'on':'')+'" title="'+(i?'点 '+i:'中心')+'" style="'+at(z.xy[0]+.5,z.xy[1]+.5)+'" onclick="setPoint('+i+')"></button>'}
+   el('q0').textContent='参考区域 '+p.ref_area.toLocaleString()+' 像素。'+(r.in_reference?'点击落在参考区域内。':'本次点击已偏出参考区域。');
+} else if(r.rejected){
+   el('q'+j).textContent='没有面积合格的连通候选，本次未选择。'
+} else {
+  html+=img(pt+'_'+m,'pred');const z=r[m];
+  el('q'+j).innerHTML='候选 '+(r.ids[j-1]+1)+'　重合率 <b>'+f(z.iou)+'</b>　'+z.pixels.toLocaleString()+' 像素<br>参考以内漏掉 '+z.missing.toLocaleString()+'，以外多出 '+z.outside.toLocaleString();
+}
+el('v'+j).innerHTML=html
+});
+el('line').textContent=r.rejected?'三个候选均无效。':(r.pixels_changed?'两种选择相差 '+r.pixels_changed.toLocaleString()+' 像素。':'两种方法选出了相同的轮廓。')+'　点选分数 '+r.scores.map(f).join(' / ')+'　联合分数 '+r.merit.map(f).join(' / ');
+}
+el('prev').onclick=()=>setPoint(pt-1);el('next').onclick=()=>setPoint(pt+1);el('zero').onclick=()=>setPoint(0);
+el('ref').onchange=show;el('full').onchange=show;show();
+</script></html>

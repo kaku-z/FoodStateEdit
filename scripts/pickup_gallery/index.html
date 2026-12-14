@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一口食物的运动 · FoodStateEdit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 40" width="33" height="33" fill="none" aria-hidden="true"><circle cx="19" cy="21" r="16" stroke="currentColor" stroke-width="2.5"/><path d="M11 18a9 9 0 1 0 12-5.2M18 6l-2.2 7.6M13.6 4l-2.4 8q-.7 3.5 4.2 5L12 27M22 7l-2.5 8-3.7 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="5.5" fill="#d97342" stroke="#f6f6f0" stroke-width="2"/></svg>
+      <strong>FoodStateEdit</strong><span>运动实验室</span></div>
+    <div class="meta"><span class="alive"></span> 三张开发照片 <span class="divider"></span> <span id="total"></span> <span class="divider"></span> 2026.12.13</div>
+  </header>
+  <section class="intro">
+    <div><h1>看清一口食物如何离盘</h1><p>从接近、接触到抬起，逐帧跟随指定的那一块。</p></div>
+    <div id="cases" role="group" aria-label="切换食物"></div>
+  </section>
+  <section class="desk">
+    <div class="tools">
+      <div id="modes" class="chips" role="group" aria-label="对照类型"></div>
+      <select aria-label="切换成对实验" id="pair"></select>
+      <div class="seeds"><b id="seedLabel">种子</b><div class="chips" id="seeds" role="group" aria-labelledby="seedLabel"></div></div>
+    </div>
+    <div id="dual">
+      <article id="left" class="viewer">
+        <div class="caption"><i>A</i><label><select aria-label="左侧版本"></select></label><a target="_blank" rel="noopener">单独播放 ↗</a></div>
+        <div class="screen"><video playsinline muted preload="auto"></video><span></span></div>
+      </article>
+      <article id="right" class="viewer">
+        <div class="caption"><i>B</i><label><select aria-label="右侧版本"></select></label><a target="_blank" rel="noopener">单独播放 ↗</a></div>
+        <div class="screen"><video playsinline muted preload="auto"></video><span></span></div>
+      </article>
+    </div>
+    <div class="transport">
+      <div class="playbtns">
+        <button id="toggle" title="播放或暂停（空格）" aria-label="播放或暂停">▶</button>
+        <button id="prev" title="前一帧（左方向键）" aria-label="前一帧">‹</button>
+        <button id="next" title="后一帧（右方向键）" aria-label="后一帧">›</button>
+      </div>
+      <div class="timeline">
+        <input id="clock" type="range" min="0" max="64" value="0" step="1" aria-label="在相同时间轴上定位">
+        <div id="events"></div>
+      </div>
+      <div id="time"><strong id="elapsed">0.00</strong> s <em id="index"></em></div>
+      <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+    </div>
+    <div id="notice" aria-live="polite"></div>
+    <div class="tip"><span id="scope"></span><span>空格播放或暂停　← → 逐帧</span></div>
+  </section>
+  <section class="detail">
+    <div class="title"><h2>同一块食物，三个视角</h2><div class="chips" id="focus" role="group" aria-label="局部放大位置"></div></div>
+    <div class="triplet">
+      <figure><a id="source" target="_blank" rel="noopener"><canvas width="608" height="312" id="photo"></canvas></a>
+       <figcaption>输入照片 · <button id="mark">隐藏轮廓</button></figcaption></figure>
+      <figure><canvas id="aZoom" width="608" height="312"></canvas><figcaption id="aLabel"></figcaption></figure>
+      <figure><canvas id="bZoom" width="608" height="312"></canvas><figcaption id="bLabel"></figcaption></figure>
+    </div>
+    <p id="watch"></p>
+  </section>
+  <section id="stats">
+    <div class="title"><h2>这两条视频的测量值</h2><span>抬升阶段 · 开发诊断</span></div>
+    <div class="readings"></div>
+    <details><summary>指标怎么看</summary>
+      <p>从 f56 到 f64 取五个时刻，在各方案都没有被遮挡的原位区域，比较成片的平均色度沿原图盘面到原食物方向的投影。显示五个数的中位数的绝对值。0 对应盘面在这一方向上的分量，1 对应原食物的分量大小。阴影或偏色也会影响读数。</p>
+      <p>按 24 fps 的时钟，每两帧取一次样，从 f30 对齐到 f64。表面纹理相关性比较原照片与成片中共同可见的同一批表面点。餐具偏色是生成与控制中餐具区域的 Lab 色度距离。时序残差沿同一表面将相邻时刻的颜色变化与控制比较。背景 PSNR 比较远离动作的区域与照片。这些数值不能证明身份正确、夹得牢或动作自然。</p>
+    </details>
+  </section>
+  <footer>
+    <h2>实验范围</h2><p id="protocol"></p>
+    <p>原片直接来自模型解码和视频编码。未在成片上贴回食物、餐具、原图或最后一帧。局部窗可以跟随取食轨迹、按规划姿态近似对齐原图，或固定在原位置观察是否有残留。偏离规划位置的物体可能落在裁剪外，请同时看完整视频。</p>
+    <p>本页是三张已反复调试照片的开发记录。单图估计的深度、背面纹理、光源和食物受压程度均存在不确定性。没有独立测试集成绩，也没有真人打分。</p>
+    <div class="tail"><span id="ref"></span><a href="sha256.json" target="_blank" rel="noopener">文件校验值 ↗</a></div>
+  </footer>
+</main>
+<script src="data.js"></script><script src="lab.js"></script>
+</body>
+</html>

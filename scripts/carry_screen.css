@@ -1,0 +1,35 @@
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#162e33;--teal:#006850;--line:#d0dad4}
+body{margin:0;color:var(--ink);background:#f5f6f1;font:16px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+main,header{margin:auto;width:min(96%,1550px)}
+header,footer,.buttons,.title,.hero{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{font-size:14px;padding:15px 0;border-bottom:1px solid var(--line);gap:20px;color:#4f6563}
+header a{margin-left:auto}.word{font-weight:750;color:var(--ink);letter-spacing:.02em}.word span{color:#14977b}
+a{color:var(--teal);text-underline-offset:3px}
+.hero{margin:22px 0;gap:16px;justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.25vw,36px);letter-spacing:-.03em}h2{font-size:22px}
+.hero p{max-width:580px;color:#465953;font-size:15px}
+button,select{border-radius:7px;background:white;border:1px solid var(--line);font:600 14px/1.35 inherit;font-family:inherit;font-size:14px;color:inherit;padding:8px 14px;cursor:pointer;min-height:38px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed="true"],.dark{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.6} .line{justify-content:space-between;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(128px, .32fr) 1fr 1fr}
+.title{justify-content:space-between;min-height:40px;font-weight:bold}
+.title a{font-size:13px;font-weight:400}
+.green{color:var(--teal)}.display{aspect-ratio:4/3;background:#1e3133;position:relative;overflow:hidden;border-radius:8px}
+video,canvas{position:absolute;inset:0;width:100%;height:100%}
+canvas{visibility:hidden}.zoom canvas{visibility:visible}
+.grid section{min-width:0}.grid aside{font-size:14px}
+img{display:block;width:100%}#target{aspect-ratio:4/3;border-radius:7px;margin-bottom:11px}#which{font-size:18px}
+#hint,#physics{font-size:13px;color:#506460}#physics{margin-top:15px;white-space:pre-line}
+.controls{margin:17px 0 10px;flex-wrap:nowrap}.controls button{min-width:43px}
+output{font:600 16px/1.5 ui-monospace,monospace;margin:0 6px}input{flex:1;min-width:10px;accent-color:var(--teal);cursor:pointer}
+.markers{font-size:14px}.markers button{background:none;border-color:transparent;min-height:32px;padding:5px 9px;color:var(--teal)}.markers button:hover{border-color:var(--teal)}
+.markers button.on{background:#d9ece2}
+.observation{border-left:4px solid var(--teal);padding:14px 18px;background:#e8efe7;margin:16px 0 22px}
+.observation b{margin-right:16px;color:var(--teal)}
+#still{border-radius:8px}.details{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:24px 0;border-top:1px solid var(--line);padding:20px 0}
+.details p{margin-top:12px;line-height:1.75}
+footer{border-top:1px solid var(--line);padding:18px 0 34px;gap:22px;font-size:14px}footer span{margin-left:auto}
+#error:not(:empty){position:fixed;bottom:8px;left:2%;right:2%;background:#813621;color:white;padding:15px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.grid aside{grid-column:1/-1;display:flex;align-items:center;gap:10px}.grid aside .title,#hint{display:none}#target{width:72px;margin:0}#physics{margin:0 0 0 auto;text-align:right}.line{gap:10px}#which{font-size:16px}.hero{margin:10px 0;gap:4px}button,select{font-size:13px;padding:6px 10px}}
+@media(max-width:640px){body{font-size:14px}header{gap:5px;padding:9px 0;font-size:12px}header>span+span,.hero p{display:none}.grid{gap:5px}.title a{font-size:11px}.details{display:block}.details>div+div{margin-top:24px}.buttons{gap:4px}.controls{margin:10px 0}button,select{padding:5px 8px;min-height:33px}.controls button{min-width:28px}output{margin:0}#physics{font-size:11px}#which{font-size:14px}#target{width:58px}.markers button{padding:3px 5px}footer span{display:none}#strip{overflow-x:auto}#still{width:950px}}

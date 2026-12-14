@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夹起来以后，还是原来那一块吗？ · FoodStateEdit</title>
+<link rel="stylesheet" href="screen.css"></head>
+<body>
+<header><span class="word">FoodStateEdit <span>/</span> 取食动作</span><span>六张开发照片 · 十组动作</span>
+<a href="#method">如何读图 ↓</a></header>
+<main>
+<div class="hero"><h1>夹起来以后，还是原来那一块吗？</h1>
+<p>对照餐具与食物接触的位置，再看离盘后原来那一块留下的纹理。左右用同一张图、同一目标和相同推理设置。</p></div>
+<div class="buttons line"><div class="buttons" id="modes"></div>
+<div class="buttons" id="views"><button data-view="scene" aria-pressed="true">全图</button><button data-view="object">跟随食物</button><button data-view="origin">固定看原处</button></div>
+<div class="buttons"><button aria-label="上一组" id="prev">←</button><select aria-label="选择动作" id="topic"></select><button aria-label="下一组" id="next">→</button></div></div>
+<div class="grid">
+<aside><div class="title">目标局部</div><a id="photo" target="_blank"><img id="target" alt="原图选取处的局部，可打开整张照片"></a><b id="which"></b>
+<div id="hint">点击局部可看原图</div>
+<div id="physics"></div></aside>
+<section><div class="title">原方案 <a id="left">单独播放 ↗</a></div>
+<div class="display"><video id="a" muted playsinline preload="auto"></video><canvas width="640" height="480"></canvas></div></section>
+<section><div class="title green">联合方案 <a id="right">单独播放 ↗</a></div>
+<div class="display"><video id="b" muted playsinline preload="auto"></video><canvas width="640" height="480"></canvas></div></section>
+</div>
+<div class="buttons controls">
+<button id="play" type="button" class="dark">播放</button>
+<button id="back" aria-label="前一帧">−1</button>
+<button id="forward" aria-label="后一帧">+1</button>
+<output id="current">f00</output><input id="time" aria-label="播放帧" type="range" min="0" max="64" step="1" value="0">
+<select id="rate" aria-label="速度"><option value=".25">¼ 速</option><option value=".5" selected>½ 速</option><option value="1">原速</option></select>
+</div>
+<div class="buttons markers"><span>停在同一帧</span><button data-f="0">0　原图位置</button><button data-f="21">21　靠近</button><button data-f="28">28　计划夹稳</button><button data-f="33">33　起步</button><button data-f="39">39</button><button data-f="46">46　分离</button><button data-f="54">54</button><button data-f="64">64　末帧</button></div>
+<div class="observation"><b>AI 画面观察</b><span id="observation"></span></div>
+<div id="strip"><a target="_blank" id="openstrip"><img id="still" alt="同步八帧局部图和原位末帧"></a></div>
+<section class="details" id="method">
+<div><h2>同一口 · 两个问题</h2>
+<p><b>动作有没有跟上？</b> 按计划餐具在 f28 夹紧、托稳或完成叉入。看后面五帧，确认食物有没有随餐具开始移动。时间轴标记对应计划。</p>
+<p><b>食物还认得出吗？</b> 先找一条焦边、切口或果肉纹路。切换到“跟随食物”追踪它，再切换到“固定看原处”，看有没有留下复制的食物。两个放大框来自相同的三维计划范围，框外也可能有生成内容。</p>
+<p id="input"></p></div>
+<div><h2>这批对照测了什么</h2>
+<p>原方案已有三维动作。联合方案同时改了转角、抬起节奏、底图遮光和适用的夹点。不同餐具从各自能复现的对照起步。相同照片上的多个动作互相关联。</p>
+<p id="readout"></p>
+<p>所有生成视频均直接读取模型原片，没有回贴背景、食物或末帧。并排合辑与抽帧只用来查看。控制图是生成前的计划。没有进行真人打分。</p></div></section>
+<footer><a id="film">十组并排合辑 ↗</a><a href="control.mp4">三维计划合辑 ↗</a><a href="measurements.csv">原始读数 CSV</a><span>方向键逐帧 · 空格播放</span></footer>
+<p id="error" role="alert"></p>
+</main>
+<script>const study=/*STUDY*/</script><script src="screen.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FoodStateEdit | 同一口的运动控制</title>
+<style>*{box-sizing:border-box}body{background:#f4f6f2;margin:auto;color:#152e38;font:16px/1.55 system-ui,sans-serif;max-width:1480px;padding:22px}header,nav,aside,section{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between;border-bottom:1px solid #cddbd4;padding-bottom:12px;font-size:14px}a{color:#00685e;text-underline-offset:4px}h1{font-size:clamp(24px,3vw,42px);letter-spacing:-.04em;margin:16px 0}button,select{font:inherit;padding:.45em .85em;border:1px solid #bccbc6;border-radius:7px;background:white;color:inherit;cursor:pointer}button.on,#play{background:#10584f;color:white}#bar{flex:1;min-width:150px;accent-color:#007867}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}figure{margin:0;min-width:0}video{width:100%;display:block;aspect-ratio:4/3;border-radius:7px;background:#0d1e25}figure a{font-size:13px}figcaption{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px;font-weight:650}p,small,details{color:#415861}small{font-size:13px}aside{margin:18px 0}#tip{font-size:15px}output,small{font-variant-numeric:tabular-nums}details{margin:14px 0}@media(max-width:800px){#grid{grid-template-columns:repeat(2,1fr)}body{padding:12px}figcaption{font-size:14px}}</style>
+<header><b>FoodStateEdit &nbsp; / &nbsp; 运动控制对照</b><nav><a href="inputs.jpg">控制输入</a><a href="summary.csv">汇总</a><a href="paired.csv">配对差值</a><a href="clips.csv">逐片数据</a><a href="protocol.md">实验设计</a></nav></header>
+<h1>相同照片与提示词，改变运动条件</h1>
+<section><button id="ltx">LTX-2.5</button><button id="vace">Wan2.1-VACE</button><select aria-label="动作" id="query"></select><span>种子 11 · 65 帧 · 24 fps</span></section>
+<div id="tip"></div><aside><button id="play">播放</button><button id="prev">−1</button><button id="next">+1</button><input type="range" min="0" max="64" value="45" aria-label="定位帧" id="bar"><output id="frame"></output></aside>
+<div id="grid"></div><details><summary>查看共同提示词</summary><p id="prompt"></p></details>
+<p>读数为目标位置减去两个邻点平均值。D 表示末段颜色变化差，M 表示末段可见点的位移差，不可见点按零计。餐具遮挡本身即可改变排名。S 衡量对原三维路径的跟随，只作中段诊断。三项都不能证明食物身份或动作自然度。</p>
+<small>开发照片 6 张，10 个动作与 3 个同盘换目标请求分开报告。首尾帧组只给出目标图参考，未锁定解码后的末帧。TTM 为双时钟算法在 Wan2.1-VACE 的移植，采用图文基线的中性 RGB 条件。</small>
+<script>
+const d=@@DATA@@, $=s=>document.getElementById(s)
+const label={text:'照片与文字',end:'首尾帧参考',sprite:'纯二维取食',plan:'三维规划',end_plan:'首尾帧 + 三维',box:'VACE 移动框',ttm_sprite:'双时钟 · 二维',ttm_plan:'双时钟 · 三维'}
+const dish={potato:'土豆',broccoli:'西兰花',pineapple:'菠萝',roast:'烤土豆',chicken:'鸡肉',sausage:'香肠'},tool={fork:'叉子',chopsticks:'筷子',spoon:'勺子'}
+let model='ltx',seq=[],tick=0
+d.keys.forEach((k,i)=>{const [a,b]=k.split('_');$('query').add(new Option(i<3?'同盘 · '+['左下','上方','右下'][i]:tool[b]+' · '+dish[a],k))})
+function seek(t){$('bar').value=t;$('frame').value='f '+t+' / 64';for(const v of seq)if(v.readyState>=1)v.currentTime=(t+.15)/24}
+function pause(){cancelAnimationFrame(tick);tick=0;$('play').textContent='播放';for(const v of seq)v.pause()}
+function mount(m){pause();seq=[];model=m;const k=$('query').value
+for(const id of ['ltx','vace'])$(id).classList.toggle('on',id===m)
+$('tip').textContent=m==='ltx'?'先比较首尾帧与首尾帧加三维，留意中间的接触和分离。':'先在相同采样下比较二维和三维，再比较两种输入换用双时钟后的表现。'
+$('grid').replaceChildren()
+for(const a of d.arms[m]){const r=d.records.find(x=>x.key===k&&x.model===m&&x.arm===a)
+$('prompt').textContent=r.prompt
+const fig=document.createElement('figure')
+fig.innerHTML='<figcaption>'+label[a]+'<a target="_blank" href="'+r.file+'">原片 ↗</a></figcaption><video muted playsinline preload="auto"></video><small>D '+r.D.toFixed(1)+'　M '+r.M.toFixed(1)+'　S '+r.S.toFixed(2)+'</small>'
+const v=fig.querySelector('video');v.onloadedmetadata=()=>v.currentTime=(+$('bar').value+.15)/24;v.src=r.file;seq.push(v);$('grid').append(fig)}
+seek(+$('bar').value)}
+$('ltx').onclick=()=>mount('ltx');$('vace').onclick=()=>mount('vace');$('query').onchange=()=>mount(model)
+$('bar').oninput=()=>{pause();seek(+$('bar').value)}
+for(const b of ['prev','next'])$(b).onclick=()=>{pause();seek(Math.min(64,Math.max(0,+$('bar').value+(b==='prev'?-1:1))))}
+$('play').onclick=async()=>{if(tick){pause();seek(+$('bar').value);return}
+if(+$('bar').value===64)seek(0)
+await Promise.all(seq.map(v=>v.play()));$('play').textContent='暂停'
+function read(){const t=Math.min(64,Math.floor(seq[0].currentTime*24));$('bar').value=t;$('frame').value='f '+t+' / 64'
+if(seq[0].ended){pause();seek(64)}else tick=requestAnimationFrame(read)}
+read()}
+$('query').value='upper';mount('ltx')
+</script></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一块被拿走了？｜FoodStateEdit 动作实验</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<nav><strong>FoodStateEdit <i>/</i> 取食动作</strong><span>开发实验　·　2026 年 12 月</span>
+<div class="flex"><a href="#result">数据</a><a href="#study">逐项对照</a><a href="ray/index.html">局部放大 ↗</a></div></nav>
+<main>
+<!--LATEST-->
+<header><div class="eyebrow">01　/　同一张照片 · 两种转向</div>
+<h1>夹起来以后，还能认出原来那一块吗？</h1>
+<p>先看焦边、切面和不对称的角。左边按原姿态抬起，右边让餐具和食物一起转动，尽量让照片里看得见的那一面朝向镜头。两边吃的是同一口，食物中心走同一条路。</p>
+</header>
+<div class="strip" id="viewer">
+<div class="flex bar">
+ <div class="picker" id="modes"></div>
+ <div class="picker"><button id="zoom" aria-pressed="false">放大食物</button><button id="trace" aria-pressed="false">看深度分离线</button></div>
+ <div class="picker"><select id="sample" aria-label="食物与餐具"></select><button id="next">下一组 →</button></div>
+</div>
+<div class="compare">
+<figure><figcaption class="flex">原姿态 <a id="leftLink" target="_blank" rel="noopener">单独播放 ↗</a></figcaption><div class="pane"><video id="left" muted playsinline preload="auto" aria-label="原姿态视频"></video><canvas hidden width="1280" height="960" aria-hidden="true"></canvas><span class="rms" hidden></span></div></figure>
+<figure><figcaption class="flex">优化转向 <a id="rightLink" target="_blank" rel="noopener">单独播放 ↗</a></figcaption><div class="pane"><video id="right" muted playsinline preload="auto" aria-label="优化转向视频"></video><canvas hidden width="1280" height="960" aria-hidden="true"></canvas><span class="rms" hidden></span></div></figure>
+</div>
+<div class="flex bar controls">
+<button class="primary" id="play">播放</button>
+<select id="speed" aria-label="播放速度"><option value="0.25">¼ 速</option><option value="0.5" selected>½ 速</option><option value="1">原速</option></select>
+<input type="range" aria-label="定位帧" min="0" max="64" step="1" id="cursor" value="0">
+<output id="frame">f00 / 64</output>
+<div class="picker"><button data-frame="0">原位</button><button data-frame="30">取稳</button><button data-frame="44">离盘</button><button data-frame="64">末帧</button></div>
+</div>
+<div id="state" role="status"></div>
+<div id="key" hidden><b>仅显示三维计算</b>　<span class="blue">●</span> 照片可见端　<span class="gold">●</span> 假设的背面端<br>
+同一条视线上的两个点，在原图上重合。抬起后，连线越长，深度估计对屏幕位置的影响就越大。图中只画 13 条代表线，数字按全部网格点加权，单位为 640 × 480 下的像素。线段可能被餐具挡住，位置来自规划。</div>
+<div id="note"><a id="photoLink" target="_blank" rel="noopener"><img id="photo" alt="照片里的目标位置"></a>
+<div><b id="tag">画面观察</b>　<a id="stills" target="_blank" rel="noopener">看同一帧的六路局部 ↗</a><p id="why"></p><p id="constraint"></p></div></div>
+</div>
+<p class="sub">空格播放或暂停，方向键逐帧查看。切换模型可留在同一时刻。第 0 至 30 帧两组的控制相同，生成器可利用整个时序，前段成片仍可能不同。两种模型各自做成对比较。</p>
+<section id="result">
+<div class="eyebrow">02　/　六张开发照片 · 十一组动作</div><h2>把看得见的表面和生成后的细节分开测</h2>
+<p class="sub">同一像素沿相机射线可以对应不同深度。食物转过以后，深度估计误差会变成二维位置差。我们在不改变夹点与质心路径的前提下，限制这段位移，同时约束餐具朝向。</p>
+<div class="matrix"><table>
+<thead><tr><th>测量对象</th><th>原姿态</th><th>优化转向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>深度不确定引起的投影分离</td><td>11.38 px</td><td>6.98 px</td><td>11 条三维路径的平均值，越低越好</td></tr>
+<tr><td>末帧负载中能从照片取色的占比</td><td>77.85%</td><td>87.26%</td><td>按可见面积计算</td></tr>
+<!--MEASUREMENTS-->
+</tbody></table></div>
+<p class="sub">明暗顺序按原图上一对位置中谁更亮来计算，取值从 −1 到 1。共同可见只看两边都能测的部分。固定分母还将看不见的点对计零，姿态本身会改变读数。源区残留用原位置颜色作参考，缺少可靠盘面样本的香肠不计入该项。</p>
+<aside><!--INTERPRETATION--></aside>
+<div class="flex"><div class="picker">
+<a class="btn" href="ltx.mp4">LTX 11 组连播 ↗</a><a class="btn" href="vace.mp4">VACE 11 组连播 ↗</a>
+<a class="btn" href="ray/table.csv">逐例 CSV</a></div><a href="ray/index.html">放大目标、看明暗曲线与受力说明 →</a></div>
+</section>
+<section id="study">
+<div class="eyebrow">03　/　分开看每个原因</div>
+<h2>接触、速度、形状和原位置</h2>
+<p class="sub">以下是同一研究中的不同开发对照。切换项目能看到所用的照片和实际输入条件，拒绝规划的案例也保留下来。</p>
+<div class="grid"><!--CARDS--></div>
+</section>
+<section id="limits"><div class="eyebrow">04　/　实验范围</div><h2>这些结果能说明什么？</h2>
+<p class="sub">主对照包含 6 次叉取、3 次筷夹和 2 次勺托，每条路径使用种子 11。多种餐具复用了同一张照片。补充的炖牛肉、炸鸡也属于开发照片。这里没有未见场景的成功率或真人自然度得分。</p>
+<p class="sub">工具带着原物体移动是三维规划里的约束。生成后，筷尖仍可能夹偏，薄片、硬边、残块或阴影漂移也可能出现。规划器拒绝执行的请求同样需要看。液体、碎粒、缠绕面条和切割还没有在本方法上验证。</p>
+<p class="sub">LTX-2.5 使用布局控制适配器，VACE 使用视频条件。两边用同一套几何，各按自己的分辨率和采样方式运行。主对照的两列都是未经贴回的模型输出。三维控制和局部放大只用于说明过程。</p>
+</section>
+<footer><p>离线浏览时请保留整个目录。页面只读取同一目录的文件。AI 画面观察与几何测量分开列出。</p><a href="methods/index.html">推导与原始数据索引</a>　<a href="results/index.html">原始开发矩阵</a>　<a href="#viewer">返回同步播放器 ↑</a></footer>
+</main>
+<script src="ray/records.js"></script>
+<script src="segments.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

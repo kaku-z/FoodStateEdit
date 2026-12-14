@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plane and solid · FoodStateEdit</title>
+<style>
+:root{--ink:#142e3c;--t:#006b66;--lt:#ddede7;--cool:#48636e;--line:#cedbd8;--paper:#f6f7f4;--amber:#a0471b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--t);text-decoration:none}a:hover{text-decoration:underline}
+header,main{max-width:1380px;width:95%;margin:auto}
+header,nav,section,.buttons,.split,.line,.capt,.group{display:flex;align-items:center;gap:10px}
+.group,.buttons,section,nav{flex-wrap:wrap}
+header{justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+header b{letter-spacing:1.35px;color:var(--t)}header small{font-size:13px;color:var(--cool);margin-left:14px}
+h1{letter-spacing:-.026em;line-height:1.18;margin:20px 0 6px;font-size:clamp(1.45rem,3.1vw,2.15rem)}
+p{margin:0 0 12px;color:var(--cool)}h2{font-size:23px;margin:25px 0 5px}
+button,select,.pill{font:inherit;font-size:14px;padding:8px 12px;background:white;border:1px solid #b9cfcb;color:var(--ink);border-radius:6px;min-height:36px;cursor:pointer;line-height:1.25}
+button:hover,select:hover{background:#eaf2ee}button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4d92c5;outline-offset:3px}
+.dark,button[aria-pressed=true],button[aria-pressed=true]:hover{background:#104741;border-color:#104741;color:white}
+.dark:hover{background:var(--t)}
+.group label{display:flex;align-items:center;white-space:nowrap;gap:6px}label{font-size:14px;color:var(--cool)}
+input{accent-color:var(--t);cursor:pointer}input[type=checkbox]{width:17px;height:17px}
+#choosers{justify-content:space-between;margin:17px 0 11px}
+#case{min-width:170px;font-weight:600}
+.buttons{gap:6px}.sep{flex:1}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.box{border:1px solid var(--line);background:white;border-radius:9px;overflow:hidden}
+.col{min-width:0}figure{margin:0}
+.capt{justify-content:space-between;line-height:1.28;font-size:14px;font-weight:600;margin:10px 13px}
+.capt b{font-size:12px;letter-spacing:.06em;color:var(--t)}.capt a{font-size:12px;font-weight:500}
+canvas{background:#e2e8e7;display:block;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover}
+#frames{width:min(100%,max(935px,calc(200vh - 666px)));margin:0 auto}
+#grid[data-single=true] .topfig{display:none}
+#grid[data-single=true]{width:100%}
+#controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+#controls input[type=range]{flex:1;min-width:120px}
+#position{font-variant-numeric:tabular-nums;font-weight:600;min-width:78px;font-size:15px;color:var(--t)}
+#play{min-width:85px}
+#quick{flex-wrap:wrap;margin-top:8px}
+#quick button{font-size:13px;min-height:28px;padding:4px 8px}
+#caption{margin:14px 0 0;border-left:3px solid var(--t);border-radius:0 5px 5px 0;background:#e5eeea;padding:10px 15px;font-size:14px;color:#2c5053}
+.smuted{font-size:13px;color:var(--cool)}
+#holder{position:fixed;width:1px;height:1px;overflow:hidden;opacity:.001;pointer-events:none;bottom:0;right:0}
+.line{justify-content:space-between}
+#tab{overflow-x:auto;border-radius:7px;background:white;border:1px solid var(--line)}
+table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+th,td{padding:9px 17px}th{font-weight:600;color:#325565;background:#e9f0ed}
+tr{border-bottom:1px solid #e5ebe9}tr:last-child{border:0}
+td:first-child,th:first-child{text-align:left}
+td button{min-height:22px;padding:0;border:0;color:var(--t);font-weight:550;background:none}
+tr.current{background:var(--lt)}tr:hover{background:#f0f6f3}
+em{font-style:normal;color:var(--amber)}
+#measure{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+#measure p{font-size:14px;max-width:76ch}
+#measure h3{font-size:16px;margin:12px 0 5px}
+details{border-top:1px solid var(--line);padding:12px 0 9px}
+details p{font-size:14px;margin-top:12px}
+summary{font-weight:600;cursor:pointer}
+#files{padding:18px 0 32px;border-top:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:16px}
+#notice{color:var(--amber);font-size:13px;min-height:17px;margin-left:auto}
+[hidden]{display:none!important}
+@media(min-width:1000px) and (max-height:1050px){#frames{width:min(100%,max(808px,calc(200vh - 743px)))}#choosers{margin:10px 0}.capt{margin:6px 9px;font-size:13px}header{padding:8px 0}h1{margin:13px 0 4px;font-size:28px}}
+@media(max-width:1000px){header small{display:none}#grid{gap:8px}.capt{font-size:12px;gap:5px;margin:7px}#choosers{gap:8px}.buttons{gap:5px}.capt a{font-size:11px}button,select{padding:6px 8px}th,td{padding:8px 10px}}
+@media(max-width:720px){body{font-size:14px}header{flex-wrap:wrap;gap:5px}header b{font-size:12px}nav{gap:6px}.group{gap:6px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid .col:first-child{grid-column:1/-1;order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-color:transparent;background:none}#grid .col:first-child figure{border:1px solid var(--line);border-radius:7px;background:white;overflow:hidden}#grid[data-single=true] .col:first-child{display:none}#grid .capt{font-size:12px;min-height:30px;margin:4px 6px;gap:3px}#grid .capt b{font-size:11px}.capt a{white-space:nowrap}#controls{display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:5px}#controls input[type=range]{grid-column:1/-1;grid-row:1;width:100%;margin:3px 0}#play{min-width:62px}#position{min-width:60px;font-size:13px}#quick{gap:5px}#measure{grid-template-columns:1fr;gap:2px}#case{min-width:0;max-width:100%}#choosers .group{width:100%}#choosers .group:first-child{align-items:start}#choosers .group:first-child label{height:36px}h2{font-size:18px}#caption{padding:10px}#notice{display:block;width:100%;height:auto;min-height:0}}
+#input0{cursor:crosshair}#pointLine{color:var(--t);font-variant-numeric:tabular-nums;font-weight:650}#probeInfo{margin-top:9px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center;font-size:13px;background:white;color:var(--cool)}#probeInfo button{padding:4px 8px}#inner{margin:20px 0;border-top:1px solid var(--line)}#innerTable{min-width:0;width:100%}#innerTable tr>*{font-size:14px;padding:8px 4px;font-variant-numeric:tabular-nums}#innerTable tr>*:not(:first-child){text-align:center}#innerTable .diag{color:var(--t);background:#e6f0ec;font-weight:680}
+@media(max-width:550px){#innerTable tr>*{font-size:11px;padding:5px 2px}#probeInfo{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><b>FOODSTATEEDIT</b><small id="where"></small></div><nav><a id="main" hidden></a><a href="#facts" id="jump"></a><button id="lang"></button></nav></header>
+<main>
+<h1 id="title"></h1><p id="desc"></p>
+<section id="choosers">
+<div class="group"><label><select id="model" aria-label="Video model"></select></label><select id="case" aria-label="Action"></select><label><span id="seedname"></span><select id="seed" aria-label="Seed"></select></label><button id="nextcase"></button></div>
+<div class="group"><label><input id="show" type="checkbox" checked><span id="showlab"></span></label><label><input type="checkbox" id="outline"><span id="outlab"></span></label><label><input type="checkbox" id="crop" checked><span id="croplab"></span></label></div></section>
+<div id="frames">
+<div id="grid"></div>
+<div id="controls">
+<button class="dark" id="play" disabled></button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><input aria-label="Frame" id="scrub" type="range" value="64" min="0" max="64"><output id="position"></output>
+<select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value=".5" selected>0.5×</option><option value=".25">0.25×</option></select>
+<label><input id="loop" type="checkbox" checked><span id="looplab"></span></label></div>
+<div class="buttons" id="quick"></div>
+<div id="probeInfo"><label><input type="checkbox" id="probe"><b id="probelab"></b></label><span id="askpoint"></span><button id="resetpoint" hidden></button><span id="pointLine" hidden></span><span id="pickhelp"></span></div>
+<p id="caption"></p>
+</div>
+<div id="facts">
+<h2 id="head"></h2><p id="info"></p>
+<div id="tab"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<div id="measure"><div><h3 id="gh"></h3><p id="g"></p></div><div><h3 id="dh"></h3><p id="d"></p></div></div>
+<div id="inner"><h3 id="innerTitle"></h3><p id="innerHelp"></p><table id="innerTable"><tbody id="innerRows"></tbody></table><p id="innerSummary"></p></div>
+<details><summary id="qp"></summary><p id="prompt"></p></details>
+<details><summary id="qm"></summary><p id="notes"></p></details>
+<div id="files"></div>
+</div>
+</main><div id="holder"></div>
+<script src="surface/data.js"></script>
+<script src="surface/points.js"></script>
+<script src="surface/rays.js"></script>
+<script>
+'use strict';
+const $=k=>document.getElementById(k), query=new URLSearchParams(location.hash.slice(1));
+const KN=DATA.keys,MODELS=Object.keys(DATA.models),ARM=['image','flat','full'];
+const CN=['土豆角 · 叉取','西兰花 · 叉取','菠萝 · 叉取','烤土豆 · 叉取','鸡肉 · 叉取','香肠 · 叉取','西兰花 · 筷夹','菠萝 · 筷夹','土豆角 · 勺托','菠萝 · 勺托'];
+const EN=['Potato wedge · Fork','Broccoli · Fork','Pineapple · Fork','Roast potato · Fork','Chicken · Fork','Sausage · Fork','Broccoli · Chopsticks','Pineapple · Chopsticks','Potato wedge · Spoon','Pineapple · Spoon'];
+let zh=query.get('lang')!=='en',model=MODELS.includes(query.get('model'))?query.get('model'):MODELS[0],key=KN.includes(query.get('case'))?query.get('case'):'roast_fork';
+let seed=DATA.models[model].seeds.includes(Number(query.get('seed')))?Number(query.get('seed')):11, f=64;
+let frames=[],pic=null,serial=0,play=false,walk=0,begin=0,loaded=false;
+const Z=(z,e)=>zh?z:e, label=k=>(zh?CN:EN)[KN.indexOf(k)], T=(id,a)=>{$(id).textContent=a};
+const S=()=>DATA.setup[key], V=()=>DATA.models[model], C=()=>V().video[key][seed];
+const plus=(v,n=2)=>(v>0?'+':'')+v.toFixed(n);
+const mname={ltx:'LTX-2.5',vace:'Wan2.1-VACE'};
+const params=()=>new URLSearchParams({lang:zh?'zh':'en',case:key,model,seed,point:$('probe').checked?1:0}).toString();
+function select(id,names,text,chosen){
+ const el=$(id);el.replaceChildren();names.forEach(n=>el.add(new Option(text(n),n,n==chosen,n==chosen)));
+}
+function format(){
+ document.documentElement.lang=zh?'zh':'en';T('lang',Z('English','中文'));T('where',Z('几何消融','Geometry ablation'));
+ if(DATA.full){$('main').hidden=false;$('main').href='models.html#'+new URLSearchParams({lang:zh?'zh':'en',key,model,seed:model==='vace'?11:seed});T('main',Z('跨模型对照','Model comparison'))}
+ T('jump',Z('十项结果 ↓','Ten actions ↓'));
+ T('title',Z('路径不变，食物的厚度有什么用？','Same path. What changes with thickness?'));
+ T('desc',Z('两种规划共用同一条三维轨迹。第 28 帧接触稳定后，平面组只搬运一张照片，立体组保留食物的侧面。','Both plans use the same 3D motion. After frame 28 the plane carries a flat photograph. The solid preserves the sides of the piece.'));
+ select('case',KN,label,key);select('model',MODELS,x=>mname[x],model);select('seed',V().seeds,x=>x,seed);
+ T('seedname',Z('种子','Seed'));T('nextcase',Z('下一项 →','Next →'));T('outlab',Z('显示规划轮廓','Plan outlines'));T('showlab',Z('显示控制图','Show inputs'));T('croplab',Z('跟随食物放大','Follow bite'));T('looplab',Z('循环','Loop'));
+ T('prev','−1');T('play',play?Z('暂停','Pause'):Z('播放','Play'));
+ const frag=document.createDocumentFragment();
+ for(const [n,t] of [[0,Z('原图','Start')],[23,Z('靠近','Approach')],[28,Z('接触','Contact')],[44,Z('抬起','Lift')],[55,Z('末段','Late')],[64,Z('结束','End')]]){
+  const b=document.createElement('button');b.textContent=t+' '+n;b.dataset.at=n;b.onclick=()=>set(n);frag.append(b)}
+ const span=document.createElement('span');span.id='notice';span.setAttribute('aria-live','polite');frag.append(span);$('quick').replaceChildren(frag);
+ T('head',Z('同一动作下，成片的边缘跟着轮廓变了吗？','Do edges in the output follow the change in shape?'));
+ T('qp',Z('查看这三条视频共用的提示词','Prompt shared across this row'));
+ T('qm',Z('计算与展示说明','Measurement and viewing notes'));
+ T('notes',Z('由同一张原图和轨迹生成。平面与立体控制的前 29 帧相同，模型可在时间上利用后续输入，因此解码开头也可能不同。播放器的控制预览经过压缩，原片链接保留模型输出的字节。测量直接读取规划图和未加工的解码片，在 640 × 480 网格上计算。不做拼贴修补。蓝色或橙色轮廓来自规划器，仅用于显示，不是对成片的分割。所有样本都是已有开发照片。','The plans share frames 0–28. The model can use later input frames, so the outputs may differ even before frame 29. Input previews are compressed for playback. Raw links serve byte copies of the decoded videos. Measurements use the original controls and individual decodes on a 640 × 480 grid. The colored outlines are projections of the plan, not segmentations of the outputs. All six photographs were previously used in development.'));
+ T('gh',Z('互换两套轮廓','Swapping the two outlines'));
+ T('g',Z('G 比较一条成片在自己和另一套规划轮廓上的边缘强度，再对这两条成片取平均。正数表示边缘偏向各自的输入。R 检查轮廓不同的像素上，控制图和成片的颜色变化是否同向。两者都可能把生硬的轮廓也记作响应。','G compares the edge strength on each output’s own planned outline with that on the other outline, then averages the two differences. R measures how the color changes align where the silhouettes differ. A faithful copy of an implausible edge can score well.'));
+ T('dh',Z('选对位置和认出同一件食物','Location and identity'));
+ T('d',Z('位置计数看 f55–64 的三处原图位置中，指定处的颜色变化是否严格最大。餐具经过也能让颜色改变。面积比来自 f64 的平面与实体控制图，只反映可见投影面积。没有对真人自然度或身份做打分。','The counts compare color change at the requested site against both neighbors at frames 55–64. A passing tool can cause a change. Area is the ratio of visible areas in the two plans at frame 64. Neither measure verifies identity or photographic realism.'));
+ const paths=[['surface/'+model+'_clips.csv',Z('配对读数','All pairs')],['surface/'+model+'_frames.csv',Z('逐帧记录','Per frame')],['surface/'+model+'_statistics.csv',Z('逐图统计','Estimates')],['surface/'+model+'_interior.csv',Z('内部纹理','Interior')],['surface/parallax.md',Z('投影说明','Projection (ZH)')],['surface/geometry.csv',Z('几何数据','Geometry')],['surface/protocol.md',Z('口径说明','Protocol (ZH)')]];
+ $('files').replaceChildren();for(const [p,t] of paths){const a=document.createElement('a');a.href=p;a.textContent=t+' ↗';a.target='_blank';$('files').append(a)}
+ captions();table();spotLabels();stamp();if(loaded)draw()
+}
+function captions(){
+ const top=Z(['原始照片','平面控制','立体控制'],['Input photograph','Plane control','Solid control']);
+ const output=Z(['仅图文','图文 + 平面','图文 + 立体'],['Photo + text','With plane','With solid']);
+ for(let i=0;i<3;++i){
+  T('top'+i,top[i]);T('stage'+i,i===0?Z('f0 · 可点选','f0 · Pick point'):Z('规划','Plan'));T('raw'+i,output[i]);
+  const jump=$('mp'+i);jump.href='streams/'+C().items[i].file;jump.target='_blank';jump.textContent='MP4 ↗'
+ }
+ const s=S(),k0=Z('末帧平面投影面积为立体的 ','At f64 the plane covers ')+(100*s.area).toFixed(1)+Z('%。','% of the solid’s visible area. ');
+ const mark=Z('关闭放大可看完整画面和进场动作。','Turn off Follow bite to see the full frame and the approach.');
+ const framing=$('crop').checked?Z('放大窗口随规划食物移动，三路成片共用同一窗口。图文组可能移向别处。','The crop follows the plan in all three outputs. The photo-only motion can leave this crop. '):Z('圆圈只在原图上标明目标。','A ring marks the requested location on the input only. ');
+ const note=key==='roast_fork'?Z('留意抬起后叉齿下方多出的侧面和条纹。','Look under the tines for the added side and its stripes. '):key==='broccoli_chopsticks'?Z('控制图中，平面有 11 帧少了一侧筷尖邻接。','One chopstick loses visible adjacency for 11 frames in the plane control. '):key==='potato_spoon'?Z('勺子经过邻近土豆，遮挡也会让该处发生变化。','The spoon crosses a neighboring potato. Occlusion alone can change that site. '):'';
+ T('caption',k0+note+framing+($('crop').checked?mark:''));
+ T('prompt',C().prompt);
+ $('grid').dataset.single=String(!$('show').checked)
+}
+function table(){
+ const tr=(values,name)=>{const row=document.createElement('tr');values.forEach(text=>{const cell=document.createElement(name);cell.textContent=text;row.append(cell)});return row};
+ $('thead').replaceChildren(tr(Z(['动作','图文位置最大','平面位置最大','立体位置最大','投影面积比','边缘差 G','方向 R'],['Action','Photo leads','Plane leads','Solid leads','Plane / solid','Edge G','RGB R']),'th'));
+ const totals=[0,0,0];let positives=0;
+ $('tbody').replaceChildren();
+ for(const k of KN){
+  const logs=Object.values(V().video[k]);const n=logs.length;
+  const count=ARM.map((s,i)=>{const v=logs.filter(r=>r.items[i].largest).length;totals[i]+=v;return v+'/'+n});
+  const mean=a=>logs.reduce((u,v)=>u+v[a],0)/n;
+  positives+=logs.filter(a=>a.G>0).length;
+  const r=tr(['',...count,(100*DATA.setup[k].area).toFixed(1)+'%',plus(mean('G')),plus(mean('R'))],'td');
+  const b=document.createElement('button');b.textContent=label(k);b.onclick=()=>{key=k;init();window.scrollTo({top:0,behavior:'smooth'})};r.firstChild.append(b);
+  if(key===k)r.className='current';$('tbody').append(r)
+ }
+ const n=10*V().seeds.length;const scores=V().summary;
+ T('info',mname[model]+' · '+Z('每项 '+V().seeds.length+' 个种子。指定处颜色变化最大，图文、平面、立体依次为 ',V().seeds.length+' seeds per action. Largest change at the requested site for Photo, Plane and Solid, respectively, in ')+totals.map(v=>v+'/'+n).join(Z('、',', '))+Z('。'+positives+' 对的 G 为正。按六张照片等权，G 为 ','. Positive G in '+positives+' pairs. With equal photo weights, G = ')+plus(scores.G.photo_mean)+Z('，首帧对照为 ',', frozen first frame G = ')+plus(scores.G0.photo_mean,4)+Z('。','.'))
+}
+function grid(){
+ for(let i=0;i<3;i++){
+  const c=document.createElement('div');c.className='box col';
+  for(let j=0;j<2;j++){
+   let top=j===0,r=document.createElement('figure');if(top)r.className='topfig';
+   let cap=document.createElement('figcaption');cap.className='capt';const a=document.createElement('span');a.id=(top?'top':'raw')+i;const b=document.createElement(top?'b':'a');b.id=(top?'stage':'mp')+i;cap.append(a,b);
+   const picture=document.createElement('canvas');picture.id=(top?'input':'output')+i;picture.width=768;picture.height=576;r.append(cap,picture);c.append(r)
+  }
+  $('grid').append(c)
+ }
+}
+function paint(canvas,src,slot,original=false){
+ const ctx=$(canvas).getContext('2d');const z=$('crop').checked;
+ const [x,y,r,b]=z?S().crops[original?0:f]:[0,0,640,480];
+ const scale=768/(r-x);ctx.setTransform(scale,0,0,scale,-x*scale,-y*scale);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,640,480);
+ markSpot(ctx,scale,slot,original);
+ if(original&&!$('probe').checked){
+    const [sx,sy]=S().site;ctx.strokeStyle='white';ctx.lineWidth=5.4/scale;ctx.beginPath();ctx.arc(sx,sy,12,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#007e72';ctx.lineWidth=2.8/scale;ctx.stroke()
+ }else if(slot!==0&&$('outline').checked){
+    ctx.save();ctx.translate(.5,.5);
+    const p=new Path2D(S().views[slot-1].masks[f]);
+    ctx.strokeStyle=slot===1?'#ffb12a':'#46e4ff';ctx.lineWidth=Math.min(1.15,2.3/scale);ctx.stroke(p);
+    ctx.restore()
+ }
+}
+function stamp(){
+ T('position','f '+String(f).padStart(2,'0')+' / 64');$('scrub').value=f;
+ for(let b of $('quick').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.at===f))
+}
+function draw(){
+ if(!loaded||!frames.every(v=>!v.seeking&&v.readyState>=2))return;
+ paint('input0',pic,0,true);
+ for(let i=1;i<=2;i++)paint('input'+i,frames[i-1],i);
+ for(let i=0;i<=2;i++)paint('output'+i,frames[i+2],i);
+ T('notice','');stamp();spotStatus()
+}
+function stop(){play=false;cancelAnimationFrame(walk);T('play',Z('播放','Play'))}
+function set(n,pause=true){
+ if(pause)stop();f=Math.max(0,Math.min(64,n));stamp();
+ if(!loaded)return;
+ for(const v of frames)v.currentTime=(f+.25)/24
+}
+function advance(ts){
+ if(!play)return;
+ if(frames.every(v=>!v.seeking&&v.readyState>=2)&&ts>=begin){
+    if(f===64&&!$('loop').checked){stop();return}
+    set((f+1)%65,false);begin=ts+1000/(24*Number($('rate').value))-.8
+ }
+ walk=requestAnimationFrame(advance)
+}
+function flip(){
+ if(play){stop();return}
+ play=true;T('play',Z('暂停','Pause'));begin=performance.now();walk=requestAnimationFrame(advance)
+}
+function init(){
+ const current=++serial;stop();loaded=false;
+ for(const v of frames){v.onseeked=null;v.onloadeddata=null;v.onerror=null;v.removeAttribute('src');v.load()}
+ frames=[];$('holder').replaceChildren();$('play').disabled=true;
+ if(!V().seeds.includes(seed))seed=11;
+ format();T('notice',Z('正在读取…','Loading…'));let ok=0;
+ const first=()=>{if(current!==serial)return;if(++ok===6){loaded=true;$('play').disabled=false;set(f)}};
+ const fail=e=>{if(current!==serial)return;T('notice',Z('文件加载失败，请查看原片。','Asset failed to load. Check raw files.'));throw Error(e.target.src)};
+ pic=new Image();pic.onload=first;pic.onerror=fail;pic.src='surface/'+S().input;
+ for(let p of [...S().views.map(a=>'surface/'+a.preview),...C().items.map(r=>'streams/'+r.file)]){
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+    v.onerror=fail;v.onloadeddata=first;v.onseeked=()=>{if(current===serial)draw()};v.oncanplay=()=>{if(current===serial)draw()};
+    v.src=p;frames.push(v);$('holder').append(v)
+ }
+ history.replaceState(null,'','#'+params())
+}
+grid();
+$('input0').addEventListener('click',placePoint);
+$('probe').checked=(query.get('point')==='1');
+$('probe').onchange=()=>{if($('probe').checked){$('show').checked=true;captions()}draw()};
+$('resetpoint').onclick=()=>{selection.delete(key);draw()};
+$('case').onchange=e=>{key=e.target.value;init()};
+$('model').onchange=e=>{model=e.target.value;init()};
+$('seed').onchange=e=>{seed=Number(e.target.value);init()};
+$('nextcase').onclick=()=>{key=KN[(KN.indexOf(key)+1)%KN.length];init()};
+$('lang').onclick=()=>{zh=!zh;format();history.replaceState(null,'','#'+params())};
+for(let id of ['show','outline','crop'])$(id).onchange=()=>{captions();draw()};
+$('play').onclick=flip;$('next').onclick=()=>set(f+1);$('prev').onclick=()=>set(f-1);$('scrub').oninput=e=>set(Number(e.target.value));
+window.onkeydown=e=>{if(['SELECT','INPUT','BUTTON','A','SUMMARY'].includes(e.target.tagName)||!loaded)return;
+ if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();if(e.key===' ')flip();else set(f+(e.key==='ArrowRight'?1:-1))}};
+init();
+</script>
+</body></html>

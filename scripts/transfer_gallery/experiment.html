@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换图以后还能取走同一块吗？ · FoodStateEdit</title>
+<style>
+:root{--paper:#f6f7f3;--ink:#112f30;--text:#405453;--green:#046952;--line:#d7e0da;--muted:#e9f0ea;--accent:#e8f4eb;--brown:#87421e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1152px;margin:auto;padding:28px clamp(15px,3.2vw,38px) 42px}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:#98420e}
+header,nav,.line,.row,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+nav{gap:18px;font-size:14px}header span{font-weight:750;font-size:14px;letter-spacing:.06em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(28px,3.4vw,44px);line-height:1.28;margin:25px 0 14px;letter-spacing:-.03em}
+h2{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;line-height:1.37;margin:10px 0}h3{font-size:18px;margin-bottom:6px}
+p{color:var(--text);margin-top:8px}strong{color:var(--ink)}.subtitle{font-size:17px;max-width:890px}
+.num{color:var(--green);font-weight:650;font-size:14px;letter-spacing:.04em}
+section{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;scroll-margin-top:10px}
+.story{display:grid;grid-template-columns:1fr 1.13fr;gap:28px;align-items:center;margin:26px 0 12px}
+figure{overflow:hidden;background:white;border:1px solid var(--line);border-radius:10px}
+figure img,figure video{display:block;width:100%;height:auto}
+figure video{background:#152f2e;aspect-ratio:4/3}
+figcaption{color:var(--text);font-size:13px;padding:9px 13px;line-height:1.6}
+.link,.quiet,button{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--green);color:white;font-weight:650;border:1px solid var(--green);text-decoration:none;cursor:pointer}
+.link:hover,button:hover{background:#004b3c;color:white}.quiet{background:transparent;color:var(--green);border-color:var(--line)}
+.action{display:flex;flex-wrap:wrap;gap:9px;font-size:15px;margin-top:16px}
+.row{margin:16px 0 5px;border-block:1px solid var(--line);padding:16px 0;gap:5px}
+.row div{flex:1;text-align:center;font-size:14px;color:var(--text)}
+.row div strong{display:block;font-size:26px;font-weight:600;color:var(--green);line-height:1.42}
+.row div+div{border-left:1px solid var(--line)}
+.strip{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:16px}
+.note{border-left:3px solid #19865f;background:var(--muted);padding:12px 16px;font-size:15px;margin-top:16px}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;background:white;min-width:545px;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+th{background:var(--muted)}td.ok{color:var(--green);font-weight:600}
+td.no{color:var(--brown)}small{font-size:13px;color:var(--text)}
+details{margin-top:10px}summary{color:var(--green);cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:600;font-size:15px;padding:6px 14px}
+.tabs button[aria-pressed=false]{color:var(--ink);background:white;border-color:var(--line)}
+.controls{margin-top:10px;justify-content:flex-start}
+input{flex:1;min-width:120px;accent-color:var(--green)}select{padding:7px;border:1px solid var(--line)}#time{font:14px Consolas,monospace}
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:14px;margin-top:36px;color:var(--text)}
+@media(max-width:800px){.story{grid-template-columns:1fr;gap:18px}.strip{gap:6px}figcaption{padding:7px 10px}header,nav{gap:12px}.controls input{width:100%;order:-1;flex-basis:100%}.action a{padding:8px 12px}}
+table button{font-weight:600;font-size:14px;padding:3px 12px;color:var(--green);background:#f3fcf6;border-color:#a1bfb5}table button:hover{color:white}
+dialog{margin:auto;width:min(1140px,96vw);max-height:96vh;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:18px;background:var(--paper)}dialog::backdrop{background:#132020a8}
+</style>
+<main>
+<header><span>FOODSTATEEDIT &nbsp;/&nbsp; 取食实验</span><nav><a href="#plan">换餐具</a><a href="#point">只给一个点</a><a href="#scoop">勺托修正</a><a href="matrix/index.html">逐帧对比 ↗</a></nav></header>
+<h1>换一张照片，还能取走指定的那一块吗？</h1>
+<p class="subtitle">同一套运动计算可以换图、换餐具。难点在于看清哪部分是一整件、它下方是什么，以及餐具有没有空间接近。这里用 6 张原先做过实验的照片，把这些问题分开看。</p>
+<div class="story">
+<div><div class="num">01　／　给定选区和场景几何</div><h2>18 种组合中，10 种能算出完整动作</h2>
+<p>不提供旧轨迹或终帧。每一件都试勺、叉、筷，目标是从右边进场，取走同一块固体。这里使用估计深度、盘面信息和已选定的目标。</p>
+<div class="row"><div><strong>6 / 6</strong>叉取</div><div><strong>3 / 6</strong>筷夹</div><div><strong>1 / 6</strong>勺托</div></div>
+<p>数字只统计动作规划能否完成。看成片时，还需要留意餐具是否碰到食物、抬起后能否认出原来的棱角、原位置是否仍有残留。</p>
+<div class="action"><a class="link" href="matrix/index.html">打开全部 18 个组合</a><a class="quiet" href="pairs.mp4">播放 10 组对照</a></div></div>
+<figure><video controls playsinline muted preload="metadata" poster="matrix/media/pineapple_chopsticks/photo.png" style="aspect-ratio:1576/718" src="pairs.mp4"></video>
+<figcaption>左侧只给原图和文字，右侧再给三维动作控制。两侧都用 LTX-2.5 和同一个 Layout IC-LoRA。对照视频只加了标题并排展示，可在逐帧页打开原片。</figcaption></figure>
+</div>
+<section id="plan">
+<div class="num">动作规划与实际生成</div>
+<h2>规划通过后，视频还能保留多少？</h2>
+<p>叉取在这批照片中更容易找到插入路径。筷子需要两边都能碰到，勺子则要从边缘滑进去，同时避开邻食。部分食物比设定的勺口大，程序会停止该请求。</p>
+<p class="note">@@OBS@@</p>
+<div class="strip"><figure><a href="control_grid.png"><img src="control_grid.png" alt="三维控制和没能规划的原因"></a><figcaption>送给模型的控制画面，点击看大图。</figcaption></figure>
+<figure><a href="generated_grid.png"><img src="generated_grid.png" alt="有规划组的解码末帧"></a><figcaption>实际视频末帧。未生成的格子保留原始拒绝原因。</figcaption></figure></div>
+</section>
+<section id="point">
+<div class="num">02　／　重新估计目标和盘面</div>
+<h2>只给照片和一个点，会损失多少信息？</h2>
+<p>从原标记的内部取一个理想点击点，不把标记图交给新流程。SAM3 用这个点选目标，用文字找到盘子和食物，MoGe 估计形状和相机。完成后才与旧的人工辅助选区比较。</p>
+<p class="note">@@CLICK@@</p>
+<div class="scroll">@@MATRIX@@</div>
+<dialog id="pointDialog" aria-labelledby="activeTitle">
+<div class="line"><h3 id="activeTitle"></h3><button id="close" type="button">关闭</button></div>
+<div class="strip"><figure><video id="fixed" muted playsinline></video><figcaption><a id="fixedFile" href=""></a></figcaption></figure>
+<figure><video id="auto" muted playsinline></video><figcaption><a id="autoFile" href="">单点重建场景 · 原片 ↗</a></figcaption></figure></div>
+<div class="controls"><button id="run" type="button">播放</button><button id="pPrev">前一帧</button><button id="pNext">后一帧</button><input id="scrollFrame" aria-label="单点对照进度" type="range" value="0" min="0" max="64"><span id="stamp">00 / 64</span><select id="pSpeed" aria-label="单点对照速度"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></div>
+<p id="pNote"></p><small>两段共用照片、文字指令和随机种子。右侧重新估计目标轮廓、深度和盘面，并重新计算运动。文字里的食物类别和大致位置仍来自任务设定。</small><p id="failure" role="alert"></p></dialog>
+<small>选区交并比越接近 1，两个选区重合越多。它只衡量与旧标记的一致程度，旧标记也有误差。</small>
+<details><summary>查看每张照片的选区差异</summary><figure><a href="overlap.png"><img loading="lazy" src="overlap.png" alt="点击分割与给定选区的差异"></a></figure></details>
+</section>
+<section id="scoop">
+<div class="num">03　／　单独的后续实验</div>
+<h2>让土豆从盘子过渡到勺子</h2>
+<p>原版滑入时有 7 / 337 个采样时刻，重心投影已经离开支撑区域。新版本让食物沿着接触点转动，并在转动较快时给它多一点时间。两例都能通过原有的支撑检查。土豆的最小余量接近零，真实稳定性仍然不确定。</p>
+<div class="tabs"><button data-id="potato_spoon" aria-pressed="true">土豆角</button><button data-id="pineapple_spoon" aria-pressed="false">菠萝</button></div>
+<div class="strip"><figure><video muted playsinline preload="metadata" id="one"></video><figcaption><a id="left" href=""></a></figcaption></figure>
+<figure><video muted playsinline preload="metadata" id="two"></video><figcaption><a id="right" href="">改进支撑和时间分配 · 原片 ↗</a></figcaption></figure></div>
+<div class="controls"><button id="play" type="button">播放</button><button id="prev">前一帧</button><button id="next">后一帧</button>
+<input aria-label="进度" id="pos" type="range" value="0" min="0" max="64"><span id="time">00 / 64</span>
+<select id="speed" aria-label="速度"><option value="0.25">0.25×</option><option selected value=".5">0.5×</option><option value="1">1×</option></select></div>
+<p id="scoopNote"></p><p id="error" role="alert"></p>
+<p class="note">土豆原计划没有生成视频，所以左边放无布局组。菠萝有两版完整规划，可以直接比较。补充试验保留在本节，不更新前面的 10 / 18。</p>
+</section>
+<footer><b>使用范围</b>　6 张开发照片中有两张土豆。模型参数、单目厚度估计和餐具尺寸都可能影响结果。不能从同一批调过的照片估计陌生场景的表现。所有观察由 AI 整理，未经真人逐条判定。<br>
+<a href="matrix/matrix.csv">组合与观察记录</a>　<a href="report.md">方法与实验记录</a>　<a href="support.json">支撑和角度</a>　<a href="hashes.json">校验清单</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),notes=@@NOTES@@;
+function syncPair(first,second,play,prev,next,range,stamp,rate,err){
+ const vids=[$(first),$(second)];
+ let f=0,busy=false,token=0;
+ function set(n){
+  f=Math.max(0,Math.min(64,n));$(stamp).textContent=String(f).padStart(2,'0')+' / 64';$(range).value=f
+ }
+ function pause(){vids.forEach(v=>v.pause());$(play).textContent='播放';busy=false}
+ function seek(n){pause();set(n);vids.forEach(v=>v.currentTime=(f+.2)/24)}
+ function speed(){vids.forEach(v=>v.playbackRate=+$(rate).value)}
+ async function toggle(){
+  if(busy){pause();return}
+  if(f===64)seek(0);
+  const t=token;
+  speed();busy=true;$(play).textContent='暂停';
+  try{await Promise.all(vids.map(v=>v.play()))}
+  catch(e){if(t===token&&busy){pause();$(err).textContent='播放中断，请确认已完整解压。'+e.message}}
+ }
+ function tick(){
+  if(busy){
+   const t=vids[1].currentTime;
+   set(Math.floor(t*24));
+   if(!vids[0].seeking&&Math.abs(vids[0].currentTime-t)>.055)vids[0].currentTime=t;
+   if(vids[1].ended)pause();else requestAnimationFrame(tick);
+  }
+ }
+ $(play).onclick=()=>{toggle();if(busy)requestAnimationFrame(tick)};
+ $(rate).onchange=speed;$(range).oninput=()=>seek(+$(range).value);
+ $(prev).onclick=()=>seek(f-1);$(next).onclick=()=>seek(f+1);
+ return {pause,load:(a,b)=>{
+  token++;pause();set(0);$(err).textContent='';
+  vids.forEach((v,i)=>{v.src=i?b:a;v.load()})
+ }};
+}
+const late=syncPair('one','two','play','prev','next','pos','time','speed','error');
+const point=syncPair('fixed','auto','run','pPrev','pNext','scrollFrame','stamp','pSpeed','failure');
+const firstClip=document.querySelector('figure video');
+function showSpoon(id){
+ const before=id==='potato_spoon'?'image_only':'initial',path='scoop/'+id+'/';
+ $('left').textContent=(before==='image_only'?'无三维规划':'原有三维规划')+' · 原片 ↗';
+ $('scoopNote').textContent=notes[id];
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(id===b.dataset.id)));
+ $('left').href=path+before+'.mp4';$('right').href=path+'extra.mp4';
+ late.load($('left').href,$('right').href)
+}
+const viewer=$('pointDialog');
+document.querySelectorAll('button[data-scene]').forEach(b=>b.onclick=()=>{
+ const path='auto/'+b.dataset.scene+'/',ref=b.dataset.ref;
+ late.pause();firstClip.pause();
+ $('activeTitle').textContent=b.dataset.label;
+ $('fixedFile').textContent=(ref==='initial'?'给定选区和几何':'无动态布局')+' · 原片 ↗';
+ $('pNote').textContent=ref==='initial'?'这里比较两种输入方式。两侧运行的是同一个运动规划器。':'旧选区下这项规划未能完成。左边只能对照无动态布局组。';
+ $('fixedFile').href=path+ref+'.mp4';$('autoFile').href=path+'extra.mp4';
+ point.load($('fixedFile').href,$('autoFile').href);viewer.showModal();$('run').click();
+});
+$('close').onclick=()=>viewer.close();viewer.addEventListener('close',point.pause);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showSpoon(b.dataset.id));
+showSpoon('potato_spoon');
+</script></html>
